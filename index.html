@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luận Tuổi Lạc Việt</title>
+<title>Luận Tuổi</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.4.3-aa76e2ece6">
+<meta name="ban" content="v3.4.4-9744c7ba00">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -37,8 +37,8 @@ header > * { position: relative; }
 .nen-sao { position: absolute !important; width: 210px; height: 210px; left: -60px; top: 50%; margin-top: -105px; color: #e3c578; opacity: .1; }
 .an-trien { flex: none; padding: 4px; background: #fffdf6; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
 .dau-chu { min-width: 0; display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; justify-content: start; }
-.sao { width: clamp(21px,6.4vw,29px); height: clamp(21px,6.4vw,29px); color: #e8c872; flex: none; }
-header h1 { font-size: clamp(18px,5.7vw,26px); letter-spacing: .3px; line-height: 1.35; white-space: nowrap; }
+.sao { grid-row: 1 / 3; width: clamp(34px,10.5vw,46px); height: clamp(34px,10.5vw,46px); color: #e8c872; flex: none; }
+header h1 { text-align: center; font-size: clamp(23px,7.4vw,32px); letter-spacing: 1px; line-height: 1.2; white-space: nowrap; }
 header p { grid-column: 2; text-align: center; font-size: clamp(10.5px,3.25vw,14px); line-height: 1.45; opacity: .92; white-space: nowrap; }
 .ver { font-size: 12px; }
 /* Thanh trên cùng khi đang ở một mục */
@@ -248,7 +248,7 @@ details[open] summary::before { transform: rotate(90deg); }
 <body class="o-menu">
 <header>
   <svg class="nen-sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-  <div class="dau-chu"><svg class="sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg><h1>LUẬN TUỔI LẠC VIỆT</h1><p>Vợ chồng · Con cái · Vận hạn · Làm ăn</p></div>
+  <div class="dau-chu"><svg class="sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg><h1>LUẬN TUỔI</h1><p>Vợ chồng · Con cái · Vận hạn · Làm ăn</p></div>
   <img class="an-trien" src="an-duong-minh.png" width="56" height="56" alt="Ấn Dương Minh">
 </header>
 <nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
@@ -550,7 +550,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><div>Luận Tuổi Lạc Việt · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.3 · 30/12/2026</span></div></div>
+<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.4 · 30/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
@@ -2526,7 +2526,7 @@ function veThienBan(members, cc) {
   const W = 400, H = 320, cw = W / 4, ch = H / 4;
   const center = z => { const p = LT.POS[z]; return [p[0] * cw + cw / 2, p[1] * ch + ch / 2]; };
   let s = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;border:2px solid #555;border-radius:4px" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial">`;
-  s += `<text x="${W/2}" y="${H/2-4}" text-anchor="middle" font-size="18" font-weight="900" fill="rgba(0,0,0,.07)">LUẬN TUỔI LẠC VIỆT</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(0,0,0,.06)">THIÊN BÀN</text>`;
+  s += `<text x="${W/2}" y="${H/2-4}" text-anchor="middle" font-size="18" font-weight="900" fill="rgba(0,0,0,.07)">LUẬN TUỔI</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(0,0,0,.06)">THIÊN BÀN</text>`;
   for (let z = 0; z < 12; z++) {
     const p = LT.POS[z], h = LT.tuoi(2020 + ((z - 0 + 12) % 12)).chi.hanh;
     s += `<rect x="${p[0]*cw+1}" y="${p[1]*ch+1}" width="${cw-2}" height="${ch-2}" fill="${NEN[h]}" stroke="${MAU[h]}55"/>`;
@@ -3653,7 +3653,7 @@ function moTab(i) {
 }
 function datMucGD() {
   const x = MUC[mucNay], vc = mucNay === "vo-chong";
-  $("thanhTen").textContent = `${x.ic} ${x.ten}`; document.title = `${x.ten} – Luận Tuổi Lạc Việt`;
+  $("thanhTen").textContent = `${x.ic} ${x.ten}`; document.title = `${x.ten} – Luận Tuổi`;
   $("gdTieuDe").textContent = `${x.ic} ${x.ten}`;
   $("gdMoTa").textContent = vc ? "Nhập năm sinh hai vợ chồng. Muốn xem cả con cái thì chọn mục Luận tuổi gia đình." : "Nhập một lần, xem được cả ba phần: gia đình, chọn năm sinh con, vận hạn.";
   $("khoiCon").classList.toggle("an", vc); $("oTuNam").classList.toggle("an", vc); $("nutLuan").textContent = x.nut;
@@ -3697,7 +3697,7 @@ function chuyenMuc() {
   mucNay = k; const v = k === "menu" ? "menu" : MUC[k].v;
   document.querySelectorAll(".view").forEach(e => e.classList.toggle("mo", e.id === "v-" + v));
   document.body.classList.toggle("o-menu", k === "menu");
-  document.title = k === "menu" ? "Luận Tuổi Lạc Việt" : `${MUC[k].ten} – Luận Tuổi Lạc Việt`;
+  document.title = k === "menu" ? "Luận Tuổi" : `${MUC[k].ten} – Luận Tuổi`;
   $("thanhTen").textContent = k === "menu" ? "" : `${MUC[k].ic} ${MUC[k].ten}`;
   const moLuu = tuTinh; if (VAO[v]) VAO[v](); tuTinh = false;
   document.querySelectorAll(".luu-bao").forEach(e => e.textContent = "");
