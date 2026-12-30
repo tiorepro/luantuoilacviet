@@ -230,7 +230,7 @@ details[open] summary::before { transform: rotate(90deg); }
 <header>
   <h1>⚡ LUẬN TUỔI LẠC VIỆT - TIEN.TQN</h1>
   <p>Luận tuổi vợ chồng, gia đình · Chọn năm sinh con · Sinh con trai gái · Vận hạn · Tuổi cưới · Tuổi tốt trong năm · Hợp tác làm ăn</p>
-  <span class="ver">Phiên bản v3.2.0 · 30/12/2026</span>
+  <span class="ver">Phiên bản v3.2.1 · 30/12/2026</span>
 </header>
 <nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
 
@@ -505,11 +505,11 @@ details[open] summary::before { transform: rotate(90deg); }
           <li>Bài XII (vận năm, tháng; Thái Tuế, Tam Tai, Cửu Diệu).</li>
           <li>Sinh con trai gái: PP1 Tổng tuổi, PP2 Tháng sinh, PP3 Vạn Sự (mẹ 18–40 tuổi).</li>
         </ul></li>
-      <li><strong>Bảng tháng cưới</strong>: bảng Thầy Thiên Sứ (Nguyễn Vũ Tuấn Anh hiệu chỉnh) và bảng TĐQH.</li>
+      <li><strong>Bảng nạp âm Lạc Thư Hoa Giáp</strong>: Thầy Thiên Sứ (nhà nghiên cứu Nguyễn Vũ Tuấn Anh).</li>
+      <li><strong>Bảng tháng cưới</strong>: bảng Thầy Thiên Sứ (Nguyễn Vũ Tuấn Anh hiệu chỉnh)<span class="chu-only"> và bảng TĐQH</span>.</li>
     </ul>
     <div class="sub-title">Theo bảng của Thầy (TIEN.TQN)</div>
     <ul>
-      <li>Nạp âm Lạc Thư Hoa Giáp.</li>
       <li>Lời luận viết theo giọng Thầy duyệt, dùng chung với bot Luận Tuổi. Nghĩa tên mạng (vàng dưới đáy biển, nước dưới khe...) giải theo mặt chữ.</li>
       <li>Cách tính Hoang Ốc, Kim Lâu.</li>
       <li>Tính chất 9 sao Cửu Diệu bổ sung cho Bài XII (tính từ 12 tuổi âm) và cách hóa giải.</li>
@@ -525,7 +525,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.2.0 · <a href="#nguon">Nguồn kiến thức</a></div>
+<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.2.1 · <a href="#nguon">Nguồn kiến thức</a></div>
 </main>
 
 <div id="exportModal" class="modal"><div class="modal-content"><button type="button" class="close-button" aria-label="Đóng">&times;</button><h2 id="modalHeader" style="font-size:18px"></h2><textarea id="exportTextarea" readonly></textarea><button type="button" class="btn btn-xanh" id="nutChep" onclick="chepXuat()">📋 Chép nội dung</button></div></div>
@@ -2896,16 +2896,16 @@ function khoiCuoi(p, gioi, namXem) {
         cuoi = `${tuoiDuong < TUOI_CUOI.nu ? `<div class="warn">⚠️ Năm ${namXem} mới ${tuoiDuong} tuổi, chưa đến tuổi cưới. Các tháng dưới đây tính theo tuổi, để dành xem sau.</div>` : ""}<div class="note">Người nữ lấy chồng năm nào cũng được – chỉ cần chọn tháng, ngày xuất giá tốt (Bài XI đọc thêm). Tháng tính theo âm lịch.</div>
         <div class="cuoi-grid">
           <div style="background:#ebf5fb;border:1px solid #d6eaf8"><div style="font-weight:bold;color:#2980b9;margin-bottom:8px">Thầy Thiên Sứ (Nguyễn Vũ Tuấn Anh hiệu chỉnh)</div>
-            - Đại Lợi: <strong style="color:#e74c3c">Tháng ${T(tc.sp.daiLoi)}</strong><br>- Tiểu Lợi: <strong style="color:#27ae60">Tháng ${T(tc.sp.tieuLoi)}</strong><br>
-            <span style="font-size:.9em;color:#555">- Phạm Phu chủ: tháng ${T(tc.sp.phuChu)} · Thê chủ: ${T(tc.sp.theChu)}<br>- Phạm Công cô: tháng ${T(tc.sp.congCo)} · Nhạc thân: ${T(tc.sp.nhacThan)}</span></div>
-          <div style="background:#fdf2e9;border:1px solid #fae5d3"><div style="font-weight:bold;color:#d35400;margin-bottom:8px">TĐQH</div>
+            - Đại Lợi: <strong style="color:#e74c3c">Tháng ${T(tc.sp.daiLoi)}</strong><br>- Tiểu Lợi: <strong style="color:#27ae60">Tháng ${T(tc.sp.tieuLoi)}</strong><span class="chu-only"><br></span>
+            <span class="chu-only" style="font-size:.9em;color:#555">- Phạm Phu chủ: tháng ${T(tc.sp.phuChu)} · Thê chủ: ${T(tc.sp.theChu)}<br>- Phạm Công cô: tháng ${T(tc.sp.congCo)} · Nhạc thân: ${T(tc.sp.nhacThan)}</span></div>
+          <div class="chu-only" style="background:#fdf2e9;border:1px solid #fae5d3"><div style="font-weight:bold;color:#d35400;margin-bottom:8px">TĐQH</div>
             - Đại Lợi: <strong style="color:#e74c3c">Tháng ${T(tc.tdqh.daiLoi)}</strong><br>- Tiểu Lợi: <strong style="color:#27ae60">Tháng ${T(tc.tdqh.tieuLoi)}</strong><br>
             <span style="font-size:.9em;color:#555">- Phạm Phu chủ: tháng ${T(tc.tdqh.phuChu)} · Thê chủ: ${T(tc.tdqh.theChu)}<br>- Phạm Công cô: tháng ${T(tc.tdqh.congCo)} · Nhạc thân: ${T(tc.tdqh.nhacThan)}</span></div>
         </div>
-        <div class="good">✅ <strong>Tháng trùng của 2 bảng:</strong> ${tc.trung.length ? "tháng " + T(tc.trung) + (tc.trungDL.length ? ` (Đại lợi trùng: ${T(tc.trungDL)})` : "") : "không có tháng trùng"}
+        <div class="good chu-only">✅ <strong>Tháng trùng của 2 bảng:</strong> ${tc.trung.length ? "tháng " + T(tc.trung) + (tc.trungDL.length ? ` (Đại lợi trùng: ${T(tc.trungDL)})` : "") : "không có tháng trùng"}
           ${tc.trungSach.length ? `<br>👉 <strong>Nên chọn:</strong> tháng ${T(tc.trungSach)} – không dính tháng phạm nào.` : ""}
           ${(() => { const nh = {}; tc.trungVuong.forEach(x => { const k = x.pham.join(" + "); (nh[k] = nh[k] || []).push(x.thang); }); return Object.keys(nh).map(k => `<br>⚠️ Tháng ${T(nh[k])} dính ${k} – cân nhắc kỹ.`).join(""); })()}</div>
-        ${tc.canhBao.length ? `<div class="warn">⚠️ <strong>Cảnh báo – tháng lợi trùng tháng phạm:</strong><br>${tc.canhBao.map(c => `- ${c.bang}: ${c.loi} tháng ${T(c.thang)} trùng ${c.pham}`).join("<br>")}</div>` : ""}`;
+        ${tc.canhBao.length ? `<div class="warn chu-only">⚠️ <strong>Cảnh báo – tháng lợi trùng tháng phạm:</strong><br>${tc.canhBao.map(c => `- ${c.bang}: ${c.loi} tháng ${T(c.thang)} trùng ${c.pham}`).join("<br>")}</div>` : ""}`;
     } else {
         const nc = LT.namCuoi(p, 'nam', namXem); cuoiOk = nc.duoc;
         const list = []; for (let y = namXem; y < namXem + 6; y++) { const x = LT.namCuoi(p, 'nam', y), nho = y - p.nam < TUOI_CUOI.nam; list.push(nho ? `<tr><td>${y} (${LT.tuoi(y).ten})</td><td><span class="pill p-trung">Chưa đến tuổi</span></td><td style="font-size:.85em">Mới ${y - p.nam} tuổi.</td></tr>` : `<tr><td>${y} (${LT.tuoi(y).ten})</td><td>${x.duoc ? '<span class="pill p-tot">Được</span>' : '<span class="pill p-ratxau">Không nên</span>'}</td><td style="font-size:.85em">${x.lyDo}</td></tr>`); }
@@ -3513,10 +3513,10 @@ function loiCuoi(rc, rv, nam) {
   const truoc = nho.length ? `<div class="warn">⚠️ Năm ${nam} ${nho.map(x => `${x[1]} mới ${nam - x[0].nam} tuổi`).join(", ")}, chưa đến tuổi cưới. Lời dưới đây tính từ năm ${tu}.</div>` : "";
   let sau = "";
   if (vo) {
-    const tc = LT.thangCuoi(vo.chi.idx), loi = tc.sp.daiLoi.concat(tc.sp.tieuLoi), gom = {};
+    const tc = LT.thangCuoi(vo.chi.idx), gom = {};
     tc.canhBao.filter(c => c.bang === "Thiên Sứ").forEach(c => c.thang.forEach(t => (gom[c.pham] = gom[c.pham] || []).push(t)));
     const v = Object.keys(gom).map(k => `tháng ${gom[k].join(", ")} dính ${k}`);
-    sau = `<div class="note">Tháng cưới trong lời luận lấy theo bảng Thầy Thiên Sứ.${tc.trungSach.length ? ` Xét cả hai bảng thì tháng ${tc.trungSach.join(", ")} chắc hơn, vì không dính tháng phạm nào.` : ""}${v.length ? ` Riêng ${v.join(", ")}, nhà có kiêng thì cân nhắc.` : ""}</div>`;
+    sau = `<div class="note chu-only">Tháng cưới trong lời luận lấy theo bảng Thầy Thiên Sứ.${tc.trungSach.length ? ` Xét cả hai bảng thì tháng ${tc.trungSach.join(", ")} chắc hơn, vì không dính tháng phạm nào.` : ""}${v.length ? ` Riêng ${v.join(", ")}, nhà có kiêng thì cân nhắc.` : ""}</div>`;
   }
   return `<div class="card loi-thay" data-moi><div class="card-title">📜 Lời luận</div>${truoc}<div class="loi">${loiP(GIONG.cuoi(ch, vo, tu))}</div>${sau}</div>`;
 }
