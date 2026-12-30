@@ -67,6 +67,9 @@ tr:nth-child(even) td { background: #faf9f5; }
 .ds { font-size: 12px; color: #7d6608; background: #fef9e7; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
 .score-only { display: none; }
 body.chu .score-only { display: inline-block; }
+body.chu td.score-only, body.chu th.score-only { display: table-cell; }
+.ver { display: inline-block; font-size: 11px; background: rgba(255,255,255,.18); border-radius: 10px; padding: 1px 9px; margin-top: 6px; }
+.nguon ul { padding-left: 18px; } .nguon li { margin: 4px 0; }
 details { margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 summary { font-weight: 700; cursor: pointer; color: var(--xanh); padding: 10px 12px; background: #f5f3ec; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 6px; }
 summary::before { content: "▶"; font-size: 10px; transition: transform .2s; }
@@ -100,6 +103,7 @@ details[open] summary::before { transform: rotate(90deg); }
 <header>
   <h1>⚡ LUẬN TUỔI LẠC VIỆT - TIEN.TQN</h1>
   <p>Luận tuổi Vợ Chồng – Con cái · Chọn năm sinh con · Vận hạn gia đình — theo Luận Tuổi Lạc Việt & Lạc Thư Hoa Giáp</p>
+  <span class="ver">Phiên bản v2.5.4 · 30/12/2026</span>
 </header>
 
 <div class="wrap">
@@ -132,7 +136,11 @@ details[open] summary::before { transform: rotate(90deg); }
   <label class="chu-toggle"><input type="checkbox" id="cheDoChu" onchange="document.body.classList.toggle('chu',this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
 </div>
 <div id="result"></div>
-<div class="foot">TIEN.TQN – Hiệu Dương Minh · Nguồn: Luận Tuổi Lạc Việt – Thầy Thiên Sứ</div>
+<details class="nguon"><summary>📚 Nguồn kiến thức</summary><div class="details-body"><ul>
+  <li><strong>Luận Tuổi Lạc Việt (Toàn tập)</strong> – Thầy Thiên Sứ: Bài II (Thiên Can Hậu Thiên theo Hà Đồ), Bài V (Thiên Can vợ chồng), Bài VI (Thân Mạng vợ chồng), Bài VIII (cách cục Địa Chi), Bài IX (cha mẹ với con, Tương Thừa), Bài X (hóa giải tương khắc), Bài XI (chọn năm sinh con), Bài XII (vận hạn năm, tháng).</li>
+  <li><strong>Theo bảng của Thầy (TIEN.TQN)</strong>: nạp âm Lạc Thư Hoa Giáp; tính chất 9 sao Cửu Diệu bổ sung cho Bài XII, tính từ 12 tuổi âm.</li>
+  <li>Mức tuổi mẹ khuyến nghị: đến 42 tuổi âm.</li></ul></div></details>
+<div class="foot">TIEN.TQN – Hiệu Dương Minh · v2.5.4</div>
 </div>
 
 <script>
@@ -1389,6 +1397,14 @@ var LT = (function () {
 </script>
 <script>
 /* ═══════════════════ GIAO DIỆN – LUẬN TUỔI LẠC VIỆT ═══════════════════ */
+/* Năm âm lịch hiện tại (giờ Việt Nam) – trước Tết vẫn là năm cũ, giống bot */
+function homNayAm() { const n = new Date(Date.now() + 7 * 3600000); return LT.duongSangAm(n.getUTCDate(), n.getUTCMonth() + 1, n.getUTCFullYear(), 7); }
+function namAmNay() { return homNayAm()[2]; }
+const TUOI_ME_MAX = 42; // tuổi âm, cùng mức TUOI_ME_TOI_DA của bot
+const BAC_NHAN = ["", "🟢 Nên chọn", "🟡 Tạm ổn", "🔴 Nên tránh"];
+/* Năm mẹ quá tuổi khuyến nghị thì không xếp Nên chọn / Tạm ổn (như bot) */
+const quaTuoi = (bac, tuoiMe) => bac < 3 && tuoiMe > TUOI_ME_MAX;
+const nhanBac = (bac, tuoiMe) => quaTuoi(bac, tuoiMe) ? "⚪ Quá tuổi" : BAC_NHAN[bac];
 const MAU = {"Thủy":"#2563eb","Mộc":"#16a34a","Hỏa":"#dc2626","Kim":"#6b7280","Thổ":"#b45309"};
 const NEN = {"Thủy":"rgba(37,99,235,.10)","Mộc":"rgba(22,163,74,.10)","Hỏa":"rgba(220,38,38,.10)","Kim":"rgba(107,114,128,.12)","Thổ":"rgba(180,83,9,.10)"};
 const CSS_H = h => ({"Thủy":"Thuy","Mộc":"Moc","Hỏa":"Hoa","Kim":"Kim","Thổ":"Tho"}[h]);
@@ -1481,7 +1497,22 @@ function docForm() {
 function nhanLoai(l) { return { nuoi: " (con nuôi)", rieng_chong: " (con riêng của chồng)", rieng_vo: " (con riêng của vợ)" }[l] || ""; }
 
 /* ───── TAB 1: LUẬN GIA ĐÌNH ───── */
-function renderLuan(r, namHT) {
+/* Khuyến nghị: khi nên dừng ở con út hiện tại, hoặc mẹ sang năm đã quá tuổi, thì không khuyên sinh thêm (như bot) */
+function locKhuyenNghi(r, namHT, kq) {
+  const dung = !!(kq && kq.dungLai && kq.dungLai.dung), qua = (namHT + 1) - r.vo.nam + 1 > TUOI_ME_MAX;
+  if (!dung && !qua) return { dung, qua, ds: r.khuyenNghi };
+  const ds = [];
+  if (dung) ds.push(`Gia đình đã có đủ con hợp tuổi – nên <strong>dừng ở con út hiện tại</strong> (xem mục Chọn năm sinh con).`);
+  else ds.push(`Mẹ đã quá ${TUOI_ME_MAX} tuổi âm nên không khuyên sinh thêm con; vợ chồng giữ hòa khí, chăm sóc gia đình.`);
+  r.khuyenNghi.forEach(k => {
+    let m;
+    if (/^Thiên Can vợ chồng xung khắc: nên sinh con/.test(k) || /^Vợ chồng cùng tuổi/.test(k) || /^Cấu trúc Địa Chi gia đình chưa vào cách cục/.test(k)) return;
+    if ((m = k.match(/^Thân Mạng vợ chồng xung khắc: nên sinh con mạng (\S+?)\./))) { const vp = (k.match(/\(ví dụ (?:hành [^:]+: )?(.+?)\)\./) || [])[1]; if (vp) ds.push(`Trong nhà có thể dùng vật phẩm, màu hành ${m[1]} để bổ trợ Thân Mạng vợ chồng: ${vp}.`); return; }
+    ds.push(k);
+  });
+  return { dung, qua, ds };
+}
+function renderLuan(r, namHT, kq) {
   let h = "";
   /* 1. Bản mệnh */
   h += `<div class="card"><div class="card-title">👤 1. Bản mệnh các thành viên (Lạc Thư Hoa Giáp)</div><div class="member-cards">`;
@@ -1534,8 +1565,9 @@ function renderLuan(r, namHT) {
   h += `</div></div>`;
   /* 6. Tổng luận */
   h += `<div class="card"><div class="card-title">🏆 6. Tổng luận & khuyến nghị ${badge(r.diem)}</div>`;
-  r.khuyenNghi.forEach(k => h += `<div class="note">💡 ${k}</div>`);
-  h += `<div class="good" style="text-align:center"><em>"Nam nữ yêu nhau cứ lấy!"</em> – điều quan trọng là chọn tuổi con để cân bằng Âm Dương.</div></div>`;
+  const kn = locKhuyenNghi(r, namHT, kq);
+  kn.ds.forEach(k => h += `<div class="note">💡 ${k}</div>`);
+  h += `<div class="good" style="text-align:center"><em>"Nam nữ yêu nhau cứ lấy!"</em>${kn.dung || kn.qua ? "" : " – điều quan trọng là chọn tuổi con để cân bằng Âm Dương."}</div></div>`;
   return h;
 }
 function pairRow(lbl, nhan, d, luan, ds, ma) {
@@ -1566,32 +1598,42 @@ function ghiChuNgan(ds) { // gom theo loại vướng, mỗi loại một dòng 
   return L;
 }
 function renderChonNam(kq) {
-  const BAC = ["", "🟢 Nên chọn", "🟡 Tạm ổn", "🔴 Nên tránh"], ut = kq.dungLai, dung = !!(ut && ut.dung), ds = kq.goiY;
+  const ut = kq.dungLai, dung = !!(ut && ut.dung);
+  // Năm mẹ quá tuổi xếp cuối bảng; trong từng nhóm giữ thứ tự của lõi
+  const trong = kq.goiY.filter(r => !quaTuoi(r.bac, r.tuoiMe)), qua = kq.goiY.filter(r => quaTuoi(r.bac, r.tuoiMe)), ds = trong.concat(qua);
+  const me0 = Math.min(...kq.ds.map(r => r.tuoiMe));
+  if (me0 > TUOI_ME_MAX + 8) { // như bot: mẹ đã ngoài 50 tuổi âm thì không lập bảng năm
+    const y0 = kq.ds.find(r => r.tuoiMe === me0).nam;
+    return `<div class="card"><div class="card-title">🍼 Chọn năm sinh con</div><div class="warn">⚠️ Năm ${y0} mẹ đã <strong>${me0} tuổi âm</strong>, vượt xa mức khuyến nghị (đến ${TUOI_ME_MAX} tuổi âm), nên không lập bảng năm sinh con.${me0 <= 55 ? " Nếu vẫn muốn sinh, anh/chị nên hỏi ý kiến bác sĩ." : ""}</div></div>`;
+  }
   const NHOM = { A: "tạo cách cục tốt", B: "trung tính", C: "tạo cách xấu" };
   let h = `<div class="card"><div class="card-title">🍼 Chọn năm sinh con (${kq.ds.length} năm tới)</div>
-  <div class="note score-only" style="font-size:12px"><strong>Quy trình:</strong> (0) <strong>điều kiện nền</strong> – Thiên Can của con không khắc cha (xét Tiên Thiên 60% + Hậu Thiên 40%) và Thân Mạng của con không khắc mẹ (con gái chịu tác động Thiên Can nhẹ hơn): con khắc cha/mẹ thì loại, cha/mẹ khắc con thì hạ xuống "Tạm ổn"; (1) xét Địa Chi toàn gia đình – nhóm <span class="grp grp-A">A</span> tạo cách cục tốt (đối xứng, Tam Hợp, Tứ hóa, Liên châu), <span class="grp grp-B">B</span> trung tính, <span class="grp grp-C">C</span> tạo cách xấu; (2) điểm cao xếp trước (Thiên Can cha–con, Thân Mạng mẹ–con, hóa giải). <strong>Con út (đứa sinh sau cùng) luôn phải là năm tương tác tốt nhất với cha mẹ.</strong> Bảng liệt kê <strong>mọi năm không bị loại</strong>, xếp từ cao xuống thấp, để cân nhắc cả tuổi của cha mẹ.</div><div class="note" style="font-size:12px">Bảng liệt kê mọi năm không bị loại, xếp từ cao xuống thấp (🟢 Nên chọn · 🟡 Tạm ổn · ⚠ mẹ quá 42 tuổi). Bấm vào dòng để xem chi tiết từng năm.</div>`;
-  if (dung) h += `<div class="good">🛑 <strong>Nên dừng ở đây.</strong> Gia đình đã có ${kq.cons.length} con. Con út <strong>${ut.ut.ten} ${ut.ut.nam}</strong> đã tương tác tốt với cha mẹ (${BAC[ut.nen.bac]}; cách cục toàn gia ${ut.nhom === "A" ? "tốt" : "không xấu"})<span class="score-only"> [điểm ${ut.diem.toFixed(2)} · nhóm ${ut.nhom}]</span>, và trong ${kq.ds.length} năm tới <strong>không có năm nào tốt hơn</strong> mà không phá cách cục hiện có. Sinh thêm có thể làm xáo trộn cách cục toàn gia. <em>Nếu vẫn muốn tham khảo, bảng bên dưới liệt kê các năm.</em></div>`;
+  <div class="note score-only" style="font-size:12px"><strong>Quy trình:</strong> (0) <strong>điều kiện nền</strong> – Thiên Can của con không khắc cha (xét Tiên Thiên 60% + Hậu Thiên 40%) và Thân Mạng của con không khắc mẹ (con gái chịu tác động Thiên Can nhẹ hơn): con khắc cha/mẹ thì loại, cha/mẹ khắc con thì hạ xuống "Tạm ổn"; (1) xét Địa Chi toàn gia đình – nhóm <span class="grp grp-A">A</span> tạo cách cục tốt (đối xứng, Tam Hợp, Tứ hóa, Liên châu), <span class="grp grp-B">B</span> trung tính, <span class="grp grp-C">C</span> tạo cách xấu; (2) điểm cao xếp trước (Thiên Can cha–con, Thân Mạng mẹ–con, hóa giải). <strong>Con út (đứa sinh sau cùng) luôn phải là năm tương tác tốt nhất với cha mẹ.</strong> Bảng liệt kê <strong>mọi năm không bị loại</strong>, xếp từ cao xuống thấp, để cân nhắc cả tuổi của cha mẹ.</div><div class="note" style="font-size:12px">Bảng liệt kê mọi năm không bị loại, xếp từ cao xuống thấp (🟢 Nên chọn · 🟡 Tạm ổn · ⚪ Quá tuổi: mẹ trên ${TUOI_ME_MAX} tuổi âm · ⚠️ mẹ từ 39 tuổi âm). Bấm vào dòng để xem chi tiết từng năm.</div>`;
+  if (qua.length) h += `<div class="warn">⚠️ Từ năm ${Math.min(...kq.ds.filter(r => r.tuoiMe > TUOI_ME_MAX).map(r => r.nam))} mẹ đã trên ${TUOI_ME_MAX} tuổi âm: các năm này ghi <strong>Quá tuổi</strong>, xếp cuối bảng, chỉ để tham khảo về tuổi; nếu vẫn muốn sinh, anh/chị nên hỏi ý kiến bác sĩ.</div>`;
+  if (dung) h += `<div class="good">🛑 <strong>Nên dừng ở đây.</strong> Gia đình đã có ${kq.cons.length} con. Con út <strong>${ut.ut.ten} ${ut.ut.nam}</strong> đã tương tác tốt với cha mẹ (${BAC_NHAN[ut.nen.bac]}; cách cục toàn gia ${ut.nhom === "A" ? "tốt" : "không xấu"})<span class="score-only"> [điểm ${ut.diem.toFixed(2)} · nhóm ${ut.nhom}]</span>, và trong ${kq.ds.length} năm tới <strong>không có năm nào tốt hơn</strong> mà không phá cách cục hiện có. Sinh thêm có thể làm xáo trộn cách cục toàn gia. <em>Nếu vẫn muốn tham khảo, bảng bên dưới liệt kê các năm.</em></div>`;
   else if (kq.khongCoNamDat) h += `<div class="warn">⚠️ <strong>Chưa có năm nào đạt trọn vẹn</strong> trong ${kq.ds.length} năm tới (đều vướng điều kiện nền). Dưới đây là các năm ít xấu nhất – cân nhắc thêm và đọc kỹ phần chưa đạt của từng năm.</div>`;
   h += `<div class="sub-title">${kq.khongCoNamDat ? "Các năm ít xấu nhất" : `Mọi năm không bị loại (${ds.length} năm)`} – xếp từ cao xuống thấp</div><div class="tbl-wrap tbl-fit"><table><tr><th>#</th><th>Năm</th><th>Can chi · Mạng</th><th>Tuổi V/C</th><th>Bậc</th><th class="score-only">Nhóm</th><th>Trai / Gái</th></tr>`;
   ds.forEach((r, i) => {
     const tn = r.theoGioi.nam, tg = r.theoGioi.nu;
     h += `<tr class="yr-row" onclick="document.getElementById('cn${i}').classList.toggle('open')"><td>${i + 1}</td><td><strong>${r.nam}</strong></td><td>${r.tuoi.ten}<br><small style="color:${MAU[r.tuoi.mang.hanh]}">${r.tuoi.mang.ten}</small></td>
-      <td>Vợ ${r.tuoiMe}t${r.canhBaoTuoi ? " ⚠️" : ""}<br><small>Chồng ${r.tuoiCha}t</small></td><td>${BAC[r.bac]}</td><td class="score-only"><span class="grp grp-${r.nhom}">${r.nhom}</span><br><small>${NHOM[r.nhom]}</small></td><td>👦 ${badge(tn.diem)}<br>👧 ${badge(tg.diem)}<br><small>${r.hopCa2 ? "như nhau" : "hợp " + (r.gioiHopHon === "nam" ? "trai" : "gái")}</small></td></tr>
+      <td>Vợ ${r.tuoiMe}t${r.canhBaoTuoi ? " ⚠️" : ""}<br><small>Chồng ${r.tuoiCha}t</small></td><td>${nhanBac(r.bac, r.tuoiMe)}</td><td class="score-only"><span class="grp grp-${r.nhom}">${r.nhom}</span><br><small>${NHOM[r.nhom]}</small></td><td>👦 ${badge(tn.diem)}<br>👧 ${badge(tg.diem)}<br><small>${r.hopCa2 ? "như nhau" : "hợp " + (r.gioiHopHon === "nam" ? "trai" : "gái")}</small></td></tr>
       <tr id="cn${i}" class="row-detail"><td colspan="7">${chiTietNam(r)}</td></tr>`;
   });
   h += `</table></div>`;
   const gc = ghiChuNgan(ds); if (gc.length) h += `<div class="note" style="font-size:12.5px"><strong>Lưu ý:</strong><br>${gc.join("<br>")}</div>`;
   if (kq.loai.length) h += `<div class="warn score-only">⛔ <strong>Loại – không đạt điều kiện nền:</strong><br>${kq.loai.map(r => `• <strong>${r.nam} ${r.tuoi.ten}</strong>: ${r.nen.lyDo.filter(l => l.loai === "loai").map(l => l.ma === "TC" ? "Thiên Can: " + l.tt.replace("Tiên Thiên (60%): ", "") + (l.toiKy ? " [tối kỵ]" : "") : "Thân Mạng: " + l.txt).join("; ")}${thucTeHtml(r.nen.thucTe)}`).join("<br>")}</div>`;
   if (kq.tranh.length) h += `<div class="warn score-only">⚠️ <strong>Cần cân nhắc thêm (cách cục xấu / điểm thấp):</strong> ${kq.tranh.map(r => `${r.nam} ${r.tuoi.ten}${(x => x.length ? " (" + x.join(", ") + ")" : "")(r.theoGioi[r.gioiHopHon].moiXau.concat(r.theoGioi[r.gioiHopHon].diem < 0 ? ["tương tác Can/Mạng với cha mẹ chưa tốt"] : []))}`).join(" · ")}</div>`;
-  if (kq.loTrinh && kq.loTrinh.length) {
+  if (kq.loTrinh && kq.loTrinh.length && !dung) {
+    const ltQua = l => quaTuoi(l.bac1, l.tuoiMe1) || quaTuoi(l.bac2, l.tuoiMe2), lts = kq.loTrinh.filter(l => !ltQua(l)).concat(kq.loTrinh.filter(ltQua));
     h += `<div class="sub-title">🧭 Lộ trình sinh ${kq.cons.length ? "thêm " : ""}2 con – con út luôn là năm tốt nhất</div><div class="note" style="font-size:12px">Con đầu có thể chưa toàn diện nhưng nên sinh sớm, khi mẹ còn trẻ; con út sinh sau, đúng năm tốt và hợp độ tuổi của mẹ.</div><div class="tbl-wrap"><table><tr><th>#</th><th>Con đầu</th><th>Con út (tốt nhất)</th><th class="score-only">Cách cục tạo thành</th><th class="score-only">Điểm</th></tr>`;
-    kq.loTrinh.forEach((l, i) => h += `<tr><td>${i + 1}</td><td>${l.y1} ${l.t1} (${l.g1 === "nam" ? "trai" : "gái"})<br><small>mẹ ${l.tuoiMe1}t · ${BAC[l.bac1]}</small></td><td>${l.y2} ${l.t2} (${l.g2 === "nam" ? "trai" : "gái"})<br><small>mẹ ${l.tuoiMe2}t · ${BAC[l.bac2]}</small></td><td class="score-only" style="font-size:12px">${l.ccTot.join("<br>") || "cân bằng Can/Mạng"}</td><td class="score-only">${l.diem.toFixed(2)}</td></tr>`);
+    lts.forEach((l, i) => h += `<tr><td>${i + 1}</td><td>${l.y1} ${l.t1} (${l.g1 === "nam" ? "trai" : "gái"})<br><small>mẹ ${l.tuoiMe1}t · ${nhanBac(l.bac1, l.tuoiMe1)}</small></td><td>${l.y2} ${l.t2} (${l.g2 === "nam" ? "trai" : "gái"})<br><small>mẹ ${l.tuoiMe2}t · ${nhanBac(l.bac2, l.tuoiMe2)}</small></td><td class="score-only" style="font-size:12px">${l.ccTot.join("<br>") || "cân bằng Can/Mạng"}</td><td class="score-only">${l.diem.toFixed(2)}</td></tr>`);
     h += `</table></div>`;
+    if (lts.some(ltQua)) h += `<div class="note" style="font-size:12px">Phương án có năm mẹ trên ${TUOI_ME_MAX} tuổi âm chỉ để tham khảo về tuổi; nên hỏi ý kiến bác sĩ trước khi quyết định.</div>`;
   }
   h += `<div class="note" style="font-size:12px">Đã chọn được năm thì sang ứng dụng <strong>Sinh Con Trai Gái – TIEN.TQN</strong> để tính tháng thụ thai. Cha mẹ lớn tuổi hoặc không sinh được: có thể nhận con nuôi – "tác dụng nhất định" (Bài XI).</div></div>`;
   return h;
 }
-function nenHtml(n) {
+function nenHtml(n, qua) {
   const f = v => (v >= 0 ? "+" : "") + v.toFixed(2), L = [];
   const tc = n.lyDo.find(l => l.ma === "TC"), tm = n.lyDo.find(l => l.ma === "TM");
   const ic = k => k === "loai" ? "❌" : k === "ha" ? "⚠️" : "✅";
@@ -1600,10 +1642,10 @@ function nenHtml(n) {
   if (n.phu.length) L.push(`ℹ️ Cặp phụ: ${n.phu.join("; ")} → Tạm ổn (vẫn tính điểm bình thường)`);
   (n.ghiChu || []).forEach(g => L.push(`ℹ️ ${g}`));
   (n.canhBao || []).forEach(w => L.push(w.ma === "TUONG_THUA" ? `🌱 ${w.txt}` : `<span class="score-only">ℹ️ ${w.txt}</span>`));
-  return `<div class="note" style="font-size:12px"><strong>${["", "🟢 Nên chọn", "🟡 Tạm ổn", "🔴 Nên tránh"][n.bac]}</strong><br>${L.join("<br>")}</div>${thucTeHtml(n.thucTe)}`;
+  return `<div class="note" style="font-size:12px"><strong>${qua ? `⚪ Quá tuổi</strong> – mẹ trên ${TUOI_ME_MAX} tuổi âm, phần dưới chỉ xét theo tuổi con, để tham khảo` : `${BAC_NHAN[n.bac]}</strong>`}<br>${L.join("<br>")}</div>${thucTeHtml(n.thucTe)}`;
 }
 function chiTietNam(r) {
-  let h = nenHtml(r.nen);
+  let h = nenHtml(r.nen, quaTuoi(r.bac, r.tuoiMe));
   if (r.canhBaoTuoi) h += `<div class="warn">⚠️ ${r.canhBaoTuoi}.</div>`;
   ["nam", "nu"].forEach(g => {
     const x = r.theoGioi[g], c = x.pc;
@@ -1643,7 +1685,7 @@ function renderVanHan(r, namHT) {
       return f.length || v.sao.xau ? `<div><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan}</strong>: ${f.join(", ")}${v.sao.xau ? (f.length ? ", " : "") + "sao " + v.sao.ten : ""}</div>` : "";
     }).join("");
     h += `<tr class="yr-row" onclick="document.getElementById('vh${i}').classList.toggle('open')"><td><strong>${x.y}</strong><br><small>${x.ky.ten}</small></td><td><span style="color:${MAU[x.ky.mang.hanh]};font-weight:700">${x.ky.mang.hanh}</span><br><small>${x.ky.mang.ten}</small></td><td>${badge(x.diem)}</td><td style="font-size:12px">${lu || "—"}</td></tr>
-      <tr id="vh${i}" class="row-detail"><td colspan="4">${x.ct.map(({ m, v }) => `<div style="margin-bottom:6px;font-size:12.5px"><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan} (${m.ten}, ${v.tuoiAm} tuổi âm)</strong> ${badge(v.diem)}<br>• Thiên Can: ${x.ky.can.ten} ${tenQH(v.qTC)} ${m.can.ten}${v.htTxt ? "; " + v.htTxt : ""}<br>• Thân Mạng: ${v.tmTxt}<br>• Địa Chi: ${v.flags.join(", ") || "bình hòa"}${v.nguyenLy ? "<br>• " + v.nguyenLy : ""}<br>• Sao: <strong>${v.sao.ten}</strong> – ${v.sao.tinhChat}</div>`).join("")}<div class="note" style="font-size:12px">${LT.vanNam(r.ch, x.y, "nam").dauNam}</div></td></tr>`;
+      <tr id="vh${i}" class="row-detail"><td colspan="4">${x.ct.map(({ m, v }) => `<div style="margin-bottom:6px;font-size:12.5px"><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan} (${m.ten}, ${v.tuoiAm} tuổi âm)</strong> ${badge(v.diem)}<br>• Thiên Can: ${x.ky.can.ten} ${tenQH(v.qTC)} ${m.can.ten}${v.htTxt ? "; " + v.htTxt : ""}<br>• Thân Mạng: ${v.tmTxt}<br>• Địa Chi: ${v.flags.join(", ") || "bình hòa"}${v.nguyenLy ? "<br>• " + v.nguyenLy : ""}<br>• Sao: ${v.sao.ten ? `<strong>${v.sao.ten}</strong> – ${v.sao.tinhChat}` : "chưa xét sao (dưới 12 tuổi âm)"}</div>`).join("")}<div class="note" style="font-size:12px">${LT.vanNam(r.ch, x.y, "nam").dauNam}</div></td></tr>`;
   });
   h += `</table></div></div>`;
   /* 12 tháng năm xem */
@@ -1677,13 +1719,13 @@ function chayLuanGiai() {
   const res = document.getElementById("result");
   const { loi, mem } = docForm();
   if (loi.length || mem.filter(m => m.vai !== "con").length < 2) { res.innerHTML = `<div class="card"><div class="warn">🚨 ${loi.join("<br>") || "Cần nhập năm sinh Chồng và Vợ."}</div></div>`; return; }
-  const namHT = parseInt(document.getElementById("namXem").value) || new Date().getFullYear();
+  const namHT = parseInt(document.getElementById("namXem").value) || namAmNay();
   const tuNam = parseInt(document.getElementById("tuNam").value) || namHT + 1;
   const r = LT.luanGiaDinh(mem, namHT);
-  const kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: 42 });
+  const kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: TUOI_ME_MAX });
   KQ = { r, kq };
   res.innerHTML = `<div class="tabs"><button class="tab active" onclick="moTab(0)">👨‍👩‍👧 Luận gia đình</button><button class="tab" onclick="moTab(1)">🍼 Chọn năm sinh con</button><button class="tab" onclick="moTab(2)">📊 Vận hạn gia đình</button><button class="tab" style="flex:0;min-width:auto" onclick="window.print()">🖨️</button></div>
-    <div class="panel active">${renderLuan(r, namHT)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
+    <div class="panel active">${renderLuan(r, namHT, kq)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
   res.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function moTab(i) {
@@ -1691,7 +1733,7 @@ function moTab(i) {
   document.querySelectorAll(".panel").forEach((p, j) => p.classList.toggle("active", j === i));
 }
 window.onload = () => {
-  const y = new Date().getFullYear();
+  const y = namAmNay();
   document.getElementById("namXem").value = y;
   document.getElementById("tuNam").value = y + 1;
   if (!document.getElementById("childrenBox").children.length) themCon();
