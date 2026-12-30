@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi Lạc Việt</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.4.0-bd81f541e2">
+<meta name="ban" content="v3.4.1-3f23d75834">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -32,14 +32,14 @@ body { font-family: var(--font); background: var(--bg); color: #222; line-height
 button, input, select, textarea { font-family: inherit; }
 a { color: var(--xanh); }
 :focus-visible { outline: 2px solid var(--xanh); outline-offset: 2px; }
-header { position: relative; overflow: hidden; background: linear-gradient(120deg, #0a332f 0%, #0f4c46 55%, #17635a 100%); color: #fff; padding: 10px max(14px, calc((100% - 936px) / 2)); display: flex; align-items: center; gap: 12px; border-bottom: 3px solid var(--kim-anh); }
+header { position: relative; overflow: hidden; background: linear-gradient(120deg, #17635a 0%, #0f4c46 50%, #0a332f 100%); color: #fff; padding: 10px max(14px, calc((100% - 936px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--kim-anh); }
 header > * { position: relative; }
-.nen-sao { position: absolute !important; width: 210px; height: 210px; right: -48px; top: 50%; margin-top: -105px; color: #e3c578; opacity: .1; }
-.an-trien { flex: none; padding: 4px; background: #fffdf6; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
-.dau-chu { min-width: 0; }
-.sao { width: 1.15em; height: 1.15em; color: #e8c872; flex: none; }
-header h1 { font-size: clamp(17px,5.1vw,25px); letter-spacing: .3px; line-height: 1.35; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-header p { font-size: clamp(12px,3.3vw,14px); line-height: 1.45; opacity: .92; }
+.nen-sao { position: absolute !important; width: 210px; height: 210px; left: -60px; top: 50%; margin-top: -105px; color: #e3c578; opacity: .1; }
+.an-trien { flex: none; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
+.dau-chu { min-width: 0; display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; justify-content: start; }
+.sao { width: clamp(21px,6.4vw,29px); height: clamp(21px,6.4vw,29px); color: #e8c872; flex: none; }
+header h1 { font-size: clamp(18px,5.7vw,26px); letter-spacing: .3px; line-height: 1.35; white-space: nowrap; }
+header p { grid-column: 2; text-align: center; font-size: clamp(10.5px,3.25vw,14px); line-height: 1.45; opacity: .92; white-space: nowrap; }
 .ver { font-size: 12px; }
 /* Thanh trên cùng khi đang ở một mục */
 #thanh { position: sticky; top: 0; z-index: 60; height: var(--thanh); background: var(--chinh); border-bottom: 2px solid var(--kim-anh); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
@@ -248,9 +248,8 @@ details[open] summary::before { transform: rotate(90deg); }
 <body class="o-menu">
 <header>
   <svg class="nen-sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-  <img class="an-trien" src="an-duong-minh.png" width="54" height="54" alt="Ấn Dương Minh">
-  <div class="dau-chu"><h1><svg class="sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>LUẬN TUỔI LẠC VIỆT</span></h1>
-  <p>Vợ chồng · Con cái · Vận hạn · Làm ăn</p></div>
+  <div class="dau-chu"><svg class="sao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 2.80L12.80 8.49L15.99 3.71L14.24 9.19L19.19 6.26L15.24 10.44L20.97 9.95L15.60 12.00L20.97 14.05L15.24 13.56L19.19 17.74L14.24 14.81L15.99 20.29L12.80 15.51L12.00 21.20L11.20 15.51L8.01 20.29L9.76 14.81L4.81 17.74L8.76 13.56L3.03 14.05L8.40 12.00L3.03 9.95L8.76 10.44L4.81 6.26L9.76 9.19L8.01 3.71L11.20 8.49Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/></svg><h1>LUẬN TUỔI LẠC VIỆT</h1><p>Vợ chồng · Con cái · Vận hạn · Làm ăn</p></div>
+  <img class="an-trien" src="an-duong-minh-vang.png" width="56" height="56" alt="Ấn Dương Minh">
 </header>
 <nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
 
@@ -551,7 +550,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><img src="an-duong-minh.png" width="34" height="34" alt=""><div>Luận Tuổi Lạc Việt · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.0 · 30/12/2026</span></div></div>
+<div class="foot"><img src="an-duong-minh.png" width="34" height="34" alt=""><div>Luận Tuổi Lạc Việt · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.1 · 30/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
