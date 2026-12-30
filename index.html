@@ -2,47 +2,82 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Luận Tuổi Lạc Việt – Chuyên Sâu - TIEN.TQN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luận Tuổi Lạc Việt - TIEN.TQN</title>
+<meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm – TIEN.TQN, Hiệu Dương Minh.">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --do: #c0392b; --xanh: #1a6b3f; --xanh-dam: #145a34;
-  --vang: #8a6d00; --xam: #5a5a5a; --xam-nhat: #888;
+  --vang: #8a6d00; --xam: #5a5a5a; --xam-nhat: #767676;
   --bg: #f4f2ed; --card: #fff; --border: #ddd8c8;
   --shadow: 0 2px 8px rgba(0,0,0,0.09);
   --radius: 10px; --radius-sm: 6px;
   --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --thuy: #2563eb; --moc: #16a34a; --hoa: #dc2626; --kim: #6b7280; --tho: #b45309;
+  --thanh: 48px;
 }
-html { scroll-behavior: smooth; }
+html { scroll-padding-top: calc(var(--thanh) + 10px); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font); background: var(--bg); color: #222; line-height: 1.65; font-size: 15px; }
-header { background: linear-gradient(135deg, #6e1010 0%, #c0392b 60%, #922b21 100%); color: #fff; padding: 18px 16px 14px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-header h1 { font-size: clamp(17px,4.5vw,24px); letter-spacing: .5px; margin-bottom: 4px; }
-header p { font-size: clamp(11px,3vw,13px); opacity: .88; }
-.wrap { max-width: 900px; margin: 0 auto; padding: 14px 12px 40px; }
+button, input, select, textarea { font-family: inherit; }
+a { color: var(--xanh); }
+:focus-visible { outline: 2px solid var(--xanh); outline-offset: 2px; }
+header { background: linear-gradient(135deg, #6e1010 0%, #c0392b 60%, #922b21 100%); color: #fff; padding: 18px 16px 14px; text-align: center; }
+header h1 { font-size: clamp(18px,5vw,25px); letter-spacing: .5px; margin-bottom: 4px; }
+header p { font-size: clamp(12px,3.2vw,14px); opacity: .92; max-width: 620px; margin: 0 auto; }
+.ver { display: inline-block; font-size: 11px; background: rgba(255,255,255,.18); border-radius: 10px; padding: 1px 9px; margin-top: 6px; }
+/* Thanh trên cùng khi đang ở một mục */
+#thanh { position: sticky; top: 0; z-index: 60; height: var(--thanh); background: #7d1616; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+#thanh a, #thanh button { color: #fff; background: rgba(255,255,255,.16); border: none; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; line-height: 1.4; }
+#thanh a:hover, #thanh button:hover { background: rgba(255,255,255,.28); }
+#thanhTen { flex: 1; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+body.o-menu #thanh { display: none; }
+body:not(.o-menu) header { display: none; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 14px 12px 40px; }
+.view { display: none; } .view.mo { display: block; }
+/* Menu */
+.nhom-ten { font-size: 13px; font-weight: 700; color: var(--xam); margin: 16px 2px 8px; }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.dv { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 12px; text-decoration: none; color: #222; box-shadow: var(--shadow); }
+.dv:hover { border-color: var(--do); }
+.dv .ic { font-size: 22px; line-height: 1.2; }
+.dv b { display: block; font-size: 14.5px; line-height: 1.35; color: #8e2217; }
+.dv small { display: block; font-size: 12.5px; line-height: 1.45; color: var(--xam); margin-top: 3px; }
+@media(max-width:520px){ .menu { grid-template-columns: 1fr 1fr; gap: 8px; } .dv { flex-direction: column; gap: 4px; padding: 11px 10px; } }
+/* Khối, biểu mẫu */
 .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.card-title { color: var(--do); font-size: clamp(14px,3.5vw,18px); font-weight: 700; border-bottom: 2px solid var(--do); padding-bottom: 8px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media(max-width:480px){ .card { padding: 14px 11px; } }
+.card-title { color: var(--do); font-size: clamp(15px,3.6vw,18px); font-weight: 700; border-bottom: 2px solid var(--do); padding-bottom: 8px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sub-title { color: var(--xanh); font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media(max-width:480px){ .form-grid { grid-template-columns: 1fr; } }
-.field label { font-size: 12px; font-weight: 700; color: #444; display: block; margin-bottom: 4px; }
-.field input, .field select { width: 100%; padding: 9px 11px; border: 1.5px solid #ccc; border-radius: var(--radius-sm); font-size: 14px; background: #fafafa; }
+.form-grid.ba { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+@media(max-width:480px){ .form-grid { grid-template-columns: 1fr; } .form-grid.doi { grid-template-columns: 1fr 1fr; } }
+.field label { font-size: 12.5px; font-weight: 700; color: #444; display: block; margin-bottom: 4px; }
+.field input, .field select { width: 100%; padding: 9px 11px; border: 1.5px solid #ccc; border-radius: var(--radius-sm); font-size: 16px; background: #fafafa; color: #222; min-height: 42px; }
 .field input:focus, .field select:focus { outline: none; border-color: var(--xanh); background: #fff; }
-.hint { font-size: 11px; color: #777; margin-top: 3px; min-height: 15px; }
+.hint { font-size: 12px; color: #6b6b6b; margin-top: 3px; min-height: 15px; line-height: 1.45; }
 .hint.ok { color: var(--xanh); font-weight: 600; }
 .hint.err { color: var(--do); }
+.an { display: none !important; }
 .con-row { background: #faf8f3; border: 1px dashed #c5b89a; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: grid; grid-template-columns: 1.3fr 1fr 1.3fr auto; gap: 8px; align-items: start; }
-@media(max-width:560px){ .con-row { grid-template-columns: 1fr 1fr; } .btn-xoa { grid-column: 1/-1; justify-self: end; } }
-.btn-xoa { background: none; border: 1px solid #ccc; color: #888; border-radius: 50%; width: 24px; height: 24px; font-size: 11px; cursor: pointer; margin-top: 24px; }
+@media(max-width:560px){ .con-row { grid-template-columns: 1fr 1fr; } .con-row .field:first-child { grid-column: 1/-1; } .btn-xoa { grid-column: 1/-1; justify-self: end; margin-top: 0 !important; } }
+.btn-xoa { background: none; border: 1px solid #bbb; color: #666; border-radius: 50%; width: 30px; height: 30px; font-size: 12px; cursor: pointer; margin-top: 27px; }
 .btn-xoa:hover { background: #fdecea; border-color: var(--do); color: var(--do); }
-.btn { border: none; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; cursor: pointer; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px; }
-.btn-primary { background: var(--xanh); color: #fff; width: 100%; justify-content: center; padding: 13px; font-size: 15px; border-radius: 8px; }
-.btn-primary:hover { background: var(--xanh-dam); }
+.btn { border: none; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; cursor: pointer; padding: 9px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ece7d8; color: #333; text-decoration: none; min-height: 40px; }
+.btn:hover { filter: brightness(.96); }
+.btn-primary { background: var(--xanh); color: #fff; width: 100%; padding: 13px; font-size: 15px; border-radius: 8px; }
+.form-nhap > .btn-primary { margin-top: 12px; } .form-nhap > .divider + .btn-primary { margin-top: 0; }
+.btn-primary:hover { background: var(--xanh-dam); filter: none; }
 .btn-secondary { background: #7a6a3a; color: #fff; font-size: 13px; padding: 7px 14px; }
+.btn-do { background: #b03a2e; color: #fff; }
+.btn-xam { background: #5f6a6a; color: #fff; }
+.btn-xanh { background: var(--xanh); color: #fff; }
+.hang-nut { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.hang-nut .btn { flex: 1 1 150px; }
 .divider { border: none; border-top: 1px dashed var(--border); margin: 14px 0; }
-.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
-.rat-tot{background:#1a6b3f} .tot{background:#27ae60} .binh-thuong{background:#8a6d00} .xau{background:#e67e22} .rat-xau{background:#c0392b}
+.badge, .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; line-height: 1.5; }
+.rat-tot,.p-rattot{background:#1a6b3f} .tot,.p-tot{background:#1e8a4c} .binh-thuong,.p-trung{background:#8a6d00} .xau,.p-xau{background:#c2570c} .rat-xau,.p-ratxau{background:#c0392b}
 .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; border-radius: 8px; border: 1px solid var(--border); }
 table { width: 100%; border-collapse: collapse; min-width: 320px; }
 th { background: #f0ece0; font-size: 12px; font-weight: 700; padding: 8px 10px; text-align: left; color: #333; white-space: nowrap; }
@@ -51,96 +86,407 @@ tr:nth-child(even) td { background: #faf9f5; }
 .note { background: #fff8e6; border-left: 4px solid var(--vang); padding: 10px 12px; font-size: 13px; border-radius: 0 6px 6px 0; margin: 8px 0; }
 .warn { background: #fdecea; border-left: 4px solid var(--do); padding: 9px 12px; font-size: 13px; border-radius: 0 6px 6px 0; margin: 8px 0; }
 .good { background: #eafaf1; border-left: 4px solid #27ae60; padding: 9px 12px; font-size: 13px; border-radius: 0 6px 6px 0; margin: 8px 0; }
+.bao:empty { display: none; }
 .hanh-chip { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #fff; }
-.hanh-Thuy{background:var(--thuy)} .hanh-Moc{background:var(--moc)} .hanh-Hoa{background:var(--hoa)} .hanh-Kim{background:var(--kim)} .hanh-Tho{background:var(--tho)}
-.member-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 10px 0; }
+.hanh-Thuy{background:var(--thuy)} .hanh-Moc{background:#13803b} .hanh-Hoa{background:var(--hoa)} .hanh-Kim{background:var(--kim)} .hanh-Tho{background:var(--tho)}
+/* Luận gia đình */
+.member-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
 .member-card { background: linear-gradient(135deg, #fff, #f8f6f0); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; position: relative; overflow: hidden; }
 .member-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--moc); }
 .member-card.cha::before{background:var(--thuy)} .member-card.me::before{background:#e91e8c}
-.mc-role { font-size: 10px; color: var(--xam); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.mc-role { font-size: 12px; color: var(--xam); font-weight: 600; }
 .mc-name { font-size: 15px; font-weight: 800; color: #222; margin: 2px 0; }
 .mc-canchi { font-size: 12px; color: #555; }
 .pair-row { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fff; margin-bottom: 8px; }
 .pair-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; font-size: 13px; }
 .pair-lbl { font-size: 11px; font-weight: 800; color: #555; background: #f0ece0; padding: 3px 8px; border-radius: 4px; }
-.pair-body { font-size: 13px; line-height: 1.7; }
+.pair-body { font-size: 13.5px; line-height: 1.7; }
 .ds { font-size: 12px; color: #7d6608; background: #fef9e7; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
 .score-only { display: none; }
 body.chu .score-only { display: inline-block; }
 body.chu td.score-only, body.chu th.score-only { display: table-cell; }
-.ver { display: inline-block; font-size: 11px; background: rgba(255,255,255,.18); border-radius: 10px; padding: 1px 9px; margin-top: 6px; }
-.nguon ul { padding-left: 18px; } .nguon li { margin: 4px 0; }
 details { margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-summary { font-weight: 700; cursor: pointer; color: var(--xanh); padding: 10px 12px; background: #f5f3ec; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 6px; }
+summary { font-weight: 700; cursor: pointer; color: var(--xanh); padding: 10px 12px; background: #f5f3ec; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+summary::-webkit-details-marker { display: none; }
 summary::before { content: "▶"; font-size: 10px; transition: transform .2s; }
 details[open] summary::before { transform: rotate(90deg); }
-.details-body { padding: 12px; font-size: 13px; line-height: 1.65; }
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: 0; z-index: 50; background: var(--bg); padding: 8px 0; }
-.tab { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; color: #444; }
+.details-body { padding: 12px; font-size: 13.5px; line-height: 1.65; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; position: sticky; top: var(--thanh); z-index: 50; background: var(--bg); padding: 8px 0; }
+.tab { flex: 1; min-width: 0; padding: 9px 4px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 13px; line-height: 1.35; cursor: pointer; color: #444; }
 .tab.active { background: var(--do); color: #fff; border-color: var(--do); }
 .panel { display: none; } .panel.active { display: block; }
 .tb-outer { background: linear-gradient(135deg, #f8f6f0, #ece8db); border-radius: 12px; padding: 12px; margin: 12px 0; }
-.tb-legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 11px; margin-top: 8px; color: #555; }
+@media(max-width:480px){ .tb-outer { padding: 6px; } }
+.tb-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 11.5px; margin-top: 8px; color: #555; }
 .timeline { border-left: 3px solid var(--border); margin-left: 8px; padding-left: 14px; }
 .tl-item { position: relative; margin-bottom: 12px; }
 .tl-item::before { content: ""; position: absolute; left: -22px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--vang); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--vang); }
-.tl-moc { font-weight: 800; font-size: 13px; }
-.tl-luan { font-size: 13px; }
+.tl-moc { font-weight: 800; font-size: 13.5px; }
+.tl-luan { font-size: 13.5px; }
 .yr-row td { cursor: pointer; }
 .row-detail { display: none; } .row-detail.open { display: table-row; }
 .row-detail > td { background: #fffbf0 !important; border-top: 2px dashed #e8d88a; white-space: normal; }
 .tbl-fit table { min-width: 0; } .tbl-fit td, .tbl-fit th { padding: 6px 5px; font-size: 12px; } .tbl-fit .badge { padding: 2px 6px; font-size: 11px; }
-.tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 2px 2px; font-weight: 600; }
+.tag { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 10px; margin: 2px 2px; font-weight: 600; }
 .tag-tot{background:#d5f5e3;color:#1a5c34} .tag-xau{background:#fdecea;color:#922b21} .tag-trung{background:#fef9e7;color:#7d6608}
 .grp { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; font-weight: 900; font-size: 12px; color: #fff; }
 .grp-A{background:#1a6b3f} .grp-B{background:#8a6d00} .grp-C{background:#c0392b}
-.chu-toggle { font-size: 12px; display: flex; align-items: center; gap: 6px; color: #555; margin-top: 10px; }
-.foot { text-align: center; font-size: 12px; color: #888; margin-top: 20px; }
-@media print { .tabs, #formCard, .chu-toggle { display: none !important; } .panel { display: block !important; } .card { break-inside: avoid; } }
+.chu-toggle { font-size: 13px; display: flex; align-items: center; gap: 6px; color: #555; margin-top: 12px; }
+/* Sinh con trai gái, kiểm chứng */
+.trai { color: #1d4ed8; font-weight: 700; } .gai { color: #be185d; font-weight: 700; }
+.bang-tg { max-height: 65vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.bang-tg table { min-width: 0; text-align: center; }
+.bang-tg th { text-align: center; position: sticky; top: 0; z-index: 2; padding: 6px 3px; font-size: 11.5px; line-height: 1.35; white-space: normal; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.bang-tg th small { font-weight: 400; font-size: 11px; color: #666; display: block; }
+.bang-tg td { padding: 6px 3px; font-size: 13px; line-height: 1.4; }
+.bang-tg td small { display: block; color: #666; font-size: 11.5px; }
+.bang-tg tr:nth-child(even) td { background: transparent; }
+.bang-tg tr.r-chan td { background: #fff; } .bang-tg tr.r-le td { background: #f7f5ee; }
+.bang-tg tr.r-trai td { background: #eef4ff; } .bang-tg tr.r-gai td { background: #fdf0f6; }
+.da-qua td { opacity: .5; }
+.acc { font-size: 11px; font-weight: 700; } .acc.cao { color: #1e7a45; } .acc.thap { color: #b91c1c; }
+.tk { margin-bottom: 10px; font-size: 13px; } .tk div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.tk .thanh-tk { background: #e7e2d3; height: 8px; border-radius: 5px; overflow: hidden; margin-top: 3px; } .tk .thanh-tk i { display: block; height: 100%; }
+.nut-nho { border: none; border-radius: 6px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #fff; background: #7a6a3a; }
+.nut-nho.xoa { background: #b03a2e; }
+/* Tuổi trong năm */
+.rank { font-weight: 700; text-align: center; } .score { font-weight: 700; color: #b03a2e; text-align: center; white-space: nowrap; }
+.details ul { padding-left: 18px; font-size: 12.5px; } .details li { margin-bottom: 2px; } .penalty { color: #b03a2e; font-style: italic; }
+@media(max-width:640px){
+  .bang-tuoi thead { display: none; } .bang-tuoi table { min-width: 0; }
+  .bang-tuoi tr { display: grid; grid-template-columns: 34px 1.2fr 1.2fr 52px; border-top: 1px solid var(--border); padding: 6px 4px; }
+  .bang-tuoi td { border: none; padding: 3px 4px; background: none !important; } .bang-tuoi td.details { grid-column: 1/-1; padding-left: 38px; }
+  .bang-tuoi td[colspan] { grid-column: 1/-1; }
+}
+.dashboard-title { text-align: center; font-size: 15.5px; font-weight: 600; color: #7d1616; line-height: 1.6; margin: 4px 0 12px; }
+.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.summary-card, .compare-card { padding: 14px 10px; border-radius: 10px; text-align: center; color: #fff; }
+.summary-card h4, .compare-card h4 { font-size: 13px; font-weight: 600; opacity: .95; } .summary-card .value, .compare-card .value { font-size: 20px; font-weight: 800; }
+.summary-card .sub-info, .compare-card .sub-info { font-size: 13px; line-height: 1.5; }
+.summary-card.tuoi, .tuoi-a-card { background: #1f6aa5; } .summary-card.nam, .nam-card { background: #a93226; } .tuoi-b-card { background: #b9560b; }
+.chart-section-title { font-weight: 700; font-size: 14px; color: var(--xanh); margin-bottom: 8px; }
+.khung-bd { position: relative; width: 100%; height: 300px; } @media(max-width:600px){ .khung-bd { height: 250px; } }
+.legend-container { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: #444; margin-bottom: 6px; }
+.cham { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.detail-toggle-container { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.detail-mini-btn { border: 1.5px solid; background: #fff; border-radius: 16px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.detail-mini-btn.td { border-color: #1f6aa5; color: #1f6aa5; } .detail-mini-btn.td.active { background: #1f6aa5; color: #fff; }
+.detail-mini-btn.tc { border-color: #8e44ad; color: #8e44ad; } .detail-mini-btn.tc.active { background: #8e44ad; color: #fff; }
+.detail-mini-btn.tm { border-color: #a86400; color: #a86400; } .detail-mini-btn.tm.active { background: #a86400; color: #fff; }
+.detail-mini-btn.dc { border-color: #0e7c66; color: #0e7c66; } .detail-mini-btn.dc.active { background: #0e7c66; color: #fff; }
+.chon-thang { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-bottom: 8px; } .chon-thang select { font-size: 16px; padding: 7px 10px; border: 1.5px solid #ccc; border-radius: 6px; background: #fafafa; }
+.o-tuoi { border: 1.5px solid #1f6aa5; border-radius: 8px; padding: 10px; } .o-tuoi.b { border-color: #b9560b; } .o-tuoi .field + .field { margin-top: 8px; }
+#compareSummary { grid-template-columns: repeat(3, 1fr); } @media(max-width:480px){ #compareSummary { gap: 6px; } #compareSummary .compare-card { padding: 10px 4px; } #compareSummary .value { font-size: 16px; } #compareSummary h4, #compareSummary .sub-info { font-size: 12px; }
+  .tbl-fit td, .tbl-fit th { padding: 6px 3px; } .tbl-fit .badge, .tbl-fit .pill { font-size: 10px; padding: 2px 4px; letter-spacing: -.1px; } .tbl-fit th { white-space: normal; } }
+/* Chi tiết tuổi */
+.chitiet-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13.5px; border-bottom: 1px solid #f0ece0; } .chitiet-row:last-child { border-bottom: none; }
+.chitiet-val { color: #b03a2e; font-weight: 700; text-align: right; } .chitiet-val.v-tot { color: #1a6b3f; } .chitiet-val.v-tb { color: #8a6d00; }
+.src-tag { font-size: 12px; color: #6b6b6b; font-weight: 400; }
+.conclusion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .conclusion-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; } .conclusion-item span { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; margin-top: 4px; }
+.hoa-giai { margin-top: 8px; padding: 12px; background: #f6effa; border-left: 4px solid #8e44ad; border-radius: 0 6px 6px 0; color: #5b2c72; font-size: 13.5px; white-space: pre-line; }
+.cuoi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; font-size: 13.5px; } .cuoi-grid > div { padding: 12px; border-radius: 8px; }
+/* Hộp nổi */
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; overflow: auto; background: rgba(0,0,0,.5); padding: 16px 10px; }
+.modal-content { background: #fff; margin: 3vh auto; padding: 16px; max-width: 700px; border-radius: 10px; }
+.close-button { float: right; font-size: 26px; line-height: 1; border: none; background: none; cursor: pointer; color: #555; padding: 4px 8px; }
+#exportTextarea { width: 100%; height: 55vh; margin: 12px 0; font-size: 15px; line-height: 1.5; border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+.print-report-modal { display: none; position: fixed; z-index: 2000; inset: 0; overflow: auto; background: rgba(0,0,0,.7); }
+.print-report-content { background: #fff; margin: 14px auto; width: 210mm; max-width: 100%; }
+.print-controls { position: sticky; top: 0; display: flex; gap: 10px; justify-content: center; padding: 10px; background: rgba(0,0,0,.75); }
+.print-report-content img { width: 100%; display: block; margin: 4px 0 14px; }
+.xem-tiep { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; align-items: center; font-size: 13px; color: var(--xam); }
+.xem-tiep a { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 7px 13px; font-size: 13px; font-weight: 700; text-decoration: none; color: #8e2217; }
+.xem-tiep a:hover { border-color: var(--do); }
+.nguon ul { padding-left: 18px; font-size: 13.5px; } .nguon li { margin: 5px 0; }
+.foot { text-align: center; font-size: 12.5px; color: var(--xam-nhat); margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-report-content img { max-height: 58mm; object-fit: contain; margin-bottom: 6px; } .print-report-content > div { padding: 0 !important; }
+  body { background: #fff; } header, #thanh, .tabs, .form-nhap, .xem-tiep, .khong-in, .hang-nut { display: none !important; }
+  .panel { display: block !important; } .card { break-inside: avoid; box-shadow: none; } .bang-tg { max-height: none; overflow: visible; } .bang-tg th { position: static; }
+  .wrap { max-width: none; padding: 0; }
+  body.in-bao-cao .wrap, body.in-bao-cao .print-controls { display: none !important; }
+  body.in-bao-cao .print-report-modal { position: static; background: none; overflow: visible; } body.in-bao-cao .print-report-content { margin: 0; width: auto; }
+}
 </style>
 </head>
-<body>
+<body class="o-menu">
 <header>
   <h1>⚡ LUẬN TUỔI LẠC VIỆT - TIEN.TQN</h1>
-  <p>Luận tuổi Vợ Chồng – Con cái · Chọn năm sinh con · Vận hạn gia đình — theo Luận Tuổi Lạc Việt & Lạc Thư Hoa Giáp</p>
-  <span class="ver">Phiên bản v2.5.4 · 30/12/2026</span>
+  <p>Luận tuổi vợ chồng, gia đình · Chọn năm sinh con · Sinh con trai gái · Vận hạn · Tuổi cưới · Tuổi tốt trong năm</p>
+  <span class="ver">Phiên bản v3.0.0 · 30/12/2026</span>
 </header>
+<nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
 
-<div class="wrap">
-<div class="card" id="formCard">
-  <div class="card-title">⚙️ Thông tin gia đình</div>
-  <div class="form-grid">
-    <div class="field">
-      <label>📅 CHỒNG – năm sinh hoặc ngày dương lịch</label>
-      <input type="text" id="namChong" placeholder="VD: 1988 hoặc 15/01/1988" oninput="xemTruoc(this)">
-      <div class="hint"></div>
+<main class="wrap">
+
+<!-- ═════ MENU ═════ -->
+<section class="view" id="v-menu"></section>
+
+<!-- ═════ GIA ĐÌNH: vợ chồng · gia đình · chọn năm · vận hạn ═════ -->
+<section class="view" id="v-gd">
+  <div class="card form-nhap" id="formCard">
+    <div class="card-title" id="gdTieuDe">⚙️ Thông tin gia đình</div>
+    <p class="hint" id="gdMoTa" style="margin:-6px 0 10px;font-size:13px"></p>
+    <div class="form-grid">
+      <div class="field"><label for="namChong">📅 CHỒNG – năm sinh hoặc ngày dương lịch</label><input type="text" id="namChong" data-dong="chong" autocomplete="off" placeholder="VD: 1988 hoặc 15/01/1988"><div class="hint"></div></div>
+      <div class="field"><label for="namVo">📅 VỢ – năm sinh hoặc ngày dương lịch</label><input type="text" id="namVo" data-dong="vo" autocomplete="off" placeholder="VD: 1990 hoặc 02/02/1990"><div class="hint"></div></div>
     </div>
-    <div class="field">
-      <label>📅 VỢ – năm sinh hoặc ngày dương lịch</label>
-      <input type="text" id="namVo" placeholder="VD: 1990 hoặc 02/02/1990" oninput="xemTruoc(this)">
-      <div class="hint"></div>
+    <div class="note" style="font-size:12.5px">Sinh tháng 1–2 dương lịch nên nhập <strong>ngày/tháng/năm</strong> để tính đúng năm âm (trước Tết thuộc năm cũ).</div>
+    <div id="khoiCon">
+      <div class="sub-title">👨‍👩‍👧‍👦 Các con (kể cả con nuôi, con riêng)</div>
+      <div id="childrenBox"></div>
+      <button type="button" class="btn btn-secondary" onclick="themCon()">+ Thêm con</button>
+    </div>
+    <hr class="divider">
+    <div class="form-grid doi">
+      <div class="field"><label for="namXem">📆 Năm xem</label><input type="number" inputmode="numeric" id="namXem" min="1900" max="2100"></div>
+      <div class="field" id="oTuNam"><label for="tuNam">🍼 Sinh con: từ năm</label><input type="number" inputmode="numeric" id="tuNam" min="1900" max="2100"></div>
+    </div>
+    <hr class="divider">
+    <button type="button" class="btn btn-primary" id="nutLuan" onclick="chayLuanGiai()">🔍 PHÂN TÍCH & LUẬN GIẢI</button>
+    <label class="chu-toggle"><input type="checkbox" id="cheDoChu" onchange="document.body.classList.toggle('chu',this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
+  </div>
+  <div id="result"></div>
+</section>
+
+<!-- ═════ SINH CON TRAI GÁI ═════ -->
+<section class="view" id="v-tg">
+  <div class="note">Dân gian ta có câu: 'Người tính không bằng trời tính'. Xin lưu ý mọi chuyện thuận tự nhiên là tốt nhất. Kết quả dưới khá chính xác, nhưng còn số phận sinh trai gái lại là chuyện khác. Muốn thay đổi số phận, trước tiên phải tạo phúc đức. Chúc vạn sự như ý! - SP Thiên Sứ</div>
+  <div class="card">
+    <div class="card-title">👶 Dự đoán sinh con trai gái</div>
+    <div class="form-nhap">
+      <div class="form-grid doi">
+        <div class="field"><label for="namSinhChong">Năm sinh chồng</label><input type="text" id="namSinhChong" data-dong="chong" autocomplete="off" placeholder="VD: 1993"><div class="hint"></div></div>
+        <div class="field"><label for="namSinhVo">Năm sinh vợ</label><input type="text" id="namSinhVo" data-dong="vo" autocomplete="off" placeholder="VD: 1995"><div class="hint"></div></div>
+        <div class="field"><label for="namDuSinh">Năm dự sinh (âm lịch)</label><input type="number" inputmode="numeric" id="namDuSinh" min="1900" max="2100"></div>
+        <div class="field"><label for="filterOption">Lọc kết quả</label><select id="filterOption" onchange="calculate()"><option value="ALL">Tất cả tháng</option><option value="BOY">Lọc tháng TRAI</option><option value="GIRL">Lọc tháng GÁI</option></select></div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="calculate()">🔍 TÍNH THÁNG TRAI GÁI</button>
+    </div>
+    <div id="thongBao" class="bao"></div>
+    <div id="khoiTG" class="an">
+      <p class="hint" style="margin:8px 0">Tháng tính theo âm lịch. <strong>Sách</strong> = Luận Tuổi Lạc Việt (Thầy Thiên Sứ); <strong>ngoài</strong> = nguồn bổ sung TIEN.TQN; *PP3 tuổi mẹ 41–45 là nguồn ngoài, ngoài 18–45 tuổi thì không xét (—). Phần trăm cạnh tên phương pháp là tỷ lệ đúng trên các mẫu kiểm chứng đã lưu.</p>
+      <div class="bang-tg"><table id="resultTable"><thead><tr>
+        <th>Cấn bầu</th><th>Sinh</th>
+        <th>PP1 <span id="pp1-acc" class="acc"></span><small>Tổng Tuổi · sách</small></th>
+        <th>PP2 <span id="pp2-acc" class="acc"></span><small>Tháng Sinh · sách</small></th>
+        <th>PP3 <span id="pp3-acc" class="acc"></span><small>Vạn Sự · sách*</small></th>
+        <th>PP4 <span id="pp4-acc" class="acc"></span><small>Bát Quái · ngoài</small></th>
+        <th>Kết luận <span id="pp5-acc" class="acc"></span><small>≥3/4 phiếu</small></th>
+      </tr></thead><tbody id="resultBody"></tbody></table></div>
     </div>
   </div>
-  <div class="note" style="font-size:12px">Sinh tháng 1–2 dương lịch nên nhập <strong>ngày/tháng/năm</strong> để tính đúng năm âm (trước Tết thuộc năm cũ).</div>
-  <hr class="divider">
-  <div class="sub-title">👨‍👩‍👧‍👦 Các con (kể cả con nuôi, con riêng)</div>
-  <div id="childrenBox"></div>
-  <button class="btn btn-secondary" onclick="themCon()">+ Thêm con</button>
-  <hr class="divider">
-  <div class="form-grid">
-    <div class="field"><label>📆 Năm xem (năm hiện tại)</label><input type="number" id="namXem" min="1900" max="2100"></div>
-    <div class="field"><label>🍼 Gợi ý sinh con: từ năm</label><input type="number" id="tuNam" min="1900" max="2100"></div>
+  <div class="xem-tiep" data-tiep="chon-nam gia-dinh kiem-chung"></div>
+</section>
+
+<!-- ═════ KIỂM CHỨNG TRAI GÁI ═════ -->
+<section class="view" id="v-kc">
+  <div class="card form-nhap">
+    <div class="card-title">🧪 Kiểm chứng thực tế</div>
+    <p class="hint" style="margin:-6px 0 10px;font-size:13px">Lưu dữ liệu các bé đã sinh để xem độ chuẩn xác của thuật toán. Mẫu chỉ nằm trong trình duyệt của máy này, nên thỉnh thoảng bấm Xuất để giữ một bản.</p>
+    <input type="hidden" id="editId" value="">
+    <div class="field"><label for="kcLoaiNhap">Cách cung cấp dữ liệu thời gian</label><select id="kcLoaiNhap" onchange="updateKcLabels()"><option value="bau">Dựa vào Năm/Tháng CẤN BẦU (Thụ thai)</option><option value="sinh">Dựa vào Năm/Tháng SINH BÉ</option></select></div>
+    <div class="form-grid doi" style="margin-top:10px">
+      <div class="field"><label for="kcChong">Năm sinh Bố (âm lịch)</label><input type="number" inputmode="numeric" id="kcChong" placeholder="VD: 1990"></div>
+      <div class="field"><label for="kcVo">Năm sinh Mẹ (âm lịch)</label><input type="number" inputmode="numeric" id="kcVo" placeholder="VD: 1992"></div>
+      <div class="field"><label for="kcNambau" id="lblNambau">Năm cấn bầu</label><input type="number" inputmode="numeric" id="kcNambau" placeholder="VD: 2020"></div>
+      <div class="field"><label for="kcThang" id="lblThangbau">Tháng bầu (Âm)</label><input type="number" inputmode="numeric" id="kcThang" min="1" max="12" placeholder="1-12"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="kcGioiTinh">Giới tính thực tế của bé</label><select id="kcGioiTinh"><option value="1">👦 Bé Trai</option><option value="0">👧 Bé Gái</option></select></div>
+    <div id="kcBao" class="bao"></div>
+    <div class="hang-nut"><button type="button" class="btn btn-xanh" id="btnSave" onclick="saveCheck()">LƯU DỮ LIỆU</button><button type="button" class="btn" onclick="resetForm()">HỦY</button></div>
   </div>
-  <hr class="divider">
-  <button class="btn btn-primary" onclick="chayLuanGiai()">🔍 PHÂN TÍCH & LUẬN GIẢI</button>
-  <label class="chu-toggle"><input type="checkbox" id="cheDoChu" onchange="document.body.classList.toggle('chu',this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
-</div>
-<div id="result"></div>
-<details class="nguon"><summary>📚 Nguồn kiến thức</summary><div class="details-body"><ul>
-  <li><strong>Luận Tuổi Lạc Việt (Toàn tập)</strong> – Thầy Thiên Sứ: Bài II (Thiên Can Hậu Thiên theo Hà Đồ), Bài V (Thiên Can vợ chồng), Bài VI (Thân Mạng vợ chồng), Bài VIII (cách cục Địa Chi), Bài IX (cha mẹ với con, Tương Thừa), Bài X (hóa giải tương khắc), Bài XI (chọn năm sinh con), Bài XII (vận hạn năm, tháng).</li>
-  <li><strong>Theo bảng của Thầy (TIEN.TQN)</strong>: nạp âm Lạc Thư Hoa Giáp; tính chất 9 sao Cửu Diệu bổ sung cho Bài XII, tính từ 12 tuổi âm.</li>
-  <li>Mức tuổi mẹ khuyến nghị: đến 42 tuổi âm.</li></ul></div></details>
-<div class="foot">TIEN.TQN – Hiệu Dương Minh · v2.5.4</div>
+  <div class="card">
+    <div class="card-title">📊 Tỷ lệ chính xác <span id="totalRecords" class="tag tag-trung">Mẫu: 0</span></div>
+    <div id="statsContainer"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🗂️ Danh sách mẫu đã lưu</div>
+    <div class="hang-nut"><button type="button" class="btn" onclick="xuatJSON()">⬇ Xuất tệp</button><label class="btn">⬆ Nhập tệp<input type="file" id="tepNhap" accept=".json" style="position:absolute;width:1px;height:1px;opacity:0" onchange="nhapJSON(this)"></label></div>
+    <div class="tbl-wrap tbl-fit"><table><thead><tr><th>Bố/Mẹ</th><th>Cấn bầu</th><th>Thực tế</th><th class="khong-in">Tùy chọn</th></tr></thead><tbody id="listSamples"></tbody></table></div>
+  </div>
+  <div class="xem-tiep" data-tiep="trai-gai"></div>
+</section>
+
+<!-- ═════ TUỔI CƯỚI, THÁNG CƯỚI ═════ -->
+<section class="view" id="v-cuoi">
+  <div class="card form-nhap">
+    <div class="card-title">💍 Tuổi cưới, tháng cưới</div>
+    <div class="form-grid ba">
+      <div class="field"><label for="cuoiChong">👨 Chú rể – năm sinh hoặc ngày dương</label><input type="text" id="cuoiChong" data-dong="chong" autocomplete="off" placeholder="VD: 1998"><div class="hint"></div></div>
+      <div class="field"><label for="cuoiVo">👩 Cô dâu – năm sinh hoặc ngày dương</label><input type="text" id="cuoiVo" data-dong="vo" autocomplete="off" placeholder="VD: 2000"><div class="hint"></div></div>
+      <div class="field"><label for="cuoiNam">📆 Xem từ năm</label><input type="number" inputmode="numeric" id="cuoiNam" min="1900" max="2100"></div>
+    </div>
+    <p class="hint">Chỉ có một người cũng xem được.</p>
+    <button type="button" class="btn btn-primary" onclick="xemCuoi()">🔍 XEM TUỔI CƯỚI, THÁNG CƯỚI</button>
+  </div>
+  <div id="cuoiKQ"></div>
+</section>
+
+<!-- ═════ TUỔI TỐT / XẤU TRONG NĂM ═════ -->
+<section class="view" id="v-tn">
+  <div class="card form-nhap">
+    <div class="card-title">🌟 Tuổi tốt, xấu trong năm</div>
+    <div class="form-grid doi">
+      <div class="field"><label for="yearSelect">Năm cần xem</label><select id="yearSelect"></select></div>
+      <div class="field"><label for="t1Gioi">Người được xét</label><select id="t1Gioi"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+    </div>
+    <div class="hang-nut" id="namNhanh" style="margin-bottom:0"></div>
+    <div class="hang-nut">
+      <button type="button" id="viewGoodButton" class="btn btn-xanh">10 tuổi tốt nhất</button>
+      <button type="button" id="viewBadButton" class="btn btn-do">10 tuổi xấu nhất</button>
+      <button type="button" id="viewAllButton" class="btn btn-xam">Bảng 60 Hoa Giáp</button>
+    </div>
+    <details><summary>Cách chấm điểm</summary><div class="details-body">Điểm theo Luận Tuổi Lạc Việt (Bài XII): Thiên Can năm ↔ Thiên Can tuổi (Tiên Thiên + Hậu Thiên), hành khí năm (nạp âm Lạc Thư) ↔ Thân Mạng, Địa Chi năm (Thái Tuế, Xung, Tam Tai, Hợp), sao Cửu Diệu. Nam chủ Thiên Can; Nữ chủ Thân Mạng & Địa Chi. Danh sách tốt đã loại tuổi phạm Tam Tai / Thái Tuế / Xung Thái Tuế.</div></details>
+  </div>
+  <div class="card">
+    <div class="card-title" id="resultsHeader"></div>
+    <div class="tbl-wrap bang-tuoi"><table><thead><tr><th>Hạng</th><th>Tuổi</th><th>Mệnh</th><th>Điểm</th><th>Chi tiết</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+    <div class="hang-nut"><button type="button" id="exportGoodButton" class="btn btn-xanh">⬇ Xuất danh sách tốt</button><button type="button" id="exportBadButton" class="btn btn-do">⬇ Xuất danh sách xấu</button></div>
+  </div>
+  <div class="xem-tiep" data-tiep="chi-tiet bieu-do so-sanh"></div>
+</section>
+
+<!-- ═════ CHI TIẾT TUỔI ═════ -->
+<section class="view" id="v-ct">
+  <div class="card form-nhap">
+    <div class="card-title">🔎 Chi tiết tuổi trong năm</div>
+    <div class="form-grid ba">
+      <div class="field"><label for="ctNamSinh">🎂 Năm sinh hoặc ngày dương lịch</label><input type="text" id="ctNamSinh" autocomplete="off" placeholder="1993 hoặc 15/01/1993"><div class="hint"></div></div>
+      <div class="field"><label for="ctGioiTinh">⚤ Giới tính</label><select id="ctGioiTinh"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+      <div class="field"><label for="ctNamXem">📆 Năm xem</label><input type="number" inputmode="numeric" id="ctNamXem" min="1900" max="2100"></div>
+    </div>
+    <div id="ctBao" class="bao"></div>
+    <button type="button" class="btn btn-primary" onclick="generateChiTiet()">🔍 XEM CHI TIẾT</button>
+  </div>
+  <div id="chiTietResult" style="display:none">
+    <div class="card"><div class="card-title" id="ctTitle"></div><p id="ctSub" style="font-size:13.5px;color:#555;margin-bottom:6px"></p>
+      <div class="sub-title">Thông tin bản mệnh</div>
+      <div class="chitiet-row"><strong>Can Chi:</strong> <span class="chitiet-val" id="ctCanChi"></span></div>
+      <div class="chitiet-row"><strong>Nạp Âm (Lạc Thư):</strong> <span class="chitiet-val" id="ctNapAm"></span></div>
+      <div class="chitiet-row"><strong>Tuổi (Âm Lịch):</strong> <span class="chitiet-val v-tot" id="ctTuoi"></span></div>
+      <div class="sub-title">Thái Tuế & Tam Tai</div>
+      <div class="chitiet-row"><strong>Tam Tai:</strong> <span class="chitiet-val" id="ctTamTai"></span></div>
+      <div class="chitiet-row"><strong>Thái Tuế:</strong> <span class="chitiet-val" id="ctThaiTue"></span></div>
+      <div class="chitiet-row"><strong>Xung Thái Tuế:</strong> <span class="chitiet-val" id="ctXungThaiTue"></span></div>
+      <div class="sub-title">Hạn Hoang Ốc & Kim Lâu <span class="src-tag">(chỉ xét làm nhà)</span></div>
+      <div class="chitiet-row"><strong>Hoang Ốc:</strong> <span class="chitiet-val" id="ctHoangOc"></span></div>
+      <div class="chitiet-row"><strong>Kim Lâu:</strong> <span class="chitiet-val" id="ctKimLau"></span></div>
+    </div>
+    <div class="card"><div class="card-title">🏁 Tổng kết hành sự trong năm</div>
+      <div class="conclusion-grid"><div class="conclusion-item">Động Thổ<span id="ctDongTho"></span></div><div class="conclusion-item">Cưới Hỏi<span id="ctCuoiHoi"></span></div></div></div>
+    <div class="card"><div class="card-title">📅 Vận năm theo Luận Tuổi Lạc Việt (Bài XII)</div><div id="ctVanNam" style="font-size:14px;line-height:1.7"></div></div>
+    <div class="card"><div class="card-title">⭐ Hạn Cửu Tinh</div>
+      <div class="chitiet-row"><strong>Sao Chiếu Mệnh:</strong> <span class="chitiet-val v-tb" id="ctSaoChieu"></span></div>
+      <div id="rowTinhChatSao" style="font-size:13.5px;padding:6px 0"><strong>Tính chất <span class="src-tag">(Bài XII)</span>:</strong> <span id="ctTinhChatSao"></span></div>
+      <div id="rowHoaGiai"><button type="button" id="btnHoaGiai" class="btn" style="background:#7d3c98;color:#fff" onclick="toggleHoaGiai()">✨ Xem cách hoá giải</button><div id="ctHoaGiai" class="hoa-giai" style="display:none"></div></div>
+    </div>
+    <div class="card"><div class="card-title">🗓️ Vận các tháng âm lịch</div><div class="tbl-wrap tbl-fit"><table><thead><tr><th>Tháng</th><th>Can chi · Hành khí</th><th>Đánh giá</th><th>Lưu ý</th></tr></thead><tbody id="ctThang"></tbody></table></div></div>
+    <div class="card" id="cardCuoi"><div class="card-title">💍 Cưới hỏi</div><div id="ctCuoi"></div></div>
+    <div class="xem-tiep"><span>Xem tiếp:</span><a href="#bieu-do" onclick="sangBieuDo()">📊 Biểu đồ của tuổi này</a><a href="#so-sanh">⚖️ So sánh 2 tuổi</a><a href="#tuoi-tot">🌟 Tuổi tốt trong năm</a></div>
+  </div>
+</section>
+
+<!-- ═════ BIỂU ĐỒ ĐỊNH LƯỢNG ═════ -->
+<section class="view" id="v-bd">
+  <div class="card form-nhap">
+    <div class="card-title">📊 Biểu đồ tương tác tuổi trong năm</div>
+    <div class="form-grid ba">
+      <div class="field"><label for="dlTuoiSelect">🎂 Tuổi xem</label><select id="dlTuoiSelect"></select></div>
+      <div class="field"><label for="dlGenderSelect">⚤ Giới tính</label><select id="dlGenderSelect"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+      <div class="field"><label for="dlYearSelect">📆 Năm xem</label><select id="dlYearSelect"></select></div>
+    </div>
+    <div id="dlBao" class="bao"></div>
+    <div class="hang-nut"><button type="button" class="btn btn-xanh" onclick="generateDashboard()">🔍 Xem kết quả</button><button type="button" class="btn" onclick="openPrintReport()">📄 Xuất kết quả</button></div>
+  </div>
+  <div id="dashboardTitle" class="dashboard-title" style="display:none"></div>
+  <div id="summaryCards" class="summary-cards" style="display:none"></div>
+  <div id="yearChartSection" class="card" style="display:none">
+    <div class="chart-section-title">Tương tác trong 7 năm (3 năm trước, năm xem, 3 năm sau)</div>
+    <div class="legend-container"><span><i class="cham" style="background:#e74c3c"></i>Tam Tai</span><span><i class="cham" style="background:#1e8449"></i>Thái Tuế</span><span><i class="cham" style="background:#9b59b6"></i>Xung Thái Tuế</span></div>
+    <div class="detail-toggle-container khong-in"><button type="button" class="detail-mini-btn td active" onclick="toggleDetailLine('year','td')">Tổng điểm</button><button type="button" class="detail-mini-btn tc" onclick="toggleDetailLine('year','tc')">Thiên Can</button><button type="button" class="detail-mini-btn tm" onclick="toggleDetailLine('year','tm')">Thân Mạng</button><button type="button" class="detail-mini-btn dc" onclick="toggleDetailLine('year','dc')">Địa Chi</button></div>
+    <div class="khung-bd"><canvas id="yearChart"></canvas></div>
+  </div>
+  <div id="monthChartSection" class="card" style="display:none">
+    <div class="chart-section-title">Tương tác các tháng âm lịch trong năm (kể cả tháng nhuận)</div>
+    <div class="detail-toggle-container khong-in"><button type="button" class="detail-mini-btn td active" onclick="toggleDetailLine('month','td')">Tổng điểm</button><button type="button" class="detail-mini-btn tc" onclick="toggleDetailLine('month','tc')">Thiên Can</button><button type="button" class="detail-mini-btn tm" onclick="toggleDetailLine('month','tm')">Thân Mạng</button><button type="button" class="detail-mini-btn dc" onclick="toggleDetailLine('month','dc')">Địa Chi</button></div>
+    <div class="khung-bd"><canvas id="monthChart"></canvas></div>
+  </div>
+  <div id="dayChartSection" class="card" style="display:none">
+    <div class="chart-section-title">Tương tác các ngày trong tháng âm lịch</div>
+    <div class="chon-thang"><label for="dayMonthSelect"><strong>Tháng âm lịch:</strong></label><select id="dayMonthSelect" onchange="updateDayChart()"></select></div>
+    <div class="khung-bd"><canvas id="dayChart"></canvas></div>
+  </div>
+  <div class="xem-tiep" data-tiep="so-sanh chi-tiet tuoi-tot"></div>
+</section>
+
+<!-- ═════ SO SÁNH 2 TUỔI ═════ -->
+<section class="view" id="v-ss">
+  <div class="card form-nhap">
+    <div class="card-title">⚖️ So sánh 2 tuổi trong năm</div>
+    <div class="field" style="margin-bottom:10px"><label for="cpYearSelect">📆 Năm xem</label><select id="cpYearSelect"></select></div>
+    <div class="form-grid">
+      <div class="o-tuoi"><div class="field"><label for="cpTuoiASelect">🔵 Tuổi A</label><select id="cpTuoiASelect"></select></div><div class="field"><select id="cpGioiA" aria-label="Giới tính tuổi A"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div></div>
+      <div class="o-tuoi b"><div class="field"><label for="cpTuoiBSelect">🟠 Tuổi B</label><select id="cpTuoiBSelect"></select></div><div class="field"><select id="cpGioiB" aria-label="Giới tính tuổi B"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div></div>
+    </div>
+    <div id="cpBao" class="bao"></div>
+    <button type="button" class="btn btn-primary" onclick="generateCompare()">🔍 SO SÁNH TƯƠNG TÁC</button>
+  </div>
+  <div id="compareTitle" class="dashboard-title" style="display:none"></div>
+  <div id="compareSummary" class="summary-cards" style="display:none"><div class="compare-card tuoi-a-card" id="cpCardA"></div><div class="compare-card nam-card" id="cpCardNam"></div><div class="compare-card tuoi-b-card" id="cpCardB"></div></div>
+  <div id="cpYearChartSection" class="card" style="display:none">
+    <div class="chart-section-title">Tương tác trong 7 năm</div>
+    <div class="legend-container"><span id="cpLegendA">🔵</span><span id="cpLegendB">🟠</span><span><i class="cham" style="background:#e74c3c"></i>Tam Tai</span><span><i class="cham" style="background:#1e8449"></i>Thái Tuế</span><span><i class="cham" style="background:#9b59b6"></i>Xung Thái Tuế</span></div>
+    <div class="khung-bd"><canvas id="cpYearChart"></canvas></div>
+  </div>
+  <div id="cpMonthChartSection" class="card" style="display:none"><div class="chart-section-title">Tương tác các tháng âm lịch</div><div class="khung-bd"><canvas id="cpMonthChart"></canvas></div></div>
+  <div id="cpDayChartSection" class="card" style="display:none">
+    <div class="chart-section-title">Tương tác các ngày trong tháng âm lịch</div>
+    <div class="chon-thang"><label for="cpDayMonthSelect"><strong>Tháng âm lịch:</strong></label><select id="cpDayMonthSelect" onchange="updateCompareDayChart()"></select></div>
+    <div class="khung-bd"><canvas id="cpDayChart"></canvas></div>
+  </div>
+  <div class="xem-tiep" data-tiep="bieu-do chi-tiet"></div>
+</section>
+
+<!-- ═════ NGUỒN KIẾN THỨC ═════ -->
+<section class="view" id="v-nguon">
+  <div class="card nguon"><div class="card-title">📚 Nguồn kiến thức</div>
+    <div class="sub-title">Theo tài liệu</div>
+    <ul>
+      <li><strong>Luận Tuổi Lạc Việt (Toàn tập)</strong> – Thầy Thiên Sứ:
+        <ul>
+          <li>Bài II (Thiên Can Hậu Thiên theo Hà Đồ), Bài V (Thiên Can vợ chồng), Bài VI (Thân Mạng vợ chồng), Bài VIII (cách cục Địa Chi), Bài IX (cha mẹ với con, Tương Thừa), Bài X (hóa giải tương khắc), Bài XI (chọn năm sinh con).</li>
+          <li>Bài X đọc thêm (Kim Lâu, Hoang Ốc chỉ dùng cho làm nhà), Bài XI đọc thêm (tháng cưới).</li>
+          <li>Bài XII (vận năm, tháng; Thái Tuế, Tam Tai, Cửu Diệu).</li>
+          <li>Sinh con trai gái: PP1 Tổng tuổi, PP2 Tháng sinh, PP3 Vạn Sự (mẹ 18–40 tuổi).</li>
+        </ul></li>
+      <li><strong>Bảng tháng cưới</strong>: bảng Thầy Thiên Sứ (Nguyễn Vũ Tuấn Anh hiệu chỉnh) và bảng TĐQH.</li>
+    </ul>
+    <div class="sub-title">Theo bảng của Thầy (TIEN.TQN)</div>
+    <ul>
+      <li>Nạp âm Lạc Thư Hoa Giáp.</li>
+      <li>Cách tính Hoang Ốc, Kim Lâu.</li>
+      <li>Tính chất 9 sao Cửu Diệu bổ sung cho Bài XII (tính từ 12 tuổi âm) và cách hóa giải.</li>
+      <li>Sinh con trai gái, ngoài sách: PP3 Vạn Sự cho mẹ 41–45 tuổi, PP4 Bát Quái.</li>
+    </ul>
+    <div class="sub-title">Mức đang dùng trên trang</div>
+    <ul>
+      <li>Kết luận trai, gái khi từ 3 phương pháp cùng ra một kết quả.</li>
+      <li>Tuổi mẹ khuyến nghị: đến 42 tuổi âm.</li>
+      <li>Kết luận động thổ từ 18 tuổi; cưới hỏi nam từ 20 tuổi, nữ từ 18 tuổi.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.0.0 · <a href="#nguon">Nguồn kiến thức</a></div>
+</main>
+
+<div id="exportModal" class="modal"><div class="modal-content"><button type="button" class="close-button" aria-label="Đóng">&times;</button><h2 id="modalHeader" style="font-size:18px"></h2><textarea id="exportTextarea" readonly></textarea><button type="button" class="btn btn-xanh" id="nutChep" onclick="chepXuat()">📋 Chép nội dung</button></div></div>
+<div id="printReportModal" class="print-report-modal">
+  <div class="print-controls"><button type="button" class="btn btn-xanh" onclick="printReport()">🖨️ In / Lưu PDF</button><button type="button" class="btn" onclick="closePrintReport()">✕ Đóng</button></div>
+  <div class="print-report-content" id="printReportContent"></div>
 </div>
 
 <script>
@@ -1396,7 +1742,7 @@ var LT = (function () {
 
 </script>
 <script>
-/* ═══════════════════ GIAO DIỆN – LUẬN TUỔI LẠC VIỆT ═══════════════════ */
+/* ═══════════════════ LUẬN GIA ĐÌNH · CHỌN NĂM SINH CON · VẬN HẠN ═══════════════════ */
 /* Năm âm lịch hiện tại (giờ Việt Nam) – trước Tết vẫn là năm cũ, giống bot */
 function homNayAm() { const n = new Date(Date.now() + 7 * 3600000); return LT.duongSangAm(n.getUTCDate(), n.getUTCMonth() + 1, n.getUTCFullYear(), 7); }
 function namAmNay() { return homNayAm()[2]; }
@@ -1425,10 +1771,10 @@ function themCon(v) {
   v = v || {};
   const div = document.createElement("div"); div.className = "con-row";
   div.innerHTML = `
-    <div class="field"><label>Năm / ngày sinh</label><input type="text" class="con-nam" placeholder="VD: 2015" value="${v.nam||""}" oninput="xemTruoc(this)"><div class="hint"></div></div>
+    <div class="field"><label>Năm / ngày sinh</label><input type="text" class="con-nam" placeholder="VD: 2015" value="${v.nam||""}" autocomplete="off" oninput="xemTruoc(this)"><div class="hint"></div></div>
     <div class="field"><label>Giới tính</label><select class="con-gioi"><option value="nam">Con trai</option><option value="nu">Con gái</option></select></div>
     <div class="field"><label>Loại</label><select class="con-loai"><option value="ruot">Con ruột</option><option value="nuoi">Con nuôi</option><option value="rieng_chong">Con riêng của chồng</option><option value="rieng_vo">Con riêng của vợ</option></select></div>
-    <button type="button" class="btn-xoa" onclick="this.parentElement.remove()" title="Xóa">✕</button>`;
+    <button type="button" class="btn-xoa" onclick="this.parentElement.remove()" title="Xóa con này" aria-label="Xóa con này">✕</button>`;
   document.getElementById("childrenBox").appendChild(div);
   if (v.gioi) div.querySelector(".con-gioi").value = v.gioi;
   if (v.nam) xemTruoc(div.querySelector(".con-nam"));
@@ -1599,8 +1945,8 @@ function ghiChuNgan(ds) { // gom theo loại vướng, mỗi loại một dòng 
 }
 function renderChonNam(kq) {
   const ut = kq.dungLai, dung = !!(ut && ut.dung);
-  // Năm mẹ quá tuổi xếp cuối bảng; trong từng nhóm giữ thứ tự của lõi
-  const trong = kq.goiY.filter(r => !quaTuoi(r.bac, r.tuoiMe)), qua = kq.goiY.filter(r => quaTuoi(r.bac, r.tuoiMe)), ds = trong.concat(qua);
+  // Năm mẹ quá tuổi xếp cuối bảng; nhóm trên giữ thứ tự của lõi, nhóm quá tuổi xếp theo điểm
+  const trong = kq.goiY.filter(r => !quaTuoi(r.bac, r.tuoiMe)), qua = kq.goiY.filter(r => quaTuoi(r.bac, r.tuoiMe)).sort((a, b) => (b.diemXH - a.diemXH) || (a.nam - b.nam)), ds = trong.concat(qua);
   const me0 = Math.min(...kq.ds.map(r => r.tuoiMe));
   if (me0 > TUOI_ME_MAX + 8) { // như bot: mẹ đã ngoài 50 tuổi âm thì không lập bảng năm
     const y0 = kq.ds.find(r => r.tuoiMe === me0).nam;
@@ -1630,7 +1976,7 @@ function renderChonNam(kq) {
     h += `</table></div>`;
     if (lts.some(ltQua)) h += `<div class="note" style="font-size:12px">Phương án có năm mẹ trên ${TUOI_ME_MAX} tuổi âm chỉ để tham khảo về tuổi; nên hỏi ý kiến bác sĩ trước khi quyết định.</div>`;
   }
-  h += `<div class="note" style="font-size:12px">Đã chọn được năm thì sang ứng dụng <strong>Sinh Con Trai Gái – TIEN.TQN</strong> để tính tháng thụ thai. Cha mẹ lớn tuổi hoặc không sinh được: có thể nhận con nuôi – "tác dụng nhất định" (Bài XI).</div></div>`;
+  h += `<div class="note" style="font-size:12px">Đã chọn được năm thì bấm vào dòng của năm đó, chọn <strong>Tính tháng trai / gái</strong> để xem tháng thụ thai. Cha mẹ lớn tuổi hoặc không sinh được: có thể nhận con nuôi – "tác dụng nhất định" (Bài XI).</div></div>`;
   return h;
 }
 function nenHtml(n, qua) {
@@ -1638,7 +1984,7 @@ function nenHtml(n, qua) {
   const tc = n.lyDo.find(l => l.ma === "TC"), tm = n.lyDo.find(l => l.ma === "TM");
   const ic = k => k === "loai" ? "❌" : k === "ha" ? "⚠️" : "✅";
   L.push(tc ? `${ic(tc.loai)} <strong>Thiên Can cha–con:</strong> ${tc.tt} <span class="score-only">(${f(tc.diemTT)})</span><br>&nbsp;&nbsp;${tc.ht} <span class="score-only">(${f(tc.diemHT)})</span> → ${tc.ketLuan} <span class="score-only">[tổng ${f(tc.tong)}${tc.heSo !== 1 ? " × " + tc.heSo.toFixed(2) + " (con gái) = " + f(tc.tongE) : ""}]</span>` : "✅ Thiên Can con không khắc cha");
-  L.push(tm ? `${ic(tm.loai)} <strong>Thân Mạng mẹ–con:</strong> ${tm.txt} → ${tm.ketLuan}` : "✅ Thân Mạng con không khắc mẹ");
+  L.push(tm ? `${ic(tm.loai)} <strong>Thân Mạng mẹ–con:</strong> ${tm.txt} → ${tm.ketLuan.replace(/^→\s*/, "")}` : "✅ Thân Mạng con không khắc mẹ");
   if (n.phu.length) L.push(`ℹ️ Cặp phụ: ${n.phu.join("; ")} → Tạm ổn (vẫn tính điểm bình thường)`);
   (n.ghiChu || []).forEach(g => L.push(`ℹ️ ${g}`));
   (n.canhBao || []).forEach(w => L.push(w.ma === "TUONG_THUA" ? `🌱 ${w.txt}` : `<span class="score-only">ℹ️ ${w.txt}</span>`));
@@ -1659,7 +2005,7 @@ function chiTietNam(r) {
     c.canhBao.forEach(w => h += `<div class="warn" style="font-size:12px">${w}</div>`);
     h += `</div>`;
   });
-  return h;
+  return h + `<button type="button" class="btn khong-in" onclick="sangTraiGai(${r.nam})">👶 Tính tháng trai / gái năm ${r.nam}</button>`;
 }
 
 /* ───── TAB 3: VẬN HẠN GIA ĐÌNH ───── */
@@ -1692,7 +2038,7 @@ function renderVanHan(r, namHT) {
   const ut = r.cons.length ? r.cons[r.cons.length - 1] : null;
   const chinh = [r.ch, r.vo].concat(ut ? [ut] : []);
   const thangs = LT.cacThangAm(namHT);
-  h += `<div class="card"><div class="card-title">🗓️ Vận 12 tháng âm năm ${namHT} (${LT.tuoi(namHT).ten})</div><div class="tbl-wrap"><table><tr><th>Tháng</th><th>Can chi</th>${chinh.map(m => `<th>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : "Con út"}</th>`).join("")}</tr>`;
+  h += `<div class="card"><div class="card-title">🗓️ Vận 12 tháng âm năm ${namHT} (${LT.tuoi(namHT).ten})</div><div class="tbl-wrap tbl-fit"><table><tr><th>Tháng</th><th>Can chi</th>${chinh.map(m => `<th>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : "Con út"}</th>`).join("")}</tr>`;
   thangs.forEach(t => {
     const cc = LT.canChiThang(t.thang, namHT);
     h += `<tr><td>${t.thang}${t.nhuan ? " (nhuận)" : ""}</td><td>${cc.ten}<br><small style="color:${MAU[cc.mang.hanh]}">${cc.mang.ten}</small></td>${chinh.map(m => { const v = LT.vanThang(m, namHT, t.thang, m.gioi); return `<td>${badge(v.diem)}<br><small>${v.flags.join(", ")}</small></td>`; }).join("")}</tr>`;
@@ -1713,31 +2059,506 @@ function veBieuDo(rows) {
   return s + `</svg><div style="font-size:10px;color:#888">TT = có thành viên phạm Tam Tai</div></div>`;
 }
 
-/* ───── CHẠY ───── */
-let KQ = null;
-function chayLuanGiai() {
-  const res = document.getElementById("result");
-  const { loi, mem } = docForm();
-  if (loi.length || mem.filter(m => m.vai !== "con").length < 2) { res.innerHTML = `<div class="card"><div class="warn">🚨 ${loi.join("<br>") || "Cần nhập năm sinh Chồng và Vợ."}</div></div>`; return; }
-  const namHT = parseInt(document.getElementById("namXem").value) || namAmNay();
-  const tuNam = parseInt(document.getElementById("tuNam").value) || namHT + 1;
-  const r = LT.luanGiaDinh(mem, namHT);
-  const kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: TUOI_ME_MAX });
-  KQ = { r, kq };
-  res.innerHTML = `<div class="tabs"><button class="tab active" onclick="moTab(0)">👨‍👩‍👧 Luận gia đình</button><button class="tab" onclick="moTab(1)">🍼 Chọn năm sinh con</button><button class="tab" onclick="moTab(2)">📊 Vận hạn gia đình</button><button class="tab" style="flex:0;min-width:auto" onclick="window.print()">🖨️</button></div>
-    <div class="panel active">${renderLuan(r, namHT, kq)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
-  res.scrollIntoView({ behavior: "smooth", block: "start" });
+/* ═══════════════════ TUỔI TRONG NĂM: TỐT/XẤU · BIỂU ĐỒ · SO SÁNH · CHI TIẾT ═══════════════════ */
+const TZ = 7;
+const HOA_GIAP = Array.from({ length: 60 }, (_, i) => LT.canChiIdx(i));
+const hanhToColors = { "Hỏa": "Đỏ hoặc Vàng", "Thủy": "Xanh dương, Xanh lơ, hoặc Xanh da trời", "Mộc": "Xanh Lá Cây hoặc Xanh nước biển", "Thổ": "Vàng, Hồng, hoặc Đỏ", "Kim": "Vàng hoặc Xanh nước biển" };
+let fullResults = [];
+const hasChart = () => typeof Chart !== "undefined";
+const LOI_BD = "Chưa tải được thư viện vẽ biểu đồ. Anh/chị kiểm tra mạng rồi tải lại trang.";
+
+/* Tab 2, 3 chọn thẳng năm sinh (đến 100 tuổi âm), không gộp theo 60 hoa giáp: Bính Ngọ có cả 1966 và 2026 */
+const TUOI_XA_NHAT = 100;
+/* Tuổi (năm) tối thiểu để kết luận: làm nhà 18; cưới hỏi theo luật nam 20, nữ 18 */
+const TUOI_LAM_NHA = 18, TUOI_CUOI = { nam: 20, nu: 18 };
+/* Năm sinh đại diện cho bảng xếp hạng trong năm xem (người từ 16 đến 75 tuổi) */
+function birthForView(i60, namXem) { let y = 1984 + i60; while (y > namXem - 15) y -= 60; while (y <= namXem - 75) y += 60; return y; }
+function pill(d) { const x = LT.xepLoai(d); const c = { "rat-tot": "p-rattot", "tot": "p-tot", "binh-thuong": "p-trung", "xau": "p-xau", "rat-xau": "p-ratxau" }[x.cls]; return `<span class="pill ${c}">${x.icon} ${x.text}</span>`; }
+const QH = { "A_sinh_B": "sinh", "B_sinh_A": "được sinh bởi", "dong": "bình hòa", "A_khac_B": "khắc", "B_khac_A": "bị khắc bởi" };
+const phamNang = v => v.flags.some(f => f.startsWith("Tam Tai") || f === "Thái Tuế" || f === "Xung Thái Tuế");
+
+/* ───── TAB 1 ───── */
+function runFullCalculation() {
+    if (fullResults.length > 0) return;
+    const namXem = parseInt(document.getElementById('yearSelect').value), gioi = document.getElementById('t1Gioi').value;
+    const yd = LT.tuoi(namXem);
+    fullResults = HOA_GIAP.map((cc, i) => {
+        const by = birthForView(i, namXem), p = LT.tuoi(by), v = LT.vanNam(p, namXem, gioi);
+        const b = [
+            `Thiên Can: ${yd.can.ten} ${QH[v.qTC]} ${p.can.ten}${v.htTxt ? " · " + v.htTxt : ""}`,
+            `Thân Mạng: ${v.tmTxt} (${yd.mang.hanh} ↔ ${p.mang.hanh})`,
+            `Địa Chi: ${v.flags.filter(f => /Hợp|Tuyệt|Hại/.test(f)).join(", ") || "bình hòa"}`,
+            `Sao: ${v.sao.ten}`
+        ];
+        if (v.nguyenLy) b.push(v.nguyenLy);
+        v.flags.filter(f => f.startsWith("Tam Tai") || f === "Thái Tuế" || f === "Xung Thái Tuế").forEach(f => b.push(`<span class="penalty">Phạm ${f}</span>`));
+        return { ...cc, name: cc.ten, menh: cc.mang.ten, index: i, birthYear: by, totalScore: LT.sang100(v.diem), isPham: phamNang(v), breakdown: `<ul><li>${b.join('</li><li>')}</li></ul>` };
+    }).sort((a, b) => b.totalScore - a.totalScore);
 }
-function moTab(i) {
-  document.querySelectorAll(".tab").forEach((t, j) => t.classList.toggle("active", j === i));
-  document.querySelectorAll(".panel").forEach((p, j) => p.classList.toggle("active", j === i));
+function renderTable(data) { const b = document.getElementById('resultsBody'); b.innerHTML = data.length === 0 ? `<tr><td colspan="5" style="text-align:center;">Không có kết quả.</td></tr>` : data.map((i, idx) => `<tr><td class="rank">${idx + 1}</td><td>${i.name} (${i.birthYear})</td><td>${i.menh}</td><td class="score">${i.totalScore.toFixed(1)}</td><td class="details">${i.breakdown}</td></tr>`).join(''); }
+function tieuDeNam() { const y = parseInt(document.getElementById('yearSelect').value); return `${y} (${LT.tuoi(y).ten}) · ${document.getElementById('t1Gioi').value === 'nu' ? 'người nữ' : 'người nam'}`; }
+function displayGoodList() { runFullCalculation(); document.getElementById('resultsHeader').innerText = `Top 10 Tuổi Tốt Nhất Năm ${tieuDeNam()}`; document.getElementById('exportGoodButton').style.display = ''; document.getElementById('exportBadButton').style.display = 'none'; renderTable(fullResults.filter(i => !i.isPham).slice(0, 10)); }
+function displayBadList() { runFullCalculation(); document.getElementById('resultsHeader').innerText = `10 Tuổi Xấu Nhất Năm ${tieuDeNam()}`; document.getElementById('exportGoodButton').style.display = 'none'; document.getElementById('exportBadButton').style.display = ''; renderTable(fullResults.slice(-10).reverse()); }
+function displayAllList() { runFullCalculation(); document.getElementById('resultsHeader').innerText = `Bảng Xếp Hạng 60 Hoa Giáp Năm ${tieuDeNam()}`; document.getElementById('exportGoodButton').style.display = 'none'; document.getElementById('exportBadButton').style.display = 'none'; renderTable(fullResults); }
+function handleGoodExport() { const t10 = fullResults.filter(i => !i.isPham).slice(0, 10); if (!t10.length) return alert("Chưa có kết quả."); const y = parseInt(document.getElementById('yearSelect').value), yd = LT.tuoi(y), c = hanhToColors[yd.mang.hanh] || "phù hợp"; let s = `TUỔI XÔNG ĐẤT VÀ MỞ HÀNG KHAI TRƯƠNG NĂM ${yd.ten.toUpperCase()} ${y} – VẬN KHÍ ${yd.mang.ten.toUpperCase()}\n\nDanh sách 10 tuổi tốt nhất (xét cho ${document.getElementById('t1Gioi').value === 'nu' ? 'người nữ' : 'người nam'}):\n`; t10.forEach((i, idx) => { s += `${idx + 1}. ${i.name} (${i.birthYear})\n`; }); s += `\nMàu sắc hợp năm: ${c}\n\nTIEN.TQN – Hiệu Dương Minh`; document.getElementById('modalHeader').innerText = "Kết Quả Tuổi Tốt"; document.getElementById('exportTextarea').value = s; document.getElementById('exportModal').style.display = "block"; }
+function handleBadExport() { const b10 = fullResults.slice(-10).reverse(); if (!b10.length) return alert("Chưa có kết quả."); const y = parseInt(document.getElementById('yearSelect').value), yd = LT.tuoi(y); let s = `DANH SÁCH 10 TUỔI XẤU NHẤT NĂM ${yd.ten.toUpperCase()} ${y}\n(xét cho ${document.getElementById('t1Gioi').value === 'nu' ? 'người nữ' : 'người nam'})\n\n`; b10.forEach((i, idx) => { s += `${idx + 1}. ${i.name} (${i.birthYear})\n`; }); document.getElementById('modalHeader').innerText = "Kết Quả Tuổi Xấu"; document.getElementById('exportTextarea').value = s; document.getElementById('exportModal').style.display = "block"; }
+
+/* ───── TAB 2 ───── */
+let yearChart = null, monthChart = null, dayChart = null, currentDashboardData = null;
+let detailLineVisibility = { year: { td: true, tc: false, tm: false, dc: false }, month: { td: true, tc: false, tm: false, dc: false } };
+function specialsOf(v) { const s = []; if (v.flags.some(f => f.startsWith("Tam Tai"))) s.push('tamtai'); if (v.flags.includes("Thái Tuế")) s.push('thaituese'); if (v.flags.includes("Xung Thái Tuế")) s.push('xungthaituese'); return s; }
+function comp(v) { return { td: LT.sang100(v.diem), tc: LT.sang100(v.tc), tm: LT.sang100(v.tm), dc: LT.sang100(v.dc + (v.han || 0)) }; }
+function toggleDetailLine(cT, lT) { detailLineVisibility[cT][lT] = !detailLineVisibility[cT][lT]; const btn = document.querySelector(`#${cT}ChartSection .detail-mini-btn.${lT}`); if (btn) btn.classList.toggle('active', detailLineVisibility[cT][lT]); if (currentDashboardData) { if (cT === 'year') generateYearChart(); else generateMonthChart(); } }
+function thangOptions(sel, ly) { sel.innerHTML = LT.cacThangAm(ly, TZ).map(t => `<option value="${t.thang}|${t.nhuan ? 1 : 0}">Tháng ${t.thang}${t.nhuan ? " nhuận" : ""} âm lịch</option>`).join(''); const al = homNayAm(); if (al[2] === ly) sel.value = `${al[1]}|${al[3]}`; }
+function lineDs(label, data, color) { return { type: 'line', label, data, borderColor: color, backgroundColor: 'transparent', borderWidth: 1.5, borderDash: [4, 4], tension: 0.3, pointRadius: 2, pointBackgroundColor: color, order: 1 }; }
+function chartOpts(extra) { return Object.assign({ responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }, extra || {}); }
+function generateDashboard() {
+    const viewYear = parseInt(document.getElementById('dlYearSelect').value), by = parseInt(document.getElementById('dlTuoiSelect').value), gioi = document.getElementById('dlGenderSelect').value;
+    const p = LT.tuoi(by), yd = LT.tuoi(viewYear);
+    currentDashboardData = { p, gioi, viewYear, lunarYear: viewYear };
+    document.getElementById('dashboardTitle').innerHTML = `ĐỊNH LƯỢNG TƯƠNG TÁC TUỔI <strong>${p.ten}</strong> (${by}) - <strong>${p.mang.ten}</strong><br>TRONG NĂM <strong>${yd.ten}</strong> (${viewYear}) VẬN KHÍ <strong>${yd.mang.ten}</strong>`;
+    document.getElementById('dashboardTitle').style.display = 'block';
+    const v = LT.vanNam(p, viewYear, gioi);
+    document.getElementById('summaryCards').innerHTML = `<div class="summary-card tuoi"><h4>🎂 TUỔI XEM</h4><div class="value">${p.ten}</div><div class="sub-info">Năm sinh: ${by} - ${p.mang.ten}</div></div><div class="summary-card nam"><h4>📅 NĂM XEM</h4><div class="value">${yd.ten}</div><div class="sub-info">Năm: ${viewYear} - ${yd.mang.ten}<br>${v.flags.join(", ") || "Không phạm hạn lớn"} · ${v.sao.ten ? "Sao " + v.sao.ten : "Chưa xét sao (dưới 12 tuổi âm)"}</div></div>`;
+    document.getElementById('summaryCards').style.display = 'grid';
+    document.querySelectorAll('#yearChartSection .detail-mini-btn, #monthChartSection .detail-mini-btn').forEach(btn => { btn.classList.remove('active'); if (btn.classList.contains('td')) btn.classList.add('active'); });
+    detailLineVisibility = { year: { td: true, tc: false, tm: false, dc: false }, month: { td: true, tc: false, tm: false, dc: false } };
+    bao('dlBao', hasChart() ? "" : LOI_BD, true);
+    ['yearChartSection', 'monthChartSection', 'dayChartSection'].forEach(id => document.getElementById(id).style.display = hasChart() ? 'block' : 'none');
+    generateYearChart(); generateMonthChart(); thangOptions(document.getElementById('dayMonthSelect'), viewYear); updateDayChart();
 }
-window.onload = () => {
-  const y = namAmNay();
-  document.getElementById("namXem").value = y;
-  document.getElementById("tuNam").value = y + 1;
-  if (!document.getElementById("childrenBox").children.length) themCon();
+function generateYearChart() {
+    if (!hasChart()) return;
+    const { p, gioi, viewYear } = currentDashboardData; const labels = [], td = [], tc = [], tm = [], dc = [], bg = [], sp = [];
+    for (let i = -3; i <= 3; i++) {
+        const y = viewYear + i, v = LT.vanNam(p, y, gioi), c = comp(v), s = specialsOf(v);
+        labels.push([`${y}`, LT.tuoi(y).ten]); td.push(c.td); tc.push(c.tc); tm.push(c.tm); dc.push(c.dc); sp.push(s);
+        bg.push(s.includes('tamtai') ? 'rgba(231,76,60,0.75)' : s.includes('thaituese') ? 'rgba(30,132,73,0.75)' : s.includes('xungthaituese') ? 'rgba(155,89,182,0.75)' : 'rgba(52,152,219,0.75)');
+    }
+    const ds = []; const vis = detailLineVisibility.year;
+    if (vis.td) ds.push({ type: 'bar', label: 'TĐ', data: td, backgroundColor: bg, borderRadius: 8, order: 2 });
+    if (vis.tc) ds.push(lineDs('TC', tc, '#9b59b6')); if (vis.tm) ds.push(lineDs('TM', tm, '#f39c12')); if (vis.dc) ds.push(lineDs('ĐC', dc, '#1abc9c'));
+    if (yearChart) yearChart.destroy();
+    yearChart = new Chart(document.getElementById('yearChart'), { type: 'bar', data: { labels, datasets: ds }, options: chartOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { afterLabel: ctx => ctx.dataset.label === 'TĐ' ? sp[ctx.dataIndex].map(s => ({ tamtai: '⚠️ Tam Tai', thaituese: '⚠️ Thái Tuế', xungthaituese: '⚠️ Xung Thái Tuế' }[s])).join('\n') : '' } } } }) });
+}
+function generateMonthChart() {
+    if (!hasChart()) return;
+    const { p, gioi, lunarYear } = currentDashboardData; const months = LT.cacThangAm(lunarYear, TZ);
+    const labels = [], td = [], tc = [], tm = [], dc = [], tip = [];
+    months.forEach(t => { const v = LT.vanThang(p, lunarYear, t.thang, gioi), c = comp(v); labels.push(t.thang + (t.nhuan ? "n" : "")); td.push(c.td); tc.push(c.tc); tm.push(c.tm); dc.push(c.dc); tip.push(v.ky.ten + (v.flags.length ? " · " + v.flags.join(", ") : "")); });
+    const ds = []; const vis = detailLineVisibility.month;
+    if (vis.td) ds.push({ label: 'TĐ', data: td, fill: true, backgroundColor: 'rgba(52,152,219,0.2)', borderColor: 'rgba(52,152,219,1)', borderWidth: 3, tension: 0.4, pointBackgroundColor: td.map(s => `hsla(${Math.floor((s / 100) * 120)},70%,50%,0.9)`), pointRadius: 6, order: 2 });
+    if (vis.tc) ds.push(lineDs('TC', tc, '#9b59b6')); if (vis.tm) ds.push(lineDs('TM', tm, '#f39c12')); if (vis.dc) ds.push(lineDs('ĐC', dc, '#1abc9c'));
+    if (monthChart) monthChart.destroy();
+    monthChart = new Chart(document.getElementById('monthChart'), { type: 'line', data: { labels, datasets: ds }, options: chartOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { title: ctx => `Tháng ${labels[ctx[0].dataIndex]} – ${tip[ctx[0].dataIndex]}` } } }, scales: { y: { beginAtZero: true, max: 100 }, x: { title: { display: true, text: 'Tháng Âm Lịch (n = nhuận)' } } } }) });
+}
+function ngayCuaThang(val, ly, p, gioi) {
+    const [m, leap] = val.split('|').map(Number); const t = LT.cacThangAm(ly, TZ).find(x => x.thang === m && x.nhuan === !!leap); const out = [];
+    for (let d = 1; d <= (t ? t.soNgay : 30); d++) { const sd = LT.amSangDuong(d, m, ly, leap, TZ); if (sd[0] === 0) continue; const cc = LT.canChiNgay(sd[0], sd[1], sd[2]); out.push({ d, cc, sl: `${sd[0]}/${sd[1]}/${sd[2]}`, s: LT.sang100(LT.vanKy(p, cc, gioi, 'ngay').diem) }); }
+    return out;
+}
+function updateDayChart() {
+    if (!currentDashboardData || !hasChart()) return;
+    const { p, gioi, lunarYear } = currentDashboardData; const days = ngayCuaThang(document.getElementById('dayMonthSelect').value, lunarYear, p, gioi);
+    if (dayChart) dayChart.destroy();
+    dayChart = new Chart(document.getElementById('dayChart'), { type: 'line', data: { labels: days.map(x => x.d), datasets: [{ data: days.map(x => x.s), fill: true, backgroundColor: 'rgba(52,152,219,0.15)', borderColor: 'rgba(52,152,219,1)', borderWidth: 2, tension: 0.3, pointBackgroundColor: days.map(x => `hsla(${Math.floor((x.s / 100) * 120)},70%,50%,0.9)`), pointRadius: 4 }] }, options: chartOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { title: ctx => `Ngày ${days[ctx[0].dataIndex].d} – ${days[ctx[0].dataIndex].cc.ten}`, afterTitle: ctx => `(DL: ${days[ctx[0].dataIndex].sl})` } } }, scales: { y: { beginAtZero: true, max: 100 }, x: { title: { display: true, text: 'Ngày Âm Lịch' } } } }) });
+}
+
+/* ───── TAB 3 ───── */
+let cpYearChart = null, cpMonthChart = null, cpDayChart = null, currentCompareData = null;
+function generateCompare() {
+    const viewYear = parseInt(document.getElementById('cpYearSelect').value), iA = parseInt(document.getElementById('cpTuoiASelect').value), iB = parseInt(document.getElementById('cpTuoiBSelect').value);
+    const gA = document.getElementById('cpGioiA').value, gB = document.getElementById('cpGioiB').value;
+    if (iA === iB && gA === gB) return bao('cpBao', "Vui lòng chọn 2 tuổi (hoặc giới tính) khác nhau để so sánh!", true);
+    bao('cpBao', hasChart() ? "" : LOI_BD, true);
+    const A = LT.tuoi(iA), B = LT.tuoi(iB), yd = LT.tuoi(viewYear);
+    currentCompareData = { A, B, gA, gB, viewYear, lunarYear: viewYear };
+    document.getElementById('compareTitle').innerHTML = `SO SÁNH ĐỊNH LƯỢNG TƯƠNG TÁC TRONG NĂM <strong>${yd.ten}</strong> (${viewYear})`; document.getElementById('compareTitle').style.display = 'block';
+    document.getElementById('cpCardA').innerHTML = `<h4>🔵 TUỔI A (${gA === "nam" ? "Nam" : "Nữ"})</h4><div class="value">${A.ten}</div><div class="sub-info">Năm sinh: ${A.nam}<br>${A.mang.ten}</div>`;
+    document.getElementById('cpCardNam').innerHTML = `<h4>📅 NĂM XEM</h4><div class="value">${yd.ten}</div><div class="sub-info">Năm: ${viewYear}<br>${yd.mang.ten}</div>`;
+    document.getElementById('cpCardB').innerHTML = `<h4>🟠 TUỔI B (${gB === "nam" ? "Nam" : "Nữ"})</h4><div class="value">${B.ten}</div><div class="sub-info">Năm sinh: ${B.nam}<br>${B.mang.ten}</div>`;
+    document.getElementById('compareSummary').style.display = 'grid';
+    document.getElementById('cpLegendA').innerHTML = `🔵 ${A.ten} ${A.nam}`; document.getElementById('cpLegendB').innerHTML = `🟠 ${B.ten} ${B.nam}`;
+    thangOptions(document.getElementById('cpDayMonthSelect'), viewYear);
+    ['cpYearChartSection', 'cpMonthChartSection', 'cpDayChartSection'].forEach(id => document.getElementById(id).style.display = hasChart() ? 'block' : 'none');
+    if (hasChart()) {
+        const labels = [], sA = [], sB = [], cA = [], cB = [];
+        for (let i = -3; i <= 3; i++) { const y = viewYear + i, vA = LT.vanNam(A, y, gA), vB = LT.vanNam(B, y, gB); labels.push([`${y}`, LT.tuoi(y).ten]); sA.push(LT.sang100(vA.diem)); sB.push(LT.sang100(vB.diem)); cA.push(dotColor(vA) || '#3498db'); cB.push(dotColor(vB) || '#e67e22'); }
+        if (cpYearChart) cpYearChart.destroy();
+        cpYearChart = new Chart(document.getElementById('cpYearChart'), { type: 'line', data: { labels, datasets: [ds2(`${A.nam}`, sA, '#3498db', cA), ds2(`${B.nam}`, sB, '#e67e22', cB)] }, options: chartOpts({ interaction: { mode: 'index', intersect: false } }) });
+        const months = LT.cacThangAm(viewYear, TZ);
+        if (cpMonthChart) cpMonthChart.destroy();
+        cpMonthChart = new Chart(document.getElementById('cpMonthChart'), { type: 'line', data: { labels: months.map(t => t.thang + (t.nhuan ? "n" : "")), datasets: [ds2(`${A.nam}`, months.map(t => LT.sang100(LT.vanThang(A, viewYear, t.thang, gA).diem)), '#3498db'), ds2(`${B.nam}`, months.map(t => LT.sang100(LT.vanThang(B, viewYear, t.thang, gB).diem)), '#e67e22')] }, options: chartOpts({ interaction: { mode: 'index', intersect: false } }) });
+        updateCompareDayChart();
+    }
+}
+function dotColor(v) { const s = specialsOf(v); return s.includes('tamtai') ? '#e74c3c' : s.includes('thaituese') ? '#1e8449' : s.includes('xungthaituese') ? '#9b59b6' : null; }
+function ds2(label, data, color, pts) { return { label, data, borderColor: color, backgroundColor: 'transparent', borderWidth: 3, tension: 0.3, fill: false, pointBackgroundColor: pts || color, pointRadius: 6 }; }
+function updateCompareDayChart() {
+    if (!currentCompareData || !hasChart()) return;
+    const { A, B, gA, gB, lunarYear } = currentCompareData, val = document.getElementById('cpDayMonthSelect').value;
+    const dA = ngayCuaThang(val, lunarYear, A, gA), dB = ngayCuaThang(val, lunarYear, B, gB);
+    if (cpDayChart) cpDayChart.destroy();
+    cpDayChart = new Chart(document.getElementById('cpDayChart'), { type: 'line', data: { labels: dA.map(x => x.d), datasets: [ds2(`${A.nam}`, dA.map(x => x.s), '#3498db'), ds2(`${B.nam}`, dB.map(x => x.s), '#e67e22')] }, options: chartOpts({ interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { title: ctx => `Ngày ${dA[ctx[0].dataIndex].d} – ${dA[ctx[0].dataIndex].cc.ten} (DL ${dA[ctx[0].dataIndex].sl})` } } } }) });
+}
+
+/* ───── TAB 4 ───── */
+let currentHoaGiaiText = '';
+function toggleHoaGiai() { const div = document.getElementById('ctHoaGiai'); if (div.style.display === 'none' || div.style.display === '') { div.innerText = currentHoaGiaiText; div.style.display = 'block'; } else div.style.display = 'none'; }
+const T = a => a.join(", ");
+function setVal(id, txt, xau) { const e = document.getElementById(id); e.innerText = txt; e.className = xau ? "chitiet-val" : "chitiet-val v-tot"; }
+/* Cưới hỏi: nam xét năm, nữ xét tháng – dùng cho Chi tiết tuổi và Tuổi cưới */
+function khoiCuoi(p, gioi, namXem) {
+    let cuoi = "", cuoiOk; const tuoiDuong = namXem - p.nam; // số năm tuổi tính đến năm xem
+    if (gioi === 'nu') {
+        const tc = LT.thangCuoi(p.chi.idx); cuoiOk = true;
+        cuoi = `${tuoiDuong < TUOI_CUOI.nu ? `<div class="warn">⚠️ Năm ${namXem} mới ${tuoiDuong} tuổi, chưa đến tuổi cưới. Các tháng dưới đây tính theo tuổi, để dành xem sau.</div>` : ""}<div class="note">Người nữ lấy chồng năm nào cũng được – chỉ cần chọn tháng, ngày xuất giá tốt (Bài XI đọc thêm). Tháng tính theo âm lịch.</div>
+        <div class="cuoi-grid">
+          <div style="background:#ebf5fb;border:1px solid #d6eaf8"><div style="font-weight:bold;color:#2980b9;margin-bottom:8px">Thầy Thiên Sứ (Nguyễn Vũ Tuấn Anh hiệu chỉnh)</div>
+            - Đại Lợi: <strong style="color:#e74c3c">Tháng ${T(tc.sp.daiLoi)}</strong><br>- Tiểu Lợi: <strong style="color:#27ae60">Tháng ${T(tc.sp.tieuLoi)}</strong><br>
+            <span style="font-size:.9em;color:#555">- Phạm Phu chủ: tháng ${T(tc.sp.phuChu)} · Thê chủ: ${T(tc.sp.theChu)}<br>- Phạm Công cô: tháng ${T(tc.sp.congCo)} · Nhạc thân: ${T(tc.sp.nhacThan)}</span></div>
+          <div style="background:#fdf2e9;border:1px solid #fae5d3"><div style="font-weight:bold;color:#d35400;margin-bottom:8px">TĐQH</div>
+            - Đại Lợi: <strong style="color:#e74c3c">Tháng ${T(tc.tdqh.daiLoi)}</strong><br>- Tiểu Lợi: <strong style="color:#27ae60">Tháng ${T(tc.tdqh.tieuLoi)}</strong><br>
+            <span style="font-size:.9em;color:#555">- Phạm Phu chủ: tháng ${T(tc.tdqh.phuChu)} · Thê chủ: ${T(tc.tdqh.theChu)}<br>- Phạm Công cô: tháng ${T(tc.tdqh.congCo)} · Nhạc thân: ${T(tc.tdqh.nhacThan)}</span></div>
+        </div>
+        <div class="good">✅ <strong>Tháng trùng của 2 bảng:</strong> ${tc.trung.length ? "tháng " + T(tc.trung) + (tc.trungDL.length ? ` (Đại lợi trùng: ${T(tc.trungDL)})` : "") : "không có tháng trùng"}
+          ${tc.trungSach.length ? `<br>👉 <strong>Nên chọn:</strong> tháng ${T(tc.trungSach)} – không dính tháng phạm nào.` : ""}
+          ${(() => { const nh = {}; tc.trungVuong.forEach(x => { const k = x.pham.join(" + "); (nh[k] = nh[k] || []).push(x.thang); }); return Object.keys(nh).map(k => `<br>⚠️ Tháng ${T(nh[k])} dính ${k} – cân nhắc kỹ.`).join(""); })()}</div>
+        ${tc.canhBao.length ? `<div class="warn">⚠️ <strong>Cảnh báo – tháng lợi trùng tháng phạm:</strong><br>${tc.canhBao.map(c => `- ${c.bang}: ${c.loi} tháng ${T(c.thang)} trùng ${c.pham}`).join("<br>")}</div>` : ""}`;
+    } else {
+        const nc = LT.namCuoi(p, 'nam', namXem); cuoiOk = nc.duoc;
+        const list = []; for (let y = namXem; y < namXem + 6; y++) { const x = LT.namCuoi(p, 'nam', y), nho = y - p.nam < TUOI_CUOI.nam; list.push(nho ? `<tr><td>${y} (${LT.tuoi(y).ten})</td><td><span class="pill p-trung">Chưa đến tuổi</span></td><td style="font-size:.85em">Mới ${y - p.nam} tuổi.</td></tr>` : `<tr><td>${y} (${LT.tuoi(y).ten})</td><td>${x.duoc ? '<span class="pill p-tot">Được</span>' : '<span class="pill p-ratxau">Không nên</span>'}</td><td style="font-size:.85em">${x.lyDo}</td></tr>`); }
+        cuoi = `<div class="note">Nam lấy vợ: kiêng năm Tam Tai và Thái Tuế. Kim Lâu, Hoang Ốc là phép riêng của làm nhà – không dùng cho cưới hỏi (Bài X đọc thêm).</div><div class="tbl-wrap tbl-fit"><table><thead><tr><th>Năm</th><th>Lấy vợ</th><th>Lý do</th></tr></thead><tbody>${list.join('')}</tbody></table></div>`;
+    }
+    return { html: cuoi, ok: cuoiOk };
+}
+function generateChiTiet() {
+    const namXem = parseInt(document.getElementById('ctNamXem').value), gioi = document.getElementById('ctGioiTinh').value;
+    const r = LT.docNgaySinh(document.getElementById('ctNamSinh').value);
+    if (kiemNam(namXem, "x") || r.loi) return bao('ctBao', "Vui lòng nhập đúng năm xem và năm/ngày sinh! " + (r.loi || ""), true);
+    const p = LT.tuoi(r.namAm), yd = LT.tuoi(namXem), tuoiAm = namXem - p.nam + 1;
+    if (tuoiAm < 1) return bao('ctBao', "Năm xem phải lớn hơn hoặc bằng năm sinh!", true);
+    bao('ctBao', "");
+    const v = LT.vanNam(p, namXem, gioi);
+    document.getElementById('ctTitle').innerText = `KẾT QUẢ CHI TIẾT NĂM ${namXem} (${yd.ten})`;
+    document.getElementById('ctSub').innerText = `Vận khí năm: ${yd.mang.ten}` + (r.ghiChu ? ` · Ngày sinh ${r.ghiChu}` : "");
+    document.getElementById('ctCanChi').innerText = `${p.ten} (${p.nam})`;
+    document.getElementById('ctNapAm').innerText = p.mang.ten;
+    document.getElementById('ctTuoi').innerText = `${tuoiAm} tuổi`;
+    const tt = v.flags.find(f => f.startsWith("Tam Tai")), thaiTue = v.flags.includes("Thái Tuế"), xung = v.flags.includes("Xung Thái Tuế");
+    setVal('ctTamTai', tt ? `Có (${tt})` : "Không", !!tt); setVal('ctThaiTue', thaiTue ? "Có (Phạm Thái Tuế)" : "Không", thaiTue); setVal('ctXungThaiTue', xung ? "Có (Phạm Xung Thái Tuế)" : "Không", xung);
+    const ho = LT.hoangOc(tuoiAm), kl = LT.kimLau(tuoiAm);
+    setVal('ctHoangOc', ho.ten, ho.pham); setVal('ctKimLau', kl.ten, kl.pham);
+    document.getElementById('ctVanNam').innerHTML = `<div style="margin-bottom:6px">${pill(v.diem)} <span style="color:#888;font-size:.85em">(${LT.sang100(v.diem).toFixed(0)}/100)</span></div>
+        • <strong>Thiên Can:</strong> năm ${yd.can.ten} (${yd.can.hanh}) ${QH[v.qTC]} ${p.can.ten} (${p.can.hanh})${v.htTxt ? "; " + v.htTxt : ""}${gioi === "nam" ? " – với Nam, Thiên Can là yếu tố chủ đạo." : "."}<br>
+        • <strong>Thân Mạng:</strong> hành khí năm ${yd.mang.ten} ↔ bản mệnh ${p.mang.ten}: ${v.tmTxt}.<br>
+        • <strong>Địa Chi:</strong> ${yd.chi.ten} ↔ ${p.chi.ten}: ${v.flags.join(", ") || "bình hòa"}.<br>
+        ${v.nguyenLy ? "• <strong>Nguyên lý:</strong> " + v.nguyenLy + ".<br>" : ""}• ${v.dauNam}`;
+    document.getElementById('ctSaoChieu').innerText = v.sao.ten ? `${v.sao.ten} (chiếu tháng ${v.sao.thang})` : "Chưa xét sao (dưới 12 tuổi âm)";
+    document.getElementById('rowTinhChatSao').style.display = v.sao.ten ? '' : 'none';
+    document.getElementById('rowHoaGiai').style.display = v.sao.ten ? 'block' : 'none';
+    document.getElementById('ctSaoChieu').className = v.sao.xau ? "chitiet-val" : v.sao.tot ? "chitiet-val v-tot" : "chitiet-val v-tb";
+    document.getElementById('ctTinhChatSao').innerText = v.sao.tinhChat;
+    currentHoaGiaiText = v.sao.hoaGiai || "Không có hướng dẫn hóa giải cho sao này.";
+    document.getElementById('ctHoaGiai').style.display = 'none';
+    document.getElementById('ctThang').innerHTML = LT.cacThangAm(namXem, TZ).map(t => { const m = LT.vanThang(p, namXem, t.thang, gioi); return `<tr><td>${t.thang}${t.nhuan ? " nhuận" : ""}</td><td>${m.ky.ten} · ${m.ky.mang.hanh}</td><td>${pill(m.diem)}</td><td style="font-size:.85em">${m.flags.join(", ")}</td></tr>`; }).join('');
+    const kc = khoiCuoi(p, gioi, namXem), cuoiOk = kc.ok, tuoiDuong = namXem - p.nam;
+    document.getElementById('ctCuoi').innerHTML = kc.html;
+    const dongThoOk = !tt && !thaiTue && !ho.pham && !kl.pham;
+    const ketLuan = (id, nho, txtNho, ok, txtOk) => { const e = document.getElementById(id); e.innerText = nho ? txtNho : ok ? txtOk : "KHÔNG NÊN"; e.style.color = nho ? "#6b5b00" : ok ? "#1e6b3a" : "#b03a2e"; };
+    ketLuan('ctDongTho', tuoiDuong < TUOI_LAM_NHA, `CHƯA XÉT (dưới ${TUOI_LAM_NHA} tuổi)`, dongThoOk, "ĐƯỢC");
+    ketLuan('ctCuoiHoi', tuoiDuong < TUOI_CUOI[gioi], `CHƯA ĐẾN TUỔI (${gioi === 'nu' ? "nữ" : "nam"} từ ${TUOI_CUOI[gioi]})`, cuoiOk, gioi === 'nu' ? "ĐƯỢC (chọn tháng)" : "ĐƯỢC");
+    const kqct = document.getElementById('chiTietResult'); kqct.style.display = 'block'; kqct.scrollIntoView({ block: 'start' });
+}
+
+/* ───── IN / XUẤT ───── */
+function openPrintReport() {
+    if (!currentDashboardData) return bao('dlBao', "Hãy bấm Xem kết quả trước.", true);
+    const thang = document.getElementById('dayMonthSelect'), ten = { yearChart: 'Tương tác trong 7 năm', monthChart: 'Tương tác các tháng âm lịch trong năm', dayChart: 'Tương tác các ngày trong ' + thang.options[thang.selectedIndex].text.toLowerCase() };
+    const imgs = ['yearChart', 'monthChart', 'dayChart'].map(id => { const c = document.getElementById(id); try { return `<div class="chart-section-title">${ten[id]}</div><img src="${c.toDataURL('image/png')}" alt="${ten[id]}">`; } catch (e) { return ''; } }).join('');
+    document.getElementById('printReportContent').innerHTML = `<div style="padding:20px">${document.getElementById('dashboardTitle').outerHTML}${document.getElementById('summaryCards').outerHTML}${imgs}<p style="text-align:center;color:#888">TIEN.TQN – Hiệu Dương Minh</p></div>`;
+    document.getElementById('printReportModal').style.display = 'block';
+}
+function closePrintReport() { document.body.classList.remove('in-bao-cao'); document.getElementById('printReportModal').style.display = 'none'; }
+function printReport() { document.body.classList.add('in-bao-cao'); window.print(); }
+
+/* ───── KHỞI TẠO ───── */
+function initTuoi(cy) { // cy: năm âm lịch hiện tại (trước Tết vẫn là năm cũ, giống bot)
+    const yOpts = sel => { for (let y = cy - 10; y <= cy + 10; y++) sel.innerHTML += `<option value="${y}">${y} (${LT.tuoi(y).ten})</option>`; sel.value = cy; };
+    yOpts(document.getElementById('yearSelect')); yOpts(document.getElementById('dlYearSelect')); yOpts(document.getElementById('cpYearSelect'));
+    const dsNam = []; for (let y = cy; y > cy - TUOI_XA_NHAT; y--) { const h = LT.tuoi(y); dsNam.push(`<option value="${y}">${y} – ${h.ten} – ${h.mang.ten}</option>`); }
+    const tOpts = sel => { sel.innerHTML = dsNam.join(''); sel.value = 1984; };
+    ['dlTuoiSelect', 'cpTuoiASelect', 'cpTuoiBSelect'].forEach(id => tOpts(document.getElementById(id)));
+    document.getElementById('cpTuoiBSelect').value = 1985;
+    document.getElementById('ctNamXem').value = cy;
+    document.getElementById('viewGoodButton').addEventListener('click', displayGoodList);
+    document.getElementById('viewBadButton').addEventListener('click', displayBadList);
+    document.getElementById('viewAllButton').addEventListener('click', displayAllList);
+    document.getElementById('exportGoodButton').addEventListener('click', handleGoodExport);
+    document.getElementById('exportBadButton').addEventListener('click', handleBadExport);
+    document.getElementById('yearSelect').addEventListener('change', () => { fullResults = []; displayGoodList(); });
+    document.getElementById('t1Gioi').addEventListener('change', () => { fullResults = []; displayGoodList(); });
+    const modal = document.getElementById('exportModal');
+    document.querySelector('.close-button').onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+    document.getElementById('namNhanh').innerHTML = [cy, cy + 1].map(y => `<button type="button" class="btn" onclick="document.getElementById('yearSelect').value=${y};fullResults=[];displayGoodList()">Năm ${y} ${LT.tuoi(y).ten}</button>`).join('');
+    displayGoodList();
+}
+
+/* ═══════════════════ SINH CON TRAI GÁI ═══════════════════ */
+// Thuật toán nằm trong LuanTuoiCore (LT.traiGaiThang) – phần này chỉ nhập liệu và hiển thị
+const $ = id => document.getElementById(id);
+function bao(id, ds, nang) { const e = $(id); e.className = "bao " + (nang ? "warn" : "note"); e.innerHTML = [].concat(ds || []).filter(Boolean).join("<br>"); }
+function getG(b) { return b === null ? '<span style="color:#999" title="Ngoài bảng – không xét">—</span>' : b ? '<span class="trai">Trai</span>' : '<span class="gai">Gái</span>'; }
+function getGText(b) { return b ? 'Trai' : 'Gái'; }
+function ketLuanHTML(k) { return k === 'trai' ? '<span class="trai">👦 TRAI</span>' : k === 'gai' ? '<span class="gai">👧 GÁI</span>' : '<span style="color:#767676;font-size:12px">Chưa rõ</span>'; }
+function kiemNam(y, ten) { return y >= 1900 && y <= 2100 ? "" : `${ten}: nhập đủ 4 chữ số, ví dụ 1993.`; }
+function kiemTuoi(h, w, y, luc) { // cha mẹ phải từ 13 tuổi âm trở lên và không quá 100 vào năm xét
+  const a = y - h + 1, b = y - w + 1;
+  if (a < 13 || a > 100) return `Kiểm lại năm sinh chồng: ${luc} chồng ${a < 1 ? "chưa sinh" : a + " tuổi âm"}.`;
+  if (b < 13 || b > 100) return `Kiểm lại năm sinh vợ: ${luc} vợ ${b < 1 ? "chưa sinh" : b + " tuổi âm"}.`;
+  return "";
+}
+function calculate() {
+  const rH = LT.docNgaySinh($('namSinhChong').value), rW = LT.docNgaySinh($('namSinhVo').value), yStart = parseInt($('namDuSinh').value), filter = $('filterOption').value;
+  const bH = rH.namAm, bW = rW.namAm, tb = $('resultBody'); tb.innerHTML = '';
+  const nay = homNayAm(), loi = (rH.loi ? `Năm sinh chồng: ${rH.loi}.` : "") || (rW.loi ? `Năm sinh vợ: ${rW.loi}.` : "") || kiemNam(yStart, "Năm dự sinh") || kiemTuoi(bH, bW, yStart, "năm dự sinh " + yStart);
+  $('khoiTG').classList.toggle('an', !!loi);
+  if (loi) { bao('thongBao', loi, true); return; }
+  const tuoiMe = yStart - bW + 1, tin = [];
+  if (tuoiMe > TUOI_ME_MAX) tin.push(`⚠️ Năm ${yStart} mẹ đã ${tuoiMe} tuổi âm, ngoài tuổi khuyến nghị sinh con (${TUOI_ME_MAX} tuổi âm). Kết quả chỉ để tham khảo, anh/chị nên hỏi ý kiến bác sĩ.`);
+  else if (bW + TUOI_ME_MAX <= yStart + 12) tin.push(`Mẹ quá ${TUOI_ME_MAX} tuổi âm từ năm ${bW + TUOI_ME_MAX}: các dòng có dấu ⚠️ chỉ để tham khảo.`);
+  if (tuoiMe < 18) tin.push(`⚠️ Năm ${yStart} mẹ mới ${tuoiMe} tuổi âm; PP3 Vạn Sự chỉ tính cho mẹ 18–45 tuổi nên không xét.`);
+  if (yStart <= nay[2] + 1) tin.push(`Dòng mờ ghi "đã qua" là tháng cấn bầu đã qua (hôm nay là tháng ${nay[1]} âm năm ${nay[2]}).`);
+  bao('thongBao', tin, tuoiMe > TUOI_ME_MAX || tuoiMe < 18);
+  const dong = [];
+  for (let targetY = yStart; targetY <= yStart + 12; targetY++) {
+    // Xếp theo thời gian: cấn bầu tháng 4–12 năm trước (sinh tháng 1–9), rồi tháng 1–3 (sinh tháng 10–12)
+    for (const mc of [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3]) {
+      const yc = (mc <= 3) ? targetY : targetY - 1;
+      const r = LT.traiGaiThang(bH, bW, yc, mc), [p1, p2, p3, p4] = r.p;
+      if (filter === 'BOY' && r.ketLuan !== 'trai') continue;
+      if (filter === 'GIRL' && r.ketLuan !== 'gai') continue;
+      const daQua = yc * 12 + mc < nay[2] * 12 + nay[1], lon = r.aWS > TUOI_ME_MAX;
+      const nen = filter !== 'ALL' ? (r.ketLuan === 'trai' ? "r-trai" : "r-gai") : targetY % 2 === 0 ? "r-chan" : "r-le";
+      dong.push(`<tr class="${nen}${daQua ? " da-qua" : ""}"><td><strong>T.${mc}</strong><small>${yc}</small>${daQua ? '<small>đã qua</small>' : ""}</td><td><strong>T.${r.mb}</strong><small>${r.yb}</small>${lon ? `<small>⚠️ mẹ ${r.aWS}t</small>` : ""}</td><td>${getG(p1)}</td><td>${getG(p2)}</td><td>${getG(p3)}</td><td>${getG(p4)}</td><td>${ketLuanHTML(r.ketLuan)}</td></tr>`);
+    }
+  }
+  tb.innerHTML = dong.join("");
+}
+
+/* ───── Kiểm chứng: mẫu đã lưu dùng chung khoá với trang Sinh Con Trai Gái cũ (cùng tên miền) ───── */
+const KHOA_MAU = 'sinhcon_crud_v2';
+let samples = [];
+function docMau() { try { const a = JSON.parse(localStorage.getItem(KHOA_MAU)); samples = Array.isArray(a) ? a : []; } catch (e) { samples = []; } }
+function luuMau() { try { localStorage.setItem(KHOA_MAU, JSON.stringify(samples)); return true; } catch (e) { alert("Trình duyệt không cho lưu (có thể đang ở chế độ ẩn danh). Anh/chị bấm Xuất tệp để giữ số liệu."); return false; } }
+function updateKcLabels() {
+  const bau = $('kcLoaiNhap').value === 'bau';
+  $('lblNambau').innerText = bau ? 'Năm cấn bầu' : 'Năm sinh bé';
+  $('lblThangbau').innerText = bau ? 'Tháng bầu (Âm)' : 'Tháng sinh (Âm)';
+  $('kcNambau').placeholder = bau ? 'VD: 2020' : 'VD: 2021';
+}
+function saveCheck() {
+  const mode = $('kcLoaiNhap').value, h = parseInt($('kcChong').value), w = parseInt($('kcVo').value), inputY = parseInt($('kcNambau').value), inputM = parseInt($('kcThang').value), rG = parseInt($('kcGioiTinh').value), eId = $('editId').value;
+  if (!h || !w || !inputY || !inputM || inputM < 1 || inputM > 12) { bao('kcBao', "Vui lòng điền đầy đủ và đúng định dạng!", true); return; }
+  const loiN = kiemNam(h, "Năm sinh bố") || kiemNam(w, "Năm sinh mẹ") || kiemNam(inputY, mode === 'bau' ? "Năm cấn bầu" : "Năm sinh bé") || kiemTuoi(h, w, inputY, "năm " + inputY);
+  if (loiN) { bao('kcBao', loiN, true); return; }
+  let yc, mc;
+  if (mode === 'bau') { yc = inputY; mc = inputM; } else { const t = LT.sinhSangBau(inputY, inputM); yc = t.yc; mc = t.mc; }
+  const r = LT.traiGaiThang(h, w, yc, mc), dung = v => v === null ? null : (v === rG ? 1 : 0);
+  docMau(); // lấy bản mới nhất, phòng khi trang khác vừa lưu
+  const rec = { id: eId ? parseInt(eId) : Date.now(), h, w, yc, mc, rG, p1: dung(r.p[0]), p2: dung(r.p[1]), p3: dung(r.p[2]), p4: dung(r.p[3]), kl: r.ketLuan === 'chua_ro' ? null : ((r.ketLuan === 'trai' ? 1 : 0) === rG ? 1 : 0) };
+  if (eId && samples.some(s => s.id === rec.id)) samples = samples.map(s => s.id === rec.id ? rec : s); else samples.push(rec);
+  luuMau(); resetForm(); renderStats(); renderList();
+  $('kcBao').className = "bao good"; $('kcBao').innerHTML = eId ? "Đã cập nhật mẫu." : "Đã lưu mẫu mới.";
+}
+function editSample(id) {
+  const s = samples.find(x => x.id === id); if (!s) return;
+  $('kcLoaiNhap').value = 'bau'; updateKcLabels(); // sửa theo dữ liệu gốc là tháng cấn bầu
+  $('editId').value = s.id; $('kcChong').value = s.h; $('kcVo').value = s.w; $('kcNambau').value = s.yc; $('kcThang').value = s.mc; $('kcGioiTinh').value = s.rG;
+  $('btnSave').innerText = "CẬP NHẬT DỮ LIỆU"; bao('kcBao', "");
+  $('v-kc').scrollIntoView({ block: 'start' }); $('kcChong').focus({ preventScroll: true });
+}
+function deleteSample(id) {
+  if (!confirm("Xác nhận xóa mẫu dữ liệu này?")) return;
+  docMau(); samples = samples.filter(x => x.id !== id);
+  if ($('editId').value === String(id)) resetForm(); // đang sửa đúng mẫu vừa xóa thì đưa ô nhập về trạng thái mới
+  luuMau(); renderStats(); renderList();
+}
+function resetForm() {
+  $('editId').value = ''; $('btnSave').innerText = "LƯU DỮ LIỆU"; bao('kcBao', "");
+  ['kcChong', 'kcVo', 'kcNambau', 'kcThang'].forEach(i => $(i).value = '');
+}
+function renderStats() {
+  $('totalRecords').innerText = `Tổng: ${samples.length} mẫu`;
+  let h = ''; const pPct = [0, 0, 0, 0, 0];
+  if (!samples.length) h = '<p class="hint">Dữ liệu thống kê sẽ hiện tại đây sau khi bạn lưu mẫu kiểm chứng.</p>';
+  else { // tính lại theo thuật toán hiện hành (mẫu cũ vẫn dùng được), bỏ qua phương pháp "ngoài bảng"
+    const t = { p1: 0, p2: 0, p3: 0, p4: 0, kl: 0 }, n = { p1: 0, p2: 0, p3: 0, p4: 0, kl: 0 };
+    samples.forEach(s => {
+      const r = LT.traiGaiThang(s.h, s.w, s.yc, s.mc);
+      r.p.forEach((v, i) => { if (v !== null) { n['p' + (i + 1)]++; if (v === s.rG) t['p' + (i + 1)]++; } });
+      if (r.ketLuan !== 'chua_ro') { n.kl++; if ((r.ketLuan === 'trai' ? 1 : 0) === s.rG) t.kl++; }
+    });
+    ['PP1 (Tổng Tuổi · sách)', 'PP2 (Tháng Sinh · sách)', 'PP3 (Vạn Sự · sách*)', 'PP4 (Bát Quái · ngoài)', 'KẾT LUẬN (≥3/4 phiếu)'].forEach((name, i) => {
+      const k = i < 4 ? 'p' + (i + 1) : 'kl', pct = n[k] ? Math.round((t[k] / n[k]) * 100) : 0; pPct[i] = pct;
+      h += `<div class="tk"><div><span>${name}</span><strong>${pct}% (${t[k]}/${n[k]})</strong></div><div class="thanh-tk"><i style="width:${pct}%;background:${pct >= 50 ? "#27ae60" : "#d35454"}"></i></div></div>`;
+    });
+  }
+  $('statsContainer').innerHTML = h;
+  for (let i = 1; i <= 5; i++) { const el = $(`pp${i}-acc`); el.className = "acc " + (pPct[i - 1] >= 50 ? "cao" : "thap"); el.innerText = samples.length ? `(${pPct[i - 1]}%)` : ''; }
+}
+function renderList() {
+  $('listSamples').innerHTML = samples.map(s => `<tr><td>${s.h}/${s.w}</td><td>T.${s.mc} - ${s.yc}</td><td class="${s.rG ? 'trai' : 'gai'}">${getGText(s.rG)}</td><td class="khong-in" style="white-space:nowrap"><button type="button" class="nut-nho" onclick="editSample(${s.id})">Sửa</button> <button type="button" class="nut-nho xoa" onclick="deleteSample(${s.id})">Xóa</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#767676">Chưa có dữ liệu kiểm chứng</td></tr>';
+}
+function xuatJSON() {
+  const blob = new Blob([JSON.stringify({ nguon: "Sinh con trai gái - TIEN.TQN", phienBan: 2, ngay: new Date().toISOString(), samples }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "kiem_chung_trai_gai.json"; a.click();
+}
+function nhapJSON(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result), arr = Array.isArray(d) ? d : d.samples;
+      if (!Array.isArray(arr)) throw new Error("Sai định dạng");
+      docMau(); const ids = new Set(samples.map(x => x.id)); let them = 0;
+      arr.forEach((x, i) => {
+        if (!x || ![x.h, x.w, x.yc, x.mc].every(v => +v > 0) || !(x.rG === 0 || x.rG === 1)) return;
+        const y = Object.assign({}, x, { id: +x.id || Date.now() + i, h: +x.h, w: +x.w, yc: +x.yc, mc: +x.mc });
+        if (!ids.has(y.id)) { samples.push(y); ids.add(y.id); them++; }
+      });
+      luuMau(); renderStats(); renderList(); bao('kcBao', `Đã nhập ${them} mẫu mới.`);
+      alert(`Đã nhập ${them} mẫu mới.`);
+    } catch (e) { alert("Không đọc được file: " + e.message); }
+    inp.value = "";
+  };
+  rd.readAsText(f);
+}
+
+/* ═══════════════════ KHUNG TRANG: MENU, CHUYỂN MỤC, DÙNG CHUNG NĂM SINH ═══════════════════ */
+const MUC = {
+  "vo-chong":   { v: "gd", ic: "💑", ten: "Luận tuổi vợ chồng", mo: "Hai tuổi hợp, khắc ở đâu", nut: "🔍 LUẬN TUỔI VỢ CHỒNG" },
+  "gia-dinh":   { v: "gd", ic: "👨‍👩‍👧", ten: "Luận tuổi gia đình", mo: "Cha mẹ, con cái và cách cục cả nhà", tab: 0, nut: "🔍 LUẬN TUỔI GIA ĐÌNH" },
+  "chon-nam":   { v: "gd", ic: "🍼", ten: "Chọn năm sinh con", mo: "Xếp hạng 12 năm tới, lộ trình 2 con", tab: 1, nut: "🔍 CHỌN NĂM SINH CON" },
+  "trai-gai":   { v: "tg", ic: "👶", ten: "Sinh con trai / gái", mo: "Tháng cấn bầu theo 4 phương pháp" },
+  "van-han":    { v: "gd", ic: "📅", ten: "Vận hạn gia đình", mo: "12 năm tới và 12 tháng trong năm", tab: 2, nut: "🔍 XEM VẬN HẠN GIA ĐÌNH" },
+  "cuoi":       { v: "cuoi", ic: "💍", ten: "Tuổi cưới, tháng cưới", mo: "Năm lấy vợ, tháng xuất giá" },
+  "tuoi-tot":   { v: "tn", ic: "🌟", ten: "Tuổi tốt trong năm", mo: "Xông đất, mở hàng, bảng 60 hoa giáp" },
+  "chi-tiet":   { v: "ct", ic: "🔎", ten: "Chi tiết một tuổi", mo: "Tam Tai, sao, động thổ, cưới hỏi" },
+  "bieu-do":    { v: "bd", ic: "📊", ten: "Biểu đồ năm, tháng, ngày", mo: "Định lượng tương tác của một tuổi" },
+  "so-sanh":    { v: "ss", ic: "⚖️", ten: "So sánh 2 tuổi", mo: "Đặt hai tuổi trên cùng biểu đồ" },
+  "kiem-chung": { v: "kc", ic: "🧪", ten: "Kiểm chứng trai / gái", mo: "Lưu mẫu thật, xem tỷ lệ đúng" },
+  "nguon":      { v: "nguon", ic: "📚", ten: "Nguồn kiến thức", mo: "Tài liệu và bảng đang dùng" }
 };
+const NHOM_MUC = [["Vợ chồng, con cái", ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"]], ["Tuổi trong năm", ["tuoi-tot", "chi-tiet", "bieu-do", "so-sanh"]], ["Khác", ["kiem-chung", "nguon"]]];
+let mucNay = "menu", KQ = null;
+const tiepHtml = ds => `<span>Xem tiếp:</span>` + ds.map(k => `<a href="#${k}">${MUC[k].ic} ${MUC[k].ten}</a>`).join("");
+
+/* Năm sinh chồng, vợ nhập một lần, các mục khác tự có */
+function dongBo(inp) {
+  document.querySelectorAll(`input[data-dong="${inp.dataset.dong}"]`).forEach(o => { if (o !== inp) o.value = inp.value; xemTruoc(o); });
+}
+const coDoi = () => ["namChong", "namVo"].every(i => $(i).value.trim() && !LT.docNgaySinh($(i).value).loi);
+
+/* Kiểm số liệu gia đình: lỗi thì dừng, số liệu lạ thì nhắc */
+function kiemGiaDinh(mem, namHT) {
+  const loi = [], nhac = [], cm = mem.filter(m => m.vai !== "con");
+  cm.forEach(m => { const t = namHT - m.nam + 1; if (t < 1) loi.push(`Kiểm lại năm sinh ${m.nhan.toLowerCase()}: năm ${namHT} ${m.nhan.toLowerCase()} chưa sinh.`); else if (t < 13 || t > 100) nhac.push(`Kiểm lại năm sinh ${m.nhan.toLowerCase()}: năm ${namHT} ${m.nhan.toLowerCase()} ${t} tuổi âm.`); });
+  mem.filter(m => m.vai === "con").forEach((c, i) => {
+    if (c.nam > namHT) nhac.push(`Con ${i + 1} (${c.nam}) sinh sau năm xem ${namHT}.`);
+    cm.forEach(p => { if (c.loai === "nuoi" || (c.loai === "rieng_chong" && p.vai === "vo") || (c.loai === "rieng_vo" && p.vai === "chong")) return; const t = c.nam - p.nam + 1; if (t < 15) nhac.push(`Kiểm lại con ${i + 1} (${c.nam}): khi đó ${p.vai === "chong" ? "cha" : "mẹ"} ${t < 1 ? "chưa sinh" : t + " tuổi âm"}.`); });
+  });
+  return { loi, nhac };
+}
+function chayLuanGiai(lang) { // lang: chuyển mục tự tính lại thì không cuộn trang
+  const res = $("result"), m = MUC[mucNay].v === "gd" ? mucNay : "gia-dinh", doc = docForm();
+  let mem = doc.mem; const loi = doc.loi.slice();
+  if (m === "vo-chong") { mem = mem.filter(x => x.vai !== "con"); for (let i = loi.length; i--;) if (/^Con /.test(loi[i])) loi.splice(i, 1); }
+  const namHT = parseInt($("namXem").value) || namAmNay(), tuNam = parseInt($("tuNam").value) || namHT + 1;
+  if (kiemNam(namHT, "x")) loi.push("Năm xem: nhập đủ 4 chữ số, từ 1900 đến 2100."); if (kiemNam(tuNam, "x")) loi.push("Sinh con từ năm: nhập đủ 4 chữ số, từ 1900 đến 2100.");
+  const kt = loi.length ? { loi: [], nhac: [] } : kiemGiaDinh(mem, namHT);
+  if (loi.length || kt.loi.length || mem.filter(x => x.vai !== "con").length < 2) { KQ = null; res.innerHTML = `<div class="card"><div class="warn">🚨 ${loi.concat(kt.loi).join("<br>") || "Cần nhập năm sinh Chồng và Vợ."}</div></div>`; return; }
+  const nhac = kt.nhac.length ? `<div class="warn">⚠️ ${kt.nhac.join("<br>⚠️ ")}<br>Nếu đúng như vậy, anh/chị xem tiếp bên dưới.</div>` : "";
+  const r = LT.luanGiaDinh(mem, namHT), kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: TUOI_ME_MAX });
+  KQ = { r, kq };
+  if (m === "vo-chong") res.innerHTML = nhac + `<div class="panel active">${renderLuan(r, namHT, kq)}</div>`;
+  else res.innerHTML = `<div class="tabs"><button type="button" class="tab" onclick="moTab(0)">👨‍👩‍👧 Gia đình</button><button type="button" class="tab" onclick="moTab(1)">🍼 Chọn năm</button><button type="button" class="tab" onclick="moTab(2)">📅 Vận hạn</button></div>${nhac}
+    <div class="panel">${renderLuan(r, namHT, kq)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
+  res.innerHTML += `<div class="xem-tiep">${tiepHtml((m === "vo-chong" ? ["gia-dinh", "chon-nam"] : ["vo-chong"]).concat(["trai-gai", "cuoi", "tuoi-tot"]))}</div>`;
+  if (m !== "vo-chong") moTab(MUC[m].tab);
+  if (!lang) res.scrollIntoView({ block: "start" });
+}
+const TAB_MUC = ["gia-dinh", "chon-nam", "van-han"];
+function moTab(i) {
+  const res = $("result"), cu = res.querySelector(".tab.active");
+  res.querySelectorAll(".tab").forEach((t, j) => t.classList.toggle("active", j === i));
+  res.querySelectorAll(".panel").forEach((p, j) => p.classList.toggle("active", j === i));
+  if (cu && mucNay !== TAB_MUC[i] && MUC[mucNay].v === "gd") { mucNay = TAB_MUC[i]; history.replaceState(null, "", "#" + mucNay); datMucGD(); res.scrollIntoView({ block: "start" }); }
+}
+function datMucGD() {
+  const x = MUC[mucNay], vc = mucNay === "vo-chong";
+  $("thanhTen").textContent = `${x.ic} ${x.ten}`; document.title = `${x.ten} – Luận Tuổi Lạc Việt - TIEN.TQN`;
+  $("gdTieuDe").textContent = `${x.ic} ${x.ten}`;
+  $("gdMoTa").textContent = vc ? "Nhập năm sinh hai vợ chồng. Muốn xem cả con cái thì chọn mục Luận tuổi gia đình." : "Nhập một lần, xem được cả ba phần: gia đình, chọn năm sinh con, vận hạn.";
+  $("khoiCon").classList.toggle("an", vc); $("oTuNam").classList.toggle("an", vc); $("nutLuan").textContent = x.nut;
+}
+/* Từ năm đã chọn sang tính tháng trai gái của đúng năm đó */
+function sangTraiGai(nam) { $("namDuSinh").value = nam; location.hash = "#trai-gai"; }
+
+function xemCuoi() {
+  const oC = $("cuoiChong").value.trim(), oV = $("cuoiVo").value.trim(), nam = parseInt($("cuoiNam").value), kq = $("cuoiKQ");
+  const rc = oC ? LT.docNgaySinh(oC) : null, rv = oV ? LT.docNgaySinh(oV) : null, loi = [];
+  if (!rc && !rv) loi.push("Cần nhập năm sinh chú rể hoặc cô dâu."); if (rc && rc.loi) loi.push("Chú rể: " + rc.loi); if (rv && rv.loi) loi.push("Cô dâu: " + rv.loi);
+  if (kiemNam(nam, "x")) loi.push("Xem từ năm: nhập đủ 4 chữ số, từ 1900 đến 2100.");
+  if (!loi.length) { if (rc && rc.namAm >= nam) loi.push(`Kiểm lại năm sinh chú rể: ${rc.namAm} không trước năm xem ${nam}.`); if (rv && rv.namAm >= nam) loi.push(`Kiểm lại năm sinh cô dâu: ${rv.namAm} không trước năm xem ${nam}.`); }
+  if (loi.length) { kq.innerHTML = `<div class="card"><div class="warn">🚨 ${loi.join("<br>")}</div></div>`; return; }
+  let h = "";
+  if (rc) { const p = LT.tuoi(rc.namAm); h += `<div class="card"><div class="card-title">👨 Chú rể ${p.ten} ${p.nam}</div>${khoiCuoi(p, "nam", nam).html}</div>`; }
+  if (rv) { const p = LT.tuoi(rv.namAm); h += `<div class="card"><div class="card-title">👩 Cô dâu ${p.ten} ${p.nam}</div>${khoiCuoi(p, "nu", nam).html}</div>`; }
+  kq.innerHTML = h + `<div class="xem-tiep">${tiepHtml(["vo-chong", "chon-nam", "chi-tiet"])}</div>`;
+}
+function sangBieuDo() { const r = LT.docNgaySinh($("ctNamSinh").value); if (r.loi) return; $("dlTuoiSelect").value = r.namAm; $("dlGenderSelect").value = $("ctGioiTinh").value; const y = $("ctNamXem").value; if ([...$("dlYearSelect").options].some(o => o.value === y)) $("dlYearSelect").value = y; currentDashboardData = null; veLaiBD = true; }
+let veLaiBD = false;
+function chepXuat() {
+  const t = $("exportTextarea"), xong = () => { $("nutChep").textContent = "✓ Đã chép"; setTimeout(() => $("nutChep").textContent = "📋 Chép nội dung", 1800); };
+  const cu = () => { t.select(); if (document.execCommand("copy")) xong(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(xong, cu); else cu();
+}
+
+const VAO = { // việc cần làm khi mở từng mục
+  gd() { datMucGD(); if (coDoi() && KQ) chayLuanGiai(true); else if (!KQ) $("result").innerHTML = ""; },
+  tg() { if (coDoi()) calculate(); },
+  cuoi() { if (!$("cuoiChong").value.trim() && !$("cuoiVo").value.trim()) $("cuoiKQ").innerHTML = ""; else if ($("cuoiKQ").innerHTML || coDoi()) xemCuoi(); },
+  kc() { docMau(); renderStats(); renderList(); },
+  bd() { if (veLaiBD) { veLaiBD = false; generateDashboard(); } }
+};
+function chuyenMuc() {
+  let k = location.hash.slice(1); if (!Object.prototype.hasOwnProperty.call(MUC, k)) k = "menu";
+  mucNay = k; const v = k === "menu" ? "menu" : MUC[k].v;
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("mo", e.id === "v-" + v));
+  document.body.classList.toggle("o-menu", k === "menu");
+  document.title = k === "menu" ? "Luận Tuổi Lạc Việt - TIEN.TQN" : `${MUC[k].ten} – Luận Tuổi Lạc Việt - TIEN.TQN`;
+  $("thanhTen").textContent = k === "menu" ? "" : `${MUC[k].ic} ${MUC[k].ten}`;
+  if (VAO[v]) VAO[v]();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function khoiDong() {
+  $("v-menu").innerHTML = NHOM_MUC.map(([t, ds]) => `<h2 class="nhom-ten">${t}</h2><div class="menu">${ds.map(k => `<a class="dv" href="#${k}"><span class="ic" aria-hidden="true">${MUC[k].ic}</span><span><b>${MUC[k].ten}</b><small>${MUC[k].mo}</small></span></a>`).join("")}</div>`).join("");
+  document.querySelectorAll("[data-tiep]").forEach(e => e.innerHTML = tiepHtml(e.dataset.tiep.split(" ")));
+  const a = homNayAm(), y = a[2];
+  $("namXem").value = y; $("tuNam").value = y + 1; $("cuoiNam").value = y; $("namDuSinh").value = LT.bauSangSinh(a[2], a[1]).yb;
+  themCon(); docMau(); renderStats(); renderList(); updateKcLabels(); initTuoi(y);
+  document.querySelectorAll("input[data-dong]").forEach(i => i.addEventListener("input", () => dongBo(i)));
+  $("ctNamSinh").addEventListener("input", e => xemTruoc(e.target));
+  document.querySelectorAll(".form-nhap").forEach(f => f.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox" && e.target.type !== "file") { const n = f.querySelector(".btn-primary, .btn-xanh"); if (n) { e.preventDefault(); n.click(); } } }));
+  window.addEventListener("storage", e => { if (e.key === KHOA_MAU) { docMau(); renderStats(); renderList(); } });
+  window.addEventListener("hashchange", chuyenMuc);
+  window.addEventListener("afterprint", () => document.body.classList.remove("in-bao-cao"));
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  chuyenMuc();
+}
+document.addEventListener("DOMContentLoaded", khoiDong);
 </script>
 </body>
 </html>
