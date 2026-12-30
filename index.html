@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi Lạc Việt - TIEN.TQN</title>
-<meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm – TIEN.TQN, Hiệu Dương Minh.">
+<meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn – TIEN.TQN, Hiệu Dương Minh.">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,6 +185,15 @@ details[open] summary::before { transform: rotate(90deg); }
 .conclusion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .conclusion-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; } .conclusion-item span { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; margin-top: 4px; }
 .hoa-giai { margin-top: 8px; padding: 12px; background: #f6effa; border-left: 4px solid #8e44ad; border-radius: 0 6px 6px 0; color: #5b2c72; font-size: 13.5px; white-space: pre-line; }
 .cuoi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; font-size: 13.5px; } .cuoi-grid > div { padding: 12px; border-radius: 8px; }
+/* Hợp tác, đã lưu */
+.ht-row { background: #faf8f3; border: 1px dashed #c5b89a; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: grid; grid-template-columns: 1.2fr 1.3fr .8fr auto auto; gap: 8px; align-items: start; }
+.ht-chu { font-size: 13px; font-weight: 700; color: #444; display: flex; align-items: center; gap: 6px; min-height: 42px; margin-top: 24px; } .ht-chu input { width: 18px; height: 18px; }
+@media(max-width:640px){ .ht-row { grid-template-columns: 1fr 1fr; } .ht-row .field:nth-child(3), .ht-chu { grid-column: auto; } .ht-row .btn-xoa { grid-column: 1/-1; justify-self: end; margin-top: 0; } }
+.loi-bot { white-space: pre-line; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; } .loi-bot i { color: #6b6b6b; }
+.hang-luu { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; color: var(--xanh); font-weight: 600; }
+.chon-luu { margin: 0 0 12px; } .chon-luu:empty { display: none; }
+.nut-tron { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 7px 13px; font-size: 13px; font-weight: 700; color: #8e2217; cursor: pointer; text-align: left; } .nut-tron:hover { border-color: var(--do); } .nut-tron.xoa { color: #555; }
+.ds-tv { padding-left: 18px; font-size: 13.5px; }
 /* Hộp nổi */
 .modal { display: none; position: fixed; z-index: 1000; inset: 0; overflow: auto; background: rgba(0,0,0,.5); padding: 16px 10px; }
 .modal-content { background: #fff; margin: 3vh auto; padding: 16px; max-width: 700px; border-radius: 10px; }
@@ -214,8 +223,8 @@ details[open] summary::before { transform: rotate(90deg); }
 <body class="o-menu">
 <header>
   <h1>⚡ LUẬN TUỔI LẠC VIỆT - TIEN.TQN</h1>
-  <p>Luận tuổi vợ chồng, gia đình · Chọn năm sinh con · Sinh con trai gái · Vận hạn · Tuổi cưới · Tuổi tốt trong năm</p>
-  <span class="ver">Phiên bản v3.0.0 · 30/12/2026</span>
+  <p>Luận tuổi vợ chồng, gia đình · Chọn năm sinh con · Sinh con trai gái · Vận hạn · Tuổi cưới · Tuổi tốt trong năm · Hợp tác làm ăn</p>
+  <span class="ver">Phiên bản v3.1.0 · 30/12/2026</span>
 </header>
 <nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
 
@@ -229,6 +238,7 @@ details[open] summary::before { transform: rotate(90deg); }
   <div class="card form-nhap" id="formCard">
     <div class="card-title" id="gdTieuDe">⚙️ Thông tin gia đình</div>
     <p class="hint" id="gdMoTa" style="margin:-6px 0 10px;font-size:13px"></p>
+    <div class="xem-tiep chon-luu" data-chon-luu="gd"></div>
     <div class="form-grid">
       <div class="field"><label for="namChong">📅 CHỒNG – năm sinh hoặc ngày dương lịch</label><input type="text" id="namChong" data-dong="chong" autocomplete="off" placeholder="VD: 1988 hoặc 15/01/1988"><div class="hint"></div></div>
       <div class="field"><label for="namVo">📅 VỢ – năm sinh hoặc ngày dương lịch</label><input type="text" id="namVo" data-dong="vo" autocomplete="off" placeholder="VD: 1990 hoặc 02/02/1990"><div class="hint"></div></div>
@@ -246,7 +256,7 @@ details[open] summary::before { transform: rotate(90deg); }
     </div>
     <hr class="divider">
     <button type="button" class="btn btn-primary" id="nutLuan" onclick="chayLuanGiai()">🔍 PHÂN TÍCH & LUẬN GIẢI</button>
-    <label class="chu-toggle"><input type="checkbox" id="cheDoChu" onchange="document.body.classList.toggle('chu',this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
+    <label class="chu-toggle"><input type="checkbox" id="cheDoChu" class="o-chu" onchange="batChu(this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
   </div>
   <div id="result"></div>
 </section>
@@ -257,6 +267,7 @@ details[open] summary::before { transform: rotate(90deg); }
   <div class="card">
     <div class="card-title">👶 Dự đoán sinh con trai gái</div>
     <div class="form-nhap">
+      <div class="xem-tiep chon-luu" data-chon-luu="gd"></div>
       <div class="form-grid doi">
         <div class="field"><label for="namSinhChong">Năm sinh chồng</label><input type="text" id="namSinhChong" data-dong="chong" autocomplete="off" placeholder="VD: 1993"><div class="hint"></div></div>
         <div class="field"><label for="namSinhVo">Năm sinh vợ</label><input type="text" id="namSinhVo" data-dong="vo" autocomplete="off" placeholder="VD: 1995"><div class="hint"></div></div>
@@ -314,6 +325,7 @@ details[open] summary::before { transform: rotate(90deg); }
 <section class="view" id="v-cuoi">
   <div class="card form-nhap">
     <div class="card-title">💍 Tuổi cưới, tháng cưới</div>
+    <div class="xem-tiep chon-luu" data-chon-luu="gd"></div>
     <div class="form-grid ba">
       <div class="field"><label for="cuoiChong">👨 Chú rể – năm sinh hoặc ngày dương</label><input type="text" id="cuoiChong" data-dong="chong" autocomplete="off" placeholder="VD: 1998"><div class="hint"></div></div>
       <div class="field"><label for="cuoiVo">👩 Cô dâu – năm sinh hoặc ngày dương</label><input type="text" id="cuoiVo" data-dong="vo" autocomplete="off" placeholder="VD: 2000"><div class="hint"></div></div>
@@ -346,13 +358,14 @@ details[open] summary::before { transform: rotate(90deg); }
     <div class="tbl-wrap bang-tuoi"><table><thead><tr><th>Hạng</th><th>Tuổi</th><th>Mệnh</th><th>Điểm</th><th>Chi tiết</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
     <div class="hang-nut"><button type="button" id="exportGoodButton" class="btn btn-xanh">⬇ Xuất danh sách tốt</button><button type="button" id="exportBadButton" class="btn btn-do">⬇ Xuất danh sách xấu</button></div>
   </div>
-  <div class="xem-tiep" data-tiep="chi-tiet bieu-do so-sanh"></div>
+  <div class="xem-tiep" data-tiep="hop-tac chi-tiet so-sanh"></div>
 </section>
 
 <!-- ═════ CHI TIẾT TUỔI ═════ -->
 <section class="view" id="v-ct">
   <div class="card form-nhap">
     <div class="card-title">🔎 Chi tiết tuổi trong năm</div>
+    <div class="xem-tiep chon-luu" data-chon-luu="mot"></div>
     <div class="form-grid ba">
       <div class="field"><label for="ctNamSinh">🎂 Năm sinh hoặc ngày dương lịch</label><input type="text" id="ctNamSinh" autocomplete="off" placeholder="1993 hoặc 15/01/1993"><div class="hint"></div></div>
       <div class="field"><label for="ctGioiTinh">⚤ Giới tính</label><select id="ctGioiTinh"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
@@ -362,6 +375,7 @@ details[open] summary::before { transform: rotate(90deg); }
     <button type="button" class="btn btn-primary" onclick="generateChiTiet()">🔍 XEM CHI TIẾT</button>
   </div>
   <div id="chiTietResult" style="display:none">
+    <div class="hang-luu khong-in"><button type="button" class="btn" onclick="luuMot()">💾 Lưu tuổi này</button><span class="luu-bao" role="status"></span></div>
     <div class="card"><div class="card-title" id="ctTitle"></div><p id="ctSub" style="font-size:13.5px;color:#555;margin-bottom:6px"></p>
       <div class="sub-title">Thông tin bản mệnh</div>
       <div class="chitiet-row"><strong>Can Chi:</strong> <span class="chitiet-val" id="ctCanChi"></span></div>
@@ -450,6 +464,29 @@ details[open] summary::before { transform: rotate(90deg); }
   <div class="xem-tiep" data-tiep="bieu-do chi-tiet"></div>
 </section>
 
+<!-- ═════ HỢP TÁC, LÀM ĂN ═════ -->
+<section class="view" id="v-ht">
+  <div class="card form-nhap">
+    <div class="card-title">🤝 Hợp tác, làm ăn chung</div>
+    <p class="hint" style="margin:-6px 0 10px;font-size:13px">Nhập từ 2 đến 5 người cùng hợp tác và chọn ai là người chủ đạo (sếp, lãnh đạo hoặc tiền bối trong nhóm).</p>
+    <div class="xem-tiep chon-luu" data-chon-luu="ht"></div>
+    <div id="htDs"></div>
+    <button type="button" class="btn btn-secondary" id="htThem" onclick="themNguoiHT()">+ Thêm người</button>
+    <div class="field" style="margin-top:12px;max-width:220px"><label for="htNam">📆 Năm xem</label><input type="number" inputmode="numeric" id="htNam" min="1900" max="2100"></div>
+    <div id="htBao" class="bao"></div>
+    <button type="button" class="btn btn-primary" onclick="xemHopTac()">🔍 XEM HỢP TÁC, LÀM ĂN</button>
+    <label class="chu-toggle"><input type="checkbox" class="o-chu" onchange="batChu(this.checked)"> Hiện điểm số & mã lý do (bản Chủ)</label>
+  </div>
+  <div id="htKQ"></div>
+</section>
+
+<!-- ═════ GIA ĐÌNH ĐÃ LƯU ═════ -->
+<section class="view" id="v-luu">
+  <div class="note">Danh sách này chỉ nằm trong trình duyệt của máy bạn đang dùng, không gửi đi đâu. Ai dùng chung máy và trình duyệt này thì vẫn xem được. Trang chỉ lưu năm sinh âm lịch, giới tính và tên bạn tự gõ, tối đa 10 mục. Đổi máy, đổi trình duyệt hoặc xóa dữ liệu trình duyệt thì danh sách sẽ mất.</div>
+  <div id="dsDaLuu"></div>
+  <button type="button" class="btn an" id="nutXoaHet" onclick="xoaHetLuu()">🗑 Xóa tất cả</button>
+</section>
+
 <!-- ═════ NGUỒN KIẾN THỨC ═════ -->
 <section class="view" id="v-nguon">
   <div class="card nguon"><div class="card-title">📚 Nguồn kiến thức</div>
@@ -474,13 +511,14 @@ details[open] summary::before { transform: rotate(90deg); }
     <div class="sub-title">Mức đang dùng trên trang</div>
     <ul>
       <li>Kết luận trai, gái khi từ 3 phương pháp cùng ra một kết quả.</li>
+      <li>Hợp tác, làm ăn: dùng nguyên lý Bài V, VI, VIII và XII, xem người chủ đạo là Dương, các thành viên còn lại là Âm.</li>
       <li>Tuổi mẹ khuyến nghị: đến 42 tuổi âm.</li>
       <li>Kết luận động thổ từ 18 tuổi; cưới hỏi nam từ 20 tuổi, nữ từ 18 tuổi.</li>
     </ul>
   </div>
 </section>
 
-<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.0.0 · <a href="#nguon">Nguồn kiến thức</a></div>
+<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.1.0 · <a href="#nguon">Nguồn kiến thức</a></div>
 </main>
 
 <div id="exportModal" class="modal"><div class="modal-content"><button type="button" class="close-button" aria-label="Đóng">&times;</button><h2 id="modalHeader" style="font-size:18px"></h2><textarea id="exportTextarea" readonly></textarea><button type="button" class="btn btn-xanh" id="nutChep" onclick="chepXuat()">📋 Chép nội dung</button></div></div>
@@ -2203,7 +2241,7 @@ function updateCompareDayChart() {
 }
 
 /* ───── TAB 4 ───── */
-let currentHoaGiaiText = '';
+let currentHoaGiaiText = '', ctDaXem = null;
 function toggleHoaGiai() { const div = document.getElementById('ctHoaGiai'); if (div.style.display === 'none' || div.style.display === '') { div.innerText = currentHoaGiaiText; div.style.display = 'block'; } else div.style.display = 'none'; }
 const T = a => a.join(", ");
 function setVal(id, txt, xau) { const e = document.getElementById(id); e.innerText = txt; e.className = xau ? "chitiet-val" : "chitiet-val v-tot"; }
@@ -2240,6 +2278,7 @@ function generateChiTiet() {
     if (tuoiAm < 1) return bao('ctBao', "Năm xem phải lớn hơn hoặc bằng năm sinh!", true);
     bao('ctBao', "");
     const v = LT.vanNam(p, namXem, gioi);
+    ctDaXem = { nam: p.nam, gioi };
     document.getElementById('ctTitle').innerText = `KẾT QUẢ CHI TIẾT NĂM ${namXem} (${yd.ten})`;
     document.getElementById('ctSub').innerText = `Vận khí năm: ${yd.mang.ten}` + (r.ghiChu ? ` · Ngày sinh ${r.ghiChu}` : "");
     document.getElementById('ctCanChi').innerText = `${p.ten} (${p.nam})`;
@@ -2436,6 +2475,323 @@ function nhapJSON(inp) {
   rd.readAsText(f);
 }
 
+/* ═══════════════════ HỢP TÁC, LÀM ĂN CHUNG (2–5 người) ═══════════════════ */
+/* Phần trong khối HT chép nguyên văn từ PhieuLuan.gs của bot v2.5.4 – sửa ở bot thì chép lại cả khối. */
+const HT = (function () {
+const namAmHienTai_ = () => namAmNay();
+function locKhach_(s) {
+  return String(s)
+    .replace(/Theo bảng (<b>)?Lạc Thư Hoa Giáp(<\/b>)?:\n\n/g, "")
+    .replace(/\n   Can [^\n]*/g, "")
+    .replace(/ \(Lạc Thư Hoa Giáp\)/g, "").replace(/ \(Hà Đồ\)/g, "").replace(/ trên Hà Đồ/g, "")
+    .replace(/ \(độ số[^)]*\)/g, "")
+    .replace(/\n⏱ <i>[^<]*<\/i>/g, "")
+    .replace(/ – điển hình "(Dương khắc Âm tắc bế|Âm khắc Dương tắc loạn)":/g, ":")
+    .replace(/ [–:] "(Dương khắc Âm tắc bế|Âm khắc Dương tắc loạn|Ngũ hành tham sinh úy khắc)"/g, "")
+    .replace(/ \("(Dương khắc Âm tắc bế|Âm khắc Dương tắc loạn|Thiên khắc Mạng xung|Ngũ hành tham sinh úy khắc)"\)/g, "")
+    // thuật ngữ khó → lời thường (giải nghĩa đầy đủ ở nút "❓ Giải nghĩa")
+    .replace(/ \((Dương sinh Âm|Âm sinh Dương)\)/g, "")
+    .replace(/ \((Thiên Can – Dương|Thân Mạng – Âm)\)/g, "")
+    .replace(/ \(Tam Nguyên\)/g, "")
+    .replace(/cùng Tam Hợp (\S+) cục \(Sinh–Vượng–Mộ\)/g, "cùng nhóm Tam Hợp $1 cục")
+    .replace(/ \(Sinh–Vượng–Mộ\)/g, "")
+    .replace(/ \((?:nếu cả nhà )?đủ bộ Tứ hành[^)]*\)/g, "")
+    .replace(/cứu vãn/g, "hóa giải");
+}
+function nhanLoai_(l) { return { nuoi: " (con nuôi)", rieng_chong: " (con riêng của chồng)", rieng_vo: " (con riêng của vợ)" }[l] || ""; }
+function vaiTen_(m) { return m.ht ? m.ht : m.dan ? "Bạn" : m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan; }
+function dongMenh_(m) {
+  return `• <b>${e_(vaiTen_(m).replace(/ \d{4}$/, ""))}${m.vai === "con" ? nhanLoai_(m.loai) : ""}</b>: ${m.ten} ${m.nam} – <b>${m.mang.ten}</b> (${m.mang.hanh})\n   Can ${m.can.ten} (${m.amDuong} ${m.can.hanh}, Hậu Thiên ${m.can.ht}) · Chi ${m.chi.ten} (${m.chi.hanh})` + (LT.luuYBanMenh(m) ? `\n   ⚠️ ${LT.luuYBanMenh(m)}` : "");
+}
+function nhan3_(d) { return d >= 0.6 ? ["🟢", "Thuận lợi"] : d > -0.6 ? ["🟡", "Cần lưu ý"] : ["🔴", "Cần thận trọng"]; }
+function lyDoNhan_(parts) { // parts: [[tên, điểm]]
+  const tot = parts.filter(x => x[1] >= 0.6).map(x => x[0]), xau = parts.filter(x => x[1] <= -0.6).map(x => x[0]);
+  if (tot.length && xau.length) return `mạnh ở ${tot.join(", ")}; cần lưu ý ở ${xau.join(", ")}`;
+  if (tot.length) return `mạnh ở ${tot.join(", ")}`;
+  if (xau.length) return `cần lưu ý ở ${xau.join(", ")}`;
+  return "các mặt đều ở mức trung bình";
+}
+function nhanLy_(d, parts, luuY) {
+  let n = nhan3_(d), ly = lyDoNhan_(parts);
+  if (n[0] === "🟢" && parts.some(p => p[1] <= -0.6)) n = ["🟡", "Cần lưu ý"]; // v2.5.3: tổng tốt nhưng có mặt xấu rõ thì không gọi "Thuận lợi"
+  const them = (luuY || []).filter(x => !x.part || !parts.some(p => p[0].split(" (")[0] === x.part && p[1] <= -0.6)).map(x => x.t).filter((t, i, a) => a.indexOf(t) === i);
+  if (them.length) { if (n[0] === "🟢") n = ["🟡", "Cần lưu ý"]; ly += "; lưu ý thêm: " + them.join(", "); }
+  return [n[0], n[1], ly];
+}
+function ketNhan_(d, parts, luuY) { const x = nhanLy_(d, parts, luuY); return `\n\n${x[0]} <b>Tổng thể: ${x[1]}</b> – ${e_(x[2])}.`; }
+function ketNhanCC_(cc) {
+  const n = nhan3_(cc.diem), t = tenCachCuc_(cc);
+  // v2.5.1: gọi đúng tên cặp xấu (xung, Lục Hại, Tứ Tuyệt), không gọi chung là "xung"
+  const loai = [/xung/i, /Lục Hại/, /Tứ Tuyệt/].map((re, i) => t.xau.some(x => re.test(x)) ? ["xung", "Lục Hại", "Tứ Tuyệt"][i] : "").filter(Boolean);
+  const cap = "còn cặp tuổi " + (loai.length ? loai.join(", ").replace(/, ([^,]*)$/, " và $1") : "xấu");
+  const ly = t.tot.length && t.xau.length ? `có cách cục tốt nhưng ${cap}` : t.tot.length ? "có cách cục tốt" : t.xau.length ? `chưa có cách cục tốt, ${cap}` : "chưa vào cách cục đặc biệt";
+  return `\n\n${n[0]} <b>Tổng thể: ${n[1]}</b> – ${ly}.`;
+}
+function dcNhan_(o) {
+  if (!o) return "";
+  const a = [];
+  if (o.tamHop) a.push("Tam Hợp"); if (o.nhiHop) a.push("Nhị Hợp"); if (o.xung) a.push("Lục Xung"); if (o.haiL) a.push("Lục Hại"); if (o.tuyet) a.push("Tứ Tuyệt"); if (o.trung) a.push("trùng tuổi");
+  if (a.length) return a.join(", ");
+  const q = o.qhHanh || "";
+  return /khac/i.test(q) ? "hai hành khắc nhau" : /sinh/i.test(q) ? "hai hành sinh nhau" : "bình hòa";
+}
+function partsVC_(vc) { return [["Thiên Can", vc.tc.diem], ["Hậu Thiên", vc.tc.ht.diem], ["Thân Mạng", vc.tm.diem], [`Địa Chi (${dcNhan_(vc.dc)})`, vc.dc.diem]]; }
+function nx_(d, chu, ma) { if (!chu) return ""; const x = LT.xepLoai(d); return ` <i>[${x.text} · ${d.toFixed(2)}${ma ? " · " + ma : ""}]</i>`; }
+function cachCucTxt_(cc, soNguoi, chu) {
+  if (soNguoi < 3) return "Cách cục Địa Chi chỉ xét khi đủ tối thiểu 3 thành viên (cha – mẹ – con).";
+  const L = ["<b>Cách cục toàn gia</b>"];
+  if (cc.tot.length) cc.tot.forEach(t => L.push("✅ " + e_(t)));
+  else L.push("Cả gia đình chưa tạo thành cách cục (đối xứng, Tam Hợp, Tứ hóa liên châu, Liên châu trân bảo).");
+  if (chu && cc.xau.length) { L.push("", "<b>Quan hệ Địa Chi từng cặp cần lưu ý</b>"); cc.xau.forEach(t => L.push("⚠️ " + e_(t))); }
+  return L.join("\n");
+}
+function tenCachCuc_(cc) {
+  const tot = [], xau = [];
+  if (cc.phiTien) tot.push("Phi tiễn xuyên vân");
+  else if (cc.doiXung.length) tot.push(cc.tot.some(t => t.indexOf("Đối xứng nhỏ") === 0) ? "Đối xứng nhỏ (3 cung)" : "Đối xứng toàn gia");
+  else if (cc.tuThan) tot.push("Đối xứng tự thân (Tam Nguyên)");
+  cc.tamHop.forEach(t => tot.push(`Tam Hợp ${t.hanh} cục (${t.chi.join("–")})`));
+  cc.tuHoa.forEach(b => tot.push(b.ten + " (Tứ hóa liên châu)"));
+  if (cc.lienChau) tot.push(`Liên châu trân bảo ${cc.lienChau.step === 1 ? "liên tục" : cc.lienChau.step === 2 ? "cách một cung" : "cách hai cung"}: ${cc.lienChau.ten}`);
+  cc.xungCap.filter(x => x.moi).forEach(x => xau.push(`Nhị xung ${x.a}–${x.b}`));
+  cc.capXau.forEach(x => xau.push(x));
+  return { tot, xau };
+}
+function hanNam_(v) { return v.flags.filter(f => /Tam Tai|Thái Tuế|Xung/.test(f)); }
+function ttGioi_(v, gioi) {
+  const t = v.flags.map(f => /Tam Tai \(năm (\d)\/3\)/.exec(f)).filter(Boolean)[0]; if (!t) return "";
+  const thu = +t[1], nang = gioi === "nu" ? thu >= 2 : thu <= 2;
+  return `với ${gioi === "nu" ? "nữ" : "nam"} là giai đoạn ${nang ? "nặng hơn" : "nhẹ hơn"}`;
+}
+function hanTT_(ds, v, gioi, them) {
+  const g = ttGioi_(v, gioi);
+  return ds.map(f => g && /^Tam Tai \(năm \d\/3\)$/.test(f) ? f.replace(/\)$/, `, ${g}${them || ""})`) : f);
+}
+function htMembers_(d) { // d.members = [{ nam, k (1..n), chu (true nếu nắm chủ đạo) }] → thành viên đã chuẩn hóa, chủ đạo = "chồng" (nam, Dương), còn lại = "vợ" (nữ, Âm)
+  const raw = d.members.map((m, i) => ({ nam: m.nam, k: m.k || i + 1, chu: !!m.chu, gioi: m.gioi === "nam" || m.gioi === "nu" ? m.gioi : "", tenGo: String(m.ten || "").replace(/[^\p{L}\s]/gu, "").trim().slice(0, 24) })); // gioi thật (nếu khách cho biết) dùng cho sao chiếu mệnh và độ mạnh yếu sinh/khắc; vai Dương/Âm vẫn theo chủ đạo
+  if (!raw.some(m => m.chu)) raw[0].chu = true;
+  let daChu = false, daVo = false, iTv = 0;
+  const ICON_TV = ["🙋", "🧑‍💻", "🧑‍🔧", "🧑‍🎓"]; // icon từng thành viên (chủ đạo luôn là 🧑‍💼) – chỉ để hiển thị cho dễ nhận biết
+  return raw.map(m => {
+    const chu = m.chu && !daChu; if (chu) daChu = true;
+    const vai = chu ? "chong" : (!daVo ? (daVo = true, "vo") : "tv");
+    const x = LT.chuanHoa({ vai, gioi: m.gioi || (chu ? "nam" : "nu"), nam: m.nam }); x.gioiThat = !!m.gioi;
+    x.htNgan = m.tenGo || `Thành viên ${m.k}`; x.ht = x.htNgan + (chu ? " (chủ đạo)" : ""); /* v2.5.0: dùng tên khách gõ */ x.laChuDao = chu; x.htIcon = chu ? "🧑‍💼" : ICON_TV[(iTv++) % ICON_TV.length];
+    return x;
+  });
+}
+function htLoc_(s, a, b) { // bỏ cách gọi vợ/chồng/gia đình của lõi → tên thành viên
+  return String(s)
+    .replace(/[Vv]ợ chồng/g, m => m[0] === "V" ? "Hai thành viên" : "hai thành viên")
+    .replace(/Thiên Can chồng/g, `Thiên Can ${a}`).replace(/Thiên Can vợ/g, `Thiên Can ${b}`)
+    .replace(/Thân Mạng chồng/g, `Thân Mạng ${a}`).replace(/Thân Mạng vợ/g, `Thân Mạng ${b}`)
+    .replace(/(?<![\p{L}])chồng(?![\p{L}])/gu, a).replace(/(?<![\p{L}])vợ(?![\p{L}])/gu, b).replace(/Vợ chồng cùng tuổi/g, "Hai thành viên cùng tuổi")
+    .replace(/Cả gia đình/g, "Cả nhóm").replace(/toàn gia\b/g, "toàn nhóm").replace(/cả nhà/g, "cả nhóm").replace(/gia đình/g, "nhóm").replace(/Gia đình/g, "Nhóm")
+    .replace(/Chồng|Vợ/g, m => m === "Chồng" ? a : b);
+}
+function htLuanDC_(dc, A, B) {
+  const x = A.chi.ten, y = B.chi.ten, L = [];
+  if (dc.trung) L.push(`Cùng tuổi ${x}: cùng quan điểm, hiểu nhau nhưng dễ ganh đua.`);
+  if (dc.tamHop) L.push(`${x}–${y} cùng Tam Hợp: rất hợp, cùng chí hướng, hỗ trợ nhau phát triển.`);
+  if (dc.nhiHop) L.push(`${x}–${y} Nhị hợp: hài hòa, tin cậy, dễ làm ăn lâu dài với nhau.`);
+  if (dc.xung) L.push(`${x}–${y} tương xung: quan điểm trái ngược, hay tranh cãi, phản đối nhau (nếu cả nhóm đủ bộ Tứ hành thì lại thành cách tốt).`);
+  if (dc.haiL) L.push(`${x}–${y} Lục Hại: mâu thuẫn âm ỉ, hay nghi kỵ, dễ làm hại nhau ngầm – cần minh bạch, tránh nói sau lưng.`);
+  if (dc.tuyet) L.push(`${x}–${y} Tứ Tuyệt: dễ xa cách, mỗi người một hướng, ít trao đổi tâm sự – nên chủ động họp bàn thường xuyên.`);
+  if (!L.length) { const q = dc.qhHanh || ""; L.push(`${x} (${A.chi.hanh}) – ${y} (${B.chi.hanh}): không phạm cách đặc biệt, ` + (/khac/.test(q) ? "nhưng hai hành khắc nhau nên đôi khi khó hòa hợp, cần nhường nhịn." : /sinh/.test(q) ? "hai hành sinh nhau, hòa khí khá thuận." : "hòa khí ở mức bình thường.")); } // v2.5.1: khớp nhãn tổng thể
+  return L.join(" ");
+}
+function htCap_(ch, tv, chu) { // một cặp: chủ đạo – thành viên
+  const vc = LT.phanTichVoChong(ch, tv), a = ch.htNgan, bn = tv.htNgan;
+  const f = (T, ma) => (T[ma] || (() => ""))(a, bn);
+  const tcL = f(HT_TC, vc.tc.ma), htL = f(HT_HT, vc.tc.ht.ma), tmL = f(HT_TM, vc.tm.ma), dcL = htLuanDC_(vc.dc, ch, tv);
+  const hd = [nhan3_((vc.tc.diem + vc.tc.ht.diem) / 2), nhan3_(vc.tm.diem), nhan3_(vc.dc.diem)];
+  const dvK = [ch, tv].filter(p => p.gioiThat && LT.dlDv(p) < 1).map(p => p.htNgan), dvTxt = dvK.length ? `\n<i>Lưu ý: Thiên Can của ${e_(dvK.join(", "))} không hợp giới tính (không đắc vị) nên sức sinh – khắc liên quan đến Thiên Can này nhẹ hơn một chút.</i>` : "";
+  let b = `<b>👑 ① Thiên Can – Tiên Thiên</b> <i>(chí hướng, danh tiếng, quyền lực)</i>${nx_(vc.tc.diem, chu, vc.tc.ma)}\n${e_(tcL)}${dvTxt}\n\n`;
+  b += `<b>⏳ ② Thiên Can – Hậu Thiên (Hà Đồ)</b> <i>(về lâu dài)</i>${nx_(vc.tc.ht.diem, chu)}\n${e_(htL)}\n\n`;
+  b += `<b>💰 ③ Thân Mạng (Lạc Thư Hoa Giáp)</b> <i>(nền tảng, tiền bạc, lợi nhuận, phát triển)</i>${nx_(vc.tm.diem, chu, vc.tm.ma)}\n${e_(tmL)}\n\n`;
+  b += `<b>🐉 ④ Địa Chi</b> <i>(hòa khí, tính cách)</i>${nx_(vc.dc.diem, chu)}\n${e_(dcL)}`;
+  b += `\n\n<b>Tóm lại giữa hai người:</b>\n${hd[0][0]} Chí hướng, danh tiếng, quyền lực: ${hd[0][1]}\n${hd[1][0]} Tiền bạc, phát triển: ${hd[1][1]}\n${hd[2][0]} Hòa khí, hợp tính: ${hd[2][1]}`;
+  return { vc, body: b + ketNhan_(vc.diem, partsVC_(vc)) + nx_(vc.diem, chu) };
+}
+function htNhanDinh_(cap, ch) { // nhận định chung: ai ăn ý, ai dễ áp đặt / phản đối / mâu thuẫn
+  const L = [], tot = [], ap = [], pd = [], tien = [], mt = [];
+  cap.forEach(c => {
+    const v = c.r.vc, n = c.m.htNgan;
+    if (/SINH_THUAN|BINH_THUAN/.test(v.tc.ma) || v.dc.tamHop || v.dc.nhiHop) tot.push(n);
+    if (/KHAC_THUAN/.test(v.tc.ma)) ap.push(n);
+    if (/KHAC_NGHICH/.test(v.tc.ma)) pd.push(n);
+    if (/KHAC_/.test(v.tm.ma)) tien.push(n);
+    if (v.dc.haiL || v.dc.xung) mt.push(n);
+  });
+  if (tot.length) L.push(`✅ Ăn ý, dễ đồng lòng với người chủ đạo: ${e_(tot.join(", "))}.`);
+  if (ap.length) L.push(`⚠️ Dễ bị áp đặt, ít tiếng nói (“Dương khắc Âm tắc bế”): ${e_(ap.join(", "))} – người chủ đạo nên lắng nghe, trao quyền.`);
+  if (pd.length) L.push(`⚠️ Dễ phản đối, lấn quyền, gây xáo trộn (“Âm khắc Dương tắc loạn”): ${e_(pd.join(", "))} – cần phân định quyền hạn rõ ràng.`);
+  if (tien.length) L.push(`⚠️ Cần minh bạch tiền bạc, lợi nhuận với: ${e_(tien.join(", "))}.`);
+  if (mt.length) L.push(`⚠️ Dễ khắc khẩu, tranh cãi hoặc nghi kỵ nhau ngầm với: ${e_(mt.join(", "))}.`);
+  return L.length ? "\n\n" + L.join("\n") : "";
+}
+function phieuHopTac_(d, chu) {
+  const nam = d.nam || namAmHienTai_(), ms = htMembers_(d), ch = ms.find(m => m.laChuDao), khac = ms.filter(m => m !== ch);
+  const cap = khac.map(m => ({ m, r: htCap_(ch, m, chu) }));
+  const items = [];
+  const tb = cap.reduce((s, c) => s + c.r.vc.diem, 0) / cap.length;
+  const parts = cap.map(c => [`${ch.htNgan} – ${c.m.htNgan}`, c.r.vc.diem]);
+  const cc = ms.length >= 3 ? LT.cachCuc(ms) : null;
+  if (cc) parts.push(["Cách cục toàn nhóm", cc.diem]);
+  const dTong = parts.reduce((s, x) => s + x[1], 0) / parts.length;
+  items.push({ t: "txt", tieu: "BẢN MỆNH CÁC THÀNH VIÊN", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b>:\n\n${ms.map(m => dongMenh_(m).replace(/^• /, m.htIcon + " ").replace(/(\d{4}) – <b>/, m.gioiThat ? `$1, ${m.gioi === "nam" ? "nam" : "nữ"} – <b>` : "$1 – <b>")).join("\n")}` + htNhanDinh_(cap, ch) + ketNhan_(dTong, parts) + nx_(dTong, chu) });
+  cap.forEach(c => items.push({ t: "txt", tieu: `${c.m.htNgan.toUpperCase()} VỚI NGƯỜI CHỦ ĐẠO`, body: `${ch.htIcon} <b>${e_(ch.htNgan)} (chủ đạo)</b> – ${ch.ten} ${ch.nam}\n${c.m.htIcon} <b>${e_(c.m.htNgan)}</b> – ${c.m.ten} ${c.m.nam}\n\n` + c.r.body }));
+  if (cc) items.push({ t: "txt", tieu: "CÁCH CỤC ĐỊA CHI TOÀN NHÓM", body: htLoc_(cachCucTxt_(cc, ms.length, chu), "", "") + ketNhanCC_(cc) + nx_(cc.diem, chu) });
+  // ── Vận hạn năm: từng người (chủ đạo như nam, còn lại như nữ)
+  const ky = LT.tuoi(nam), vs = ms.map(m => ({ m, v: LT.vanNam(m, nam, m.gioi) }));
+  const tbV = vs.reduce((s, x) => s + x.v.diem, 0) / vs.length, nV = nhan3_(tbV);
+  let vb = `📅 Năm <b>${nam} ${ky.ten}</b> – hành khí <b>${ky.mang.ten}</b> (${ky.mang.hanh}).\n${vs[0].v.dauNam}\n\n${nV[0]} <b>Chung cả nhóm: ${nV[1]}</b>\n\n`;
+  vs.forEach(x => {
+    const han = hanNam_(x.v), n3 = nhan3_(x.v.diem);
+    vb += `${n3[0]} ${x.m.htIcon} <b>${e_(x.m.htNgan)}${x.m.laChuDao ? " (chủ đạo)" : ""}</b> – ${x.m.ten} ${x.m.nam}${x.m.gioiThat ? (x.m.gioi === "nam" ? ", nam" : ", nữ") : ""}, ${x.v.tuoiAm} tuổi âm: <b>${n3[1]}</b>${nx_(x.v.diem, chu)}\n   ${han.length ? "Phạm " + e_(hanTT_(han, x.v, x.m.gioi, x.m.gioiThat ? "" : ", tính theo vai").join(", ")) : "Không phạm hạn lớn"}${x.v.sao.ten ? "; sao " + x.v.sao.ten : ""}.\n`;
+  });
+  const nang = vs.filter(x => nhan3_(x.v.diem)[0] === "🔴").map(x => x.m.htNgan);
+  vb += nang.length ? `\n⚠️ ${e_(nang.join(", "))} đang trong năm cần thận trọng – các việc lớn của nhóm (góp vốn, ký kết, mở rộng) nên cân nhắc kỹ hoặc để người khác đứng tên, chủ trì.` : `\n✅ Năm này chưa có thành viên nào ở mức cần thận trọng.`;
+  items.push({ t: "txt", tieu: `VẬN NĂM ${nam} – TỪNG THÀNH VIÊN`, body: vb });
+  items.push({ t: "txt", tieu: "LỜI KẾT", body: `Luận tuổi chỉ là <b>một yếu tố tham khảo</b>. Hợp tác bền lâu còn cần thỏa thuận rõ ràng về vốn, quyền hạn và phân chia lợi ích, cùng sự tin cậy giữa các bên.\n\n— TIEN.TQN – Hiệu Dương Minh` });
+  return { tomTat: `Hợp tác ${ms.length} người: ` + ms.map(m => `${m.htNgan} ${m.ten}${m.laChuDao ? " (chủ đạo)" : ""}`).join(" · "), items, nutCuoi: [] };
+}
+const HT_TC = {
+  TC_VC_SINH_THUAN: (a, b) => `${a} dìu dắt, nâng đỡ ${b}: hai bên dễ đồng lòng, ${b} được tin dùng, có đất phát huy, danh tiếng của nhóm cũng nhờ vậy mà lên – thế rất tốt cho hợp tác lâu dài.`,
+  TC_VC_SINH_NGHICH: (a, b) => `${b} là người góp sức, hỗ trợ ${a}: ${a} được nhờ cậy nhiều, nhưng ${b} dễ thấy mình gánh nhiều – cần ghi nhận công sức, danh nghĩa và chia lợi ích rõ ràng.`,
+  TC_VC_KHAC_THUAN: (a, b) => `${a} khắc ${b} – “Dương khắc Âm tắc bế”: ${a} dễ áp đặt, quyết thay; ${b} bị bó tay, ý kiến ít được nghe, mờ nhạt, ấm ức trong lòng rồi dần xa cách. Cần ${a} biết lắng nghe và trao quyền.`,
+  TC_VC_KHAC_NGHICH: (a, b) => `${b} khắc ${a} – “Âm khắc Dương tắc loạn”: ${b} hay phản đối, cãi ý, lấn quyền, giành tiếng nói hoặc làm theo ý riêng, dễ gây xáo trộn nội bộ và ảnh hưởng uy tín chung. Cần phân định rõ quyền hạn, trách nhiệm ngay từ đầu.`,
+  TC_VC_BINH_THUAN: (a, b) => `Hai bên cùng hành, vai trò chủ – phụ rõ ràng: ${a} dẫn dắt, ${b} làm theo, ít tranh giành quyền lực.`,
+  TC_VC_BINH_NGHICH: (a, b) => `Hai bên cùng hành nhưng vai trò hơi đảo: ${b} có phần mạnh mẽ hơn, dễ lấn lướt, ${a} hay nhường – cần phân rõ ai quyết định việc gì.`,
+  TC_VC_BINH_DUONG: (a, b) => `Hai bên cùng hành, cùng cương: hiểu nhau, cùng chí hướng, nhưng đều muốn nắm quyết định và đứng tên nên dễ tranh quyền, ganh đua danh tiếng.`,
+  TC_VC_BINH_AM: (a, b) => `Hai bên cùng hành, cùng nhu: hòa nhã, ít xung đột, nhưng thiếu quyết đoán, dễ chần chừ khi cần quyết việc lớn.`
+};
+const HT_HT = {
+  HT_TRUNG: (a, b) => `Về lâu dài hai bên đồng khí, dễ cùng một nhịp, hiểu nhau.`,
+  HT_HOP: (a, b) => `Về lâu dài hai bên bổ trợ nhau (tương hợp), hóa giải phần nào bất đồng ban đầu; làm càng lâu càng gắn bó.`,
+  HT_A_sinh_B: (a, b) => `Về lâu dài ${a} hỗ trợ ${b}: hợp tác bền, càng về sau ${b} càng được nâng đỡ.`,
+  HT_B_sinh_A: (a, b) => `Về lâu dài ${b} bù đắp cho ${a}: hậu vận của ${a} được chống đỡ.`,
+  HT_A_khac_B: (a, b) => `Về lâu dài ${a} có xu hướng kìm, gạt ${b}; bất đồng tích tụ dần – nên thỏa thuận quyền lợi sớm.`,
+  HT_B_khac_A: (a, b) => `Về lâu dài ${b} ngầm chống đối ${a}, mâu thuẫn âm ỉ, dễ bùng lên khi có lợi ích lớn.`
+};
+const HT_TM = {
+  // v2.5.0 (A1): mã lõi TM_VC_SINH_THUAN = mạng thành viên (Âm) sinh mạng chủ đạo (Dương); TM_VC_SINH_NGHICH = chủ đạo sinh thành viên
+  TM_VC_SINH_THUAN: (a, b) => `${b} sinh ${a} – thuận lý: ${b} đem lại lợi ích, tài lộc cho ${a}; nền tảng chung vững, dễ phát triển, tiền bạc hanh thông.`,
+  TM_VC_SINH_NGHICH: (a, b) => `${a} sinh ${b} – nghịch lý: ${a} phải bỏ công, bỏ vốn nâng đỡ ${b} nhiều hơn; lúc đầu dễ vất vả, lợi nhuận đến chậm – nên phân chia vốn góp, lợi ích rõ ràng để giữ hòa khí.`,
+  TM_VC_KHAC_THUAN: (a, b) => `${a} khắc ${b} – “Dương khắc Âm tắc bế”: ${a} lấn át ${b} về tài lộc, phần chia lợi nhuận; ${b} khó phát triển hết khả năng, dễ rút lui hoặc mất lòng tin.`,
+  TM_VC_KHAC_NGHICH: (a, b) => `${b} khắc ${a} – “Âm khắc Dương tắc loạn”: ${b} dễ làm ${a} hao tài, tốn công, thậm chí tranh quyền, sinh bất mãn; cần minh bạch tiền bạc, giấy tờ rõ ràng, đề phòng bị phản ý, quay lưng khi có biến.`,
+  TM_VC_BINH_THUAN: (a, b) => `Mệnh hai bên cùng hành, chủ – phụ thuận: hợp tác ổn định, lợi nhuận đều, ít tranh chấp tiền bạc.`,
+  TM_VC_BINH_NGHICH: (a, b) => `Mệnh cùng hành nhưng vai trò đảo: ${b} có xu hướng chi phối, ${a} dễ bị lấn quyền – cần thống nhất người quyết định cuối cùng.`,
+  TM_VC_BINH_DUONG: (a, b) => `Mệnh cùng hành, đều mạnh: có sức bật, dám làm lớn, nhưng dễ cạnh tranh, tranh công và tranh phần lợi.`,
+  TM_VC_BINH_AM: (a, b) => `Mệnh cùng hành, đều nhu: ổn định, cẩn trọng, nhưng thiếu sức bật, phát triển chậm.`,
+  TM_VC_CUNG_TUOI: (a, b) => `Cùng tuổi: cùng thế hệ, hiểu nhau, cùng nhịp; nhưng ngang vai nên dễ ganh đua – cần phân vai rõ.`
+};
+function e_(s) { return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+/* chu = bản Chủ; bản khách lọc lời như bot */
+return { phieu(d, chu) { const p = phieuHopTac_(d, chu); if (!chu) p.items.forEach(it => it.body = locKhach_(it.body)); return p; } };
+})();
+const HT_MAX = 5;
+let htDuLieu = null;
+function themNguoiHT(v) {
+  v = v || {}; const ds = $("htDs"); if (ds.children.length >= HT_MAX) return;
+  const e = document.createElement("div"); e.className = "ht-row";
+  e.innerHTML = `<div class="field"><label>Tên (không bắt buộc)</label><input type="text" class="ht-ten" maxlength="24" autocomplete="off" placeholder="VD: Hùng"></div>
+    <div class="field"><label>Năm / ngày sinh</label><input type="text" class="ht-nam" autocomplete="off" placeholder="VD: 1985" oninput="xemTruoc(this)"><div class="hint"></div></div>
+    <div class="field"><label>Giới tính</label><select class="ht-gioi"><option value="">Chọn</option><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+    <label class="ht-chu"><input type="radio" name="htChu"> Người chủ đạo</label>
+    <button type="button" class="btn-xoa" title="Bỏ người này" aria-label="Bỏ người này" onclick="xoaNguoiHT(this)">✕</button>`;
+  ds.appendChild(e);
+  e.querySelector(".ht-ten").value = v.ten || ""; e.querySelector(".ht-gioi").value = v.gioi || "";
+  if (v.nam) { e.querySelector(".ht-nam").value = v.nam; xemTruoc(e.querySelector(".ht-nam")); }
+  if (v.chu || !ds.querySelector("input[name=htChu]:checked")) e.querySelector("input[name=htChu]").checked = true;
+  $("htThem").classList.toggle("an", ds.children.length >= HT_MAX);
+}
+function xoaNguoiHT(nut) {
+  const ds = $("htDs"); nut.closest(".ht-row").remove(); while (ds.children.length < 2) themNguoiHT();
+  if (!ds.querySelector("input[name=htChu]:checked")) ds.querySelector("input[name=htChu]").checked = true;
+  $("htThem").classList.remove("an");
+}
+function docHT() { // cùng điều kiện với bot: 2–5 người, từ 15 tuổi âm; tên trùng nhau thì dùng số thứ tự
+  const loi = [], ds = [], ht = namAmNay(), nam = parseInt($("htNam").value);
+  document.querySelectorAll("#htDs .ht-row").forEach((r, i) => {
+    const s = r.querySelector(".ht-nam").value.trim(), ten = r.querySelector(".ht-ten").value.replace(/[^\p{L}\s]/gu, " ").replace(/\s+/g, " ").trim(), gioi = r.querySelector(".ht-gioi").value, chu = r.querySelector("input[name=htChu]").checked;
+    if (!s) { if (ten || gioi || chu) loi.push(`Người ${i + 1}: chưa có năm sinh.`); return; }
+    const n = LT.docNgaySinh(s); if (n.loi) { loi.push(`Người ${i + 1}: ${n.loi}.`); return; }
+    if (n.namAm > ht || ht - n.namAm + 1 < 15) loi.push(`Người ${i + 1}: năm sinh ${n.namAm} chưa hợp lý (người hợp tác cần từ 15 tuổi trở lên).`);
+    if (!gioi) loi.push(`Người ${i + 1}: chọn giới tính giúp.`);
+    ds.push({ nam: n.namAm, gioi, chu, ten });
+  });
+  if (!loi.length && ds.length < 2) loi.push("Hợp tác cần năm sinh của ít nhất 2 người.");
+  if (kiemNam(nam, "x")) loi.push("Năm xem: nhập đủ 4 chữ số, từ 1900 đến 2100.");
+  else ds.filter(m => m.nam > nam).forEach(m => loi.push(`Năm xem ${nam} trước năm sinh ${m.nam}.`));
+  const dem = {}; ds.forEach(m => { if (m.ten) dem[m.ten] = (dem[m.ten] || 0) + 1; });
+  return { loi, d: { nam, members: ds.map((m, i) => ({ nam: m.nam, k: i + 1, chu: m.chu, gioi: m.gioi, ten: dem[m.ten] === 1 ? m.ten : "" })) } };
+}
+function xemHopTac(lang) {
+  const { loi, d } = docHT(), kq = $("htKQ");
+  if (loi.length) { htDuLieu = null; kq.innerHTML = ""; bao("htBao", loi, true); return; }
+  bao("htBao", ""); htDuLieu = d;
+  const p = HT.phieu(d, document.body.classList.contains("chu")), ICON = ["👥", ...d.members.slice(1).map(() => "🤝")];
+  kq.innerHTML = nutLuuHtml("luuNhom()", "Lưu nhóm này") + p.items.map((it, i) => `<div class="card"><div class="card-title">${ICON[i] || (/^CÁCH CỤC/.test(it.tieu) ? "🗺️" : /^VẬN NĂM/.test(it.tieu) ? "📅" : "📝")} ${it.tieu}</div><div class="loi-bot">${it.body}</div></div>`).join("") + `<div class="xem-tiep">${tiepHtml(["tuoi-tot", "so-sanh", "da-luu"])}</div>`;
+  if (!lang) kq.scrollIntoView({ block: "start" });
+}
+
+/* ═══════════════════ GIA ĐÌNH ĐÃ LƯU ═══════════════════ */
+/* Lưu trong trình duyệt của khách; chỉ giữ năm sinh âm lịch, giới tính, tên khách tự gõ – như bot. Tối đa 10. */
+const KHOA_LUU = "luantuoi_giadinh_v1", LUU_MAX = 10;
+let daLuu = [];
+const saoLuuTV = m => m.vai === "ht" ? { vai: "ht", gioi: m.gioi || "", nam: +m.nam, chu: !!m.chu, ten: String(m.ten || "").replace(/[^\p{L}\s]/gu, "").slice(0, 24) } : m.vai === "con" ? { vai: "con", gioi: m.gioi, nam: +m.nam, loai: m.loai || "ruot" } : { vai: m.vai, gioi: m.gioi, nam: +m.nam };
+const tvDung = m => m && ["chong", "vo", "con", "ht", "mot"].includes(m.vai) && ["nam", "nu", ""].includes(m.gioi || "") && m.nam >= 1900 && m.nam <= 2100 && ["ruot", "nuoi", "rieng_chong", "rieng_vo", undefined].includes(m.loai);
+function docDaLuu() { try { const a = JSON.parse(localStorage.getItem(KHOA_LUU)); daLuu = (Array.isArray(a) ? a : []).filter(g => g && +g.id && Array.isArray(g.members) && g.members.length && g.members.every(tvDung)).map(g => ({ id: +g.id, members: g.members.map(saoLuuTV) })); } catch (e) { daLuu = []; } }
+function ghiDaLuu() { try { localStorage.setItem(KHOA_LUU, JSON.stringify(daLuu)); return true; } catch (e) { alert("Trình duyệt không cho lưu (có thể đang ở chế độ ẩn danh)."); return false; } }
+const loaiLuu = g => g.members[0].vai === "ht" ? "ht" : g.members[0].vai === "mot" ? "mot" : "gd";
+function tenLuu(ms) { // cách đặt tên như bot
+  const t = m => `${LT.tuoi(m.nam).ten} ${m.nam}`;
+  if (ms[0].vai === "ht") return "Nhóm hợp tác: " + ms.map(m => (m.ten ? m.ten + " " : "") + m.nam + (m.chu ? " (chủ đạo)" : "")).join(", ");
+  if (ms[0].vai === "mot") return `${ms[0].gioi === "nu" ? "Nữ" : "Nam"} ${t(ms[0])}`;
+  const ch = ms.find(m => m.vai === "chong"), vo = ms.find(m => m.vai === "vo"), n = ms.filter(m => m.vai === "con").length;
+  return [ch && "Chồng " + t(ch), vo && "Vợ " + t(vo)].filter(Boolean).join(" – ") + (n ? ` (+${n} con)` : "");
+}
+const nutLuuHtml = (goi, chu) => `<div class="hang-luu khong-in"><button type="button" class="btn" onclick="${goi}">💾 ${chu}</button><span class="luu-bao" role="status"></span></div>`;
+function luuVao(members) {
+  docDaLuu(); const ms = members.map(saoLuuTV), k = JSON.stringify(ms); let tin;
+  if (daLuu.some(g => JSON.stringify(g.members) === k)) tin = "Đã được lưu rồi.";
+  else if (daLuu.length >= LUU_MAX) tin = `Đã lưu ${LUU_MAX} mục (tối đa), cần xóa bớt.`;
+  else { daLuu.push({ id: Math.max(Date.now(), ...daLuu.map(g => g.id + 1)), members: ms }); tin = ghiDaLuu() ? "Đã lưu trên máy này." : ""; if (!tin) docDaLuu(); }
+  document.querySelectorAll(".view.mo .luu-bao").forEach(e => e.innerHTML = tin ? `${tin} <a href="#da-luu">Xem danh sách</a>` : ""); veDaLuu();
+}
+function luuGiaDinh() { if (KQ) luuVao(KQ.mem); }
+function luuNhom() { if (htDuLieu) luuVao(htDuLieu.members.map(m => ({ vai: "ht", gioi: m.gioi, nam: m.nam, chu: m.chu, ten: m.ten }))); }
+function luuMot() { if (ctDaXem) luuVao([{ vai: "mot", gioi: ctDaXem.gioi, nam: ctDaXem.nam }]); }
+function xoaLuu(id) { const g = daLuu.find(x => x.id === id); if (!g || !confirm(`Xóa "${tenLuu(g.members)}" khỏi danh sách đã lưu?`)) return; docDaLuu(); daLuu = daLuu.filter(x => x.id !== id); ghiDaLuu(); veDaLuu(); }
+function xoaHetLuu() { if (!confirm("Xóa tất cả gia đình và nhóm đã lưu trên máy này?")) return; daLuu = []; ghiDaLuu(); veDaLuu(); }
+/* Mở một mục đã lưu ở dịch vụ muc: điền sẵn ô nhập rồi tính luôn */
+function dungLuu(id, muc) {
+  const g = daLuu.find(x => x.id === id); if (!g) return; const ms = g.members, l = loaiLuu(g), dat = (o, v) => { $(o).value = v; };
+  if (l === "ht") { $("htDs").innerHTML = ""; ms.forEach(themNguoiHT); xemHopTac(true); }
+  else if (l === "mot") {
+    const m = ms[0];
+    if (muc === "cuoi") { ["chong", "vo"].forEach(v => { const o = document.querySelector(`#v-cuoi input[data-dong=${v}]`); o.value = (m.gioi === "nu") === (v === "vo") ? m.nam : ""; dongBo(o); }); KQ = null; $("result").innerHTML = ""; $("cuoiKQ").innerHTML = " "; }
+    else { dat("ctNamSinh", m.nam); dat("ctGioiTinh", m.gioi); xemTruoc($("ctNamSinh")); generateChiTiet(); if (muc === "bieu-do") sangBieuDo(); }
+  } else {
+    ["chong", "vo"].forEach(v => { const m = ms.find(x => x.vai === v), o = $(v === "chong" ? "namChong" : "namVo"); o.value = m ? m.nam : ""; dongBo(o); });
+    $("childrenBox").innerHTML = ""; ms.filter(m => m.vai === "con").forEach(c => { themCon(c); $("childrenBox").lastElementChild.querySelector(".con-loai").value = c.loai; });
+    if (!$("childrenBox").children.length) themCon();
+  }
+  tuTinh = true;
+  if (location.hash === "#" + muc) chuyenMuc(); else location.hash = "#" + muc;
+}
+const NUT_LUU = { gd: ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"], mot: ["chi-tiet", "bieu-do", "cuoi"], ht: ["hop-tac"] };
+function veDaLuu() {
+  const tv = m => `${m.vai === "ht" ? (m.chu ? "🧑‍💼 " : "") + (m.ten || "Thành viên") : m.vai === "mot" ? (m.gioi === "nu" ? "Nữ" : "Nam") : m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : (m.gioi === "nam" ? "Con trai" : "Con gái") + nhanLoai(m.loai)}: ${LT.tuoi(m.nam).ten} ${m.nam}${m.vai === "ht" ? (m.gioi === "nu" ? " (nữ)" : m.gioi ? " (nam)" : "") + (m.chu ? " – chủ đạo" : "") : ""}`;
+  $("dsDaLuu").innerHTML = daLuu.slice().reverse().map(g => { const l = loaiLuu(g), coCon = g.members.some(m => m.vai === "con");
+    return `<div class="card"><div class="card-title">${{ gd: "👨‍👩‍👧", mot: "🙋", ht: "🤝" }[l]} ${tenLuu(g.members)}</div><ul class="ds-tv">${g.members.map(m => `<li>${tv(m)}</li>`).join("")}</ul><div class="xem-tiep" style="margin:10px 0 0">${NUT_LUU[l].filter(k => k !== "gia-dinh" || coCon).map(k => `<button type="button" class="nut-tron" onclick="dungLuu(${g.id},'${k}')">${MUC[k].ic} ${MUC[k].ten}</button>`).join("")}<button type="button" class="nut-tron xoa" onclick="xoaLuu(${g.id})">🗑 Xóa</button></div></div>`; }).join("")
+    || `<div class="card"><p>Chưa lưu gia đình nào. Sau mỗi bài luận, bấm <strong>💾 Lưu</strong> ở đầu kết quả để lần sau khỏi nhập lại.</p><div class="xem-tiep" style="margin:10px 0 0">${tiepHtml(["gia-dinh", "vo-chong", "hop-tac"]).replace("Xem tiếp:", "Bắt đầu:")}</div></div>`;
+  $("nutXoaHet").classList.toggle("an", daLuu.length < 2);
+  // Dòng chọn nhanh ngay trong biểu mẫu (5 mục mới nhất, như bot)
+  document.querySelectorAll("[data-chon-luu]").forEach(e => { const l = e.dataset.chonLuu, ds = daLuu.filter(g => loaiLuu(g) === l).slice(-5).reverse(); e.innerHTML = ds.length ? `<span>📂 Đã lưu:</span>` + ds.map(g => `<button type="button" class="nut-tron" onclick="dungLuu(${g.id},mucNay)">${tenLuu(g.members).replace("Nhóm hợp tác: ", "")}</button>`).join("") : ""; });
+}
+
 /* ═══════════════════ KHUNG TRANG: MENU, CHUYỂN MỤC, DÙNG CHUNG NĂM SINH ═══════════════════ */
 const MUC = {
   "vo-chong":   { v: "gd", ic: "💑", ten: "Luận tuổi vợ chồng", mo: "Hai tuổi hợp, khắc ở đâu", nut: "🔍 LUẬN TUỔI VỢ CHỒNG" },
@@ -2448,11 +2804,13 @@ const MUC = {
   "chi-tiet":   { v: "ct", ic: "🔎", ten: "Chi tiết một tuổi", mo: "Tam Tai, sao, động thổ, cưới hỏi" },
   "bieu-do":    { v: "bd", ic: "📊", ten: "Biểu đồ năm, tháng, ngày", mo: "Định lượng tương tác của một tuổi" },
   "so-sanh":    { v: "ss", ic: "⚖️", ten: "So sánh 2 tuổi", mo: "Đặt hai tuổi trên cùng biểu đồ" },
+  "hop-tac":    { v: "ht", ic: "🤝", ten: "Hợp tác, làm ăn", mo: "Nhóm 2 đến 5 người, hợp khắc ở đâu" },
+  "da-luu":     { v: "luu", ic: "📂", ten: "Gia đình đã lưu", mo: "Mở lại nhanh, khỏi nhập lại" },
   "kiem-chung": { v: "kc", ic: "🧪", ten: "Kiểm chứng trai / gái", mo: "Lưu mẫu thật, xem tỷ lệ đúng" },
   "nguon":      { v: "nguon", ic: "📚", ten: "Nguồn kiến thức", mo: "Tài liệu và bảng đang dùng" }
 };
-const NHOM_MUC = [["Vợ chồng, con cái", ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"]], ["Tuổi trong năm", ["tuoi-tot", "chi-tiet", "bieu-do", "so-sanh"]], ["Khác", ["kiem-chung", "nguon"]]];
-let mucNay = "menu", KQ = null;
+const NHOM_MUC = [["Vợ chồng, con cái", ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"]], ["Tuổi trong năm, làm ăn", ["tuoi-tot", "hop-tac", "chi-tiet", "bieu-do", "so-sanh"]], ["Khác", ["da-luu", "kiem-chung", "nguon"]]];
+let mucNay = "menu", KQ = null, tuTinh = false; // tuTinh: vừa mở gia đình đã lưu nên tính luôn
 const tiepHtml = ds => `<span>Xem tiếp:</span>` + ds.map(k => `<a href="#${k}">${MUC[k].ic} ${MUC[k].ten}</a>`).join("");
 
 /* Năm sinh chồng, vợ nhập một lần, các mục khác tự có */
@@ -2481,9 +2839,10 @@ function chayLuanGiai(lang) { // lang: chuyển mục tự tính lại thì khô
   if (loi.length || kt.loi.length || mem.filter(x => x.vai !== "con").length < 2) { KQ = null; res.innerHTML = `<div class="card"><div class="warn">🚨 ${loi.concat(kt.loi).join("<br>") || "Cần nhập năm sinh Chồng và Vợ."}</div></div>`; return; }
   const nhac = kt.nhac.length ? `<div class="warn">⚠️ ${kt.nhac.join("<br>⚠️ ")}<br>Nếu đúng như vậy, anh/chị xem tiếp bên dưới.</div>` : "";
   const r = LT.luanGiaDinh(mem, namHT), kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: TUOI_ME_MAX });
-  KQ = { r, kq };
-  if (m === "vo-chong") res.innerHTML = nhac + `<div class="panel active">${renderLuan(r, namHT, kq)}</div>`;
-  else res.innerHTML = `<div class="tabs"><button type="button" class="tab" onclick="moTab(0)">👨‍👩‍👧 Gia đình</button><button type="button" class="tab" onclick="moTab(1)">🍼 Chọn năm</button><button type="button" class="tab" onclick="moTab(2)">📅 Vận hạn</button></div>${nhac}
+  KQ = { r, kq, mem };
+  const luu = nutLuuHtml("luuGiaDinh()", "Lưu gia đình này");
+  if (m === "vo-chong") res.innerHTML = luu + nhac + `<div class="panel active">${renderLuan(r, namHT, kq)}</div>`;
+  else res.innerHTML = `<div class="tabs"><button type="button" class="tab" onclick="moTab(0)">👨‍👩‍👧 Gia đình</button><button type="button" class="tab" onclick="moTab(1)">🍼 Chọn năm</button><button type="button" class="tab" onclick="moTab(2)">📅 Vận hạn</button></div>${luu}${nhac}
     <div class="panel">${renderLuan(r, namHT, kq)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
   res.innerHTML += `<div class="xem-tiep">${tiepHtml((m === "vo-chong" ? ["gia-dinh", "chon-nam"] : ["vo-chong"]).concat(["trai-gai", "cuoi", "tuoi-tot"]))}</div>`;
   if (m !== "vo-chong") moTab(MUC[m].tab);
@@ -2503,6 +2862,8 @@ function datMucGD() {
   $("gdMoTa").textContent = vc ? "Nhập năm sinh hai vợ chồng. Muốn xem cả con cái thì chọn mục Luận tuổi gia đình." : "Nhập một lần, xem được cả ba phần: gia đình, chọn năm sinh con, vận hạn.";
   $("khoiCon").classList.toggle("an", vc); $("oTuNam").classList.toggle("an", vc); $("nutLuan").textContent = x.nut;
 }
+/* Bản Chủ: bật ở mục nào cũng áp dụng cho cả trang */
+function batChu(b) { document.body.classList.toggle("chu", b); document.querySelectorAll(".o-chu").forEach(o => o.checked = b); if (htDuLieu) xemHopTac(true); }
 /* Từ năm đã chọn sang tính tháng trai gái của đúng năm đó */
 function sangTraiGai(nam) { $("namDuSinh").value = nam; location.hash = "#trai-gai"; }
 
@@ -2527,9 +2888,11 @@ function chepXuat() {
 }
 
 const VAO = { // việc cần làm khi mở từng mục
-  gd() { datMucGD(); if (coDoi() && KQ) chayLuanGiai(true); else if (!KQ) $("result").innerHTML = ""; },
+  gd() { datMucGD(); if (coDoi() && (KQ || tuTinh)) chayLuanGiai(true); else if (!KQ) $("result").innerHTML = ""; },
   tg() { if (coDoi()) calculate(); },
   cuoi() { if (!$("cuoiChong").value.trim() && !$("cuoiVo").value.trim()) $("cuoiKQ").innerHTML = ""; else if ($("cuoiKQ").innerHTML || coDoi()) xemCuoi(); },
+  ht() { if (htDuLieu) xemHopTac(true); },
+  luu() { docDaLuu(); veDaLuu(); },
   kc() { docMau(); renderStats(); renderList(); },
   bd() { if (veLaiBD) { veLaiBD = false; generateDashboard(); } }
 };
@@ -2540,19 +2903,23 @@ function chuyenMuc() {
   document.body.classList.toggle("o-menu", k === "menu");
   document.title = k === "menu" ? "Luận Tuổi Lạc Việt - TIEN.TQN" : `${MUC[k].ten} – Luận Tuổi Lạc Việt - TIEN.TQN`;
   $("thanhTen").textContent = k === "menu" ? "" : `${MUC[k].ic} ${MUC[k].ten}`;
-  if (VAO[v]) VAO[v]();
+  const moLuu = tuTinh; if (VAO[v]) VAO[v](); tuTinh = false;
+  document.querySelectorAll(".luu-bao").forEach(e => e.textContent = "");
   window.scrollTo({ top: 0, behavior: "instant" });
+  const dich = moLuu && { gd: "result", tg: "khoiTG", cuoi: "cuoiKQ", ct: "chiTietResult", bd: "dashboardTitle", ht: "htKQ" }[v]; // mở từ danh sách đã lưu thì tới thẳng kết quả
+  if (dich) $(dich).scrollIntoView({ block: "start", behavior: "instant" });
 }
 function khoiDong() {
   $("v-menu").innerHTML = NHOM_MUC.map(([t, ds]) => `<h2 class="nhom-ten">${t}</h2><div class="menu">${ds.map(k => `<a class="dv" href="#${k}"><span class="ic" aria-hidden="true">${MUC[k].ic}</span><span><b>${MUC[k].ten}</b><small>${MUC[k].mo}</small></span></a>`).join("")}</div>`).join("");
   document.querySelectorAll("[data-tiep]").forEach(e => e.innerHTML = tiepHtml(e.dataset.tiep.split(" ")));
   const a = homNayAm(), y = a[2];
   $("namXem").value = y; $("tuNam").value = y + 1; $("cuoiNam").value = y; $("namDuSinh").value = LT.bauSangSinh(a[2], a[1]).yb;
+  $("htNam").value = y; themNguoiHT(); themNguoiHT(); docDaLuu(); veDaLuu();
   themCon(); docMau(); renderStats(); renderList(); updateKcLabels(); initTuoi(y);
   document.querySelectorAll("input[data-dong]").forEach(i => i.addEventListener("input", () => dongBo(i)));
   $("ctNamSinh").addEventListener("input", e => xemTruoc(e.target));
   document.querySelectorAll(".form-nhap").forEach(f => f.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox" && e.target.type !== "file") { const n = f.querySelector(".btn-primary, .btn-xanh"); if (n) { e.preventDefault(); n.click(); } } }));
-  window.addEventListener("storage", e => { if (e.key === KHOA_MAU) { docMau(); renderStats(); renderList(); } });
+  window.addEventListener("storage", e => { if (e.key === KHOA_MAU) { docMau(); renderStats(); renderList(); } if (e.key === KHOA_LUU) { docDaLuu(); veDaLuu(); } });
   window.addEventListener("hashchange", chuyenMuc);
   window.addEventListener("afterprint", () => document.body.classList.remove("in-bao-cao"));
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
