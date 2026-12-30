@@ -1,0 +1,17 @@
+{
+  "id": "/luantuoilacviet/",
+  "name": "Luận Tuổi Lạc Việt",
+  "short_name": "Luận Tuổi",
+  "description": "Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9f1ec",
+  "theme_color": "#0d423d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
