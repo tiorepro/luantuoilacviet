@@ -104,6 +104,12 @@ tr:nth-child(even) td { background: #faf9f5; }
 .ds { font-size: 12px; color: #7d6608; background: #fef9e7; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
 .score-only { display: none; }
 body.chu .score-only { display: inline-block; }
+body:not(.chu) .chu-only, body.chu .khach-only { display: none !important; }
+.loi p { font-size: 15.5px; line-height: 1.75; margin: 0 0 12px; overflow-wrap: anywhere; } .loi p:last-child { margin-bottom: 0; } .loi .ky { color: #6b6b6b; font-size: 14px; }
+.row-detail .loi p { font-size: 14px; line-height: 1.7; }
+.can-cu { display: block; font-size: 12px; font-style: italic; color: #6b6b6b; line-height: 1.5; margin-top: 2px; }
+.dg-dong { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; border-bottom: 1px solid #f0ece0; } .dg-dong.phu { padding-left: 14px; font-size: 13px; color: #555; } .dg-dong .badge { flex: none; }
+.nhan-nam { font-weight: 800; font-size: 15px; margin-bottom: 8px; } .nhan-ng { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; font-size: 13px; }
 body.chu td.score-only, body.chu th.score-only { display: table-cell; }
 details { margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 summary { font-weight: 700; cursor: pointer; color: var(--xanh); padding: 10px 12px; background: #f5f3ec; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -212,7 +218,7 @@ details[open] summary::before { transform: rotate(90deg); }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-report-content img { max-height: 58mm; object-fit: contain; margin-bottom: 6px; } .print-report-content > div { padding: 0 !important; }
-  body { background: #fff; } header, #thanh, .tabs, .form-nhap, .xem-tiep, .khong-in, .hang-nut { display: none !important; }
+  .card.loi-thay { break-inside: auto; } body { background: #fff; } header, #thanh, .tabs, .form-nhap, .xem-tiep, .khong-in, .hang-nut { display: none !important; }
   .panel { display: block !important; } .card { break-inside: avoid; box-shadow: none; } .bang-tg { max-height: none; overflow: visible; } .bang-tg th { position: static; }
   .wrap { max-width: none; padding: 0; }
   body.in-bao-cao .wrap, body.in-bao-cao .print-controls { display: none !important; }
@@ -224,7 +230,7 @@ details[open] summary::before { transform: rotate(90deg); }
 <header>
   <h1>⚡ LUẬN TUỔI LẠC VIỆT - TIEN.TQN</h1>
   <p>Luận tuổi vợ chồng, gia đình · Chọn năm sinh con · Sinh con trai gái · Vận hạn · Tuổi cưới · Tuổi tốt trong năm · Hợp tác làm ăn</p>
-  <span class="ver">Phiên bản v3.1.0 · 30/12/2026</span>
+  <span class="ver">Phiên bản v3.2.0 · 30/12/2026</span>
 </header>
 <nav id="thanh"><a href="#menu">🏠 Menu</a><span id="thanhTen"></span><button type="button" onclick="window.print()" title="In trang này" aria-label="In trang này">🖨️</button></nav>
 
@@ -391,7 +397,7 @@ details[open] summary::before { transform: rotate(90deg); }
     </div>
     <div class="card"><div class="card-title">🏁 Tổng kết hành sự trong năm</div>
       <div class="conclusion-grid"><div class="conclusion-item">Động Thổ<span id="ctDongTho"></span></div><div class="conclusion-item">Cưới Hỏi<span id="ctCuoiHoi"></span></div></div></div>
-    <div class="card"><div class="card-title">📅 Vận năm theo Luận Tuổi Lạc Việt (Bài XII)</div><div id="ctVanNam" style="font-size:14px;line-height:1.7"></div></div>
+    <div class="card"><div class="card-title">📅 Vận năm theo Luận Tuổi Lạc Việt<span class="chu-only"> (Bài XII)</span></div><div id="ctVanNam" style="font-size:14px;line-height:1.7"></div></div>
     <div class="card"><div class="card-title">⭐ Hạn Cửu Tinh</div>
       <div class="chitiet-row"><strong>Sao Chiếu Mệnh:</strong> <span class="chitiet-val v-tb" id="ctSaoChieu"></span></div>
       <div id="rowTinhChatSao" style="font-size:13.5px;padding:6px 0"><strong>Tính chất <span class="src-tag">(Bài XII)</span>:</strong> <span id="ctTinhChatSao"></span></div>
@@ -504,6 +510,7 @@ details[open] summary::before { transform: rotate(90deg); }
     <div class="sub-title">Theo bảng của Thầy (TIEN.TQN)</div>
     <ul>
       <li>Nạp âm Lạc Thư Hoa Giáp.</li>
+      <li>Lời luận viết theo giọng Thầy duyệt, dùng chung với bot Luận Tuổi. Nghĩa tên mạng (vàng dưới đáy biển, nước dưới khe...) giải theo mặt chữ.</li>
       <li>Cách tính Hoang Ốc, Kim Lâu.</li>
       <li>Tính chất 9 sao Cửu Diệu bổ sung cho Bài XII (tính từ 12 tuổi âm) và cách hóa giải.</li>
       <li>Sinh con trai gái, ngoài sách: PP3 Vạn Sự cho mẹ 41–45 tuổi, PP4 Bát Quái.</li>
@@ -518,7 +525,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.1.0 · <a href="#nguon">Nguồn kiến thức</a></div>
+<div class="foot">TIEN.TQN – Hiệu Dương Minh · Luận Tuổi Lạc Việt v3.2.0 · <a href="#nguon">Nguồn kiến thức</a></div>
 </main>
 
 <div id="exportModal" class="modal"><div class="modal-content"><button type="button" class="close-button" aria-label="Đóng">&times;</button><h2 id="modalHeader" style="font-size:18px"></h2><textarea id="exportTextarea" readonly></textarea><button type="button" class="btn btn-xanh" id="nutChep" onclick="chepXuat()">📋 Chép nội dung</button></div></div>
@@ -1780,6 +1787,638 @@ var LT = (function () {
 
 </script>
 <script>
+/* ═══════════ GIỌNG THẦY (v2.6.0) ═══════════
+   Khối dựng lời luận dùng chung cho BOT và WEB. Chỉ đọc kết quả của lõi LT, không tính điểm, không đổi nhãn hay kết luận.
+   Mỗi hàm trả về danh sách đoạn: [{ t: lời cho khách, cc: căn cứ cho bản Chủ }].
+   Bốn bài mẫu Thầy duyệt ngày 30/12/2026 là chuẩn giọng: nói vào chuyện nhà khách, gọi tên Thiên Can, Thân Mạng, Địa Chi rồi giải ngay, không dọa, không "nếu… thì" bỏ lửng.
+   Cách chọn câu: nhiều cách nói cho một ý, chọn theo tuổi của cả nhà nên cùng một nhà xem lại vẫn ra đúng bài cũ. */
+const GIONG = (function () {
+  const hoa = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+  const noi = (a, v) => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + (v || " với ") + a[a.length - 1];
+  const so2 = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",");
+  const SO = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"];
+  const demChu = n => SO[n] || String(n);
+  /* chọn cách nói: cố định theo từng nhà */
+  function may(hat) {
+    const dem = {};
+    return function (khoa, ds) {
+      let h = 2166136261; dem[khoa] = (dem[khoa] || 0) + 1;
+      const s1 = hat + "|" + khoa; for (let i = 0; i < s1.length; i++) { h ^= s1.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; h ^= h >>> 13;
+      return ds[((h >>> 0) + dem[khoa] - 1) % ds.length]; // gọi lại cùng khóa trong một bài → sang cách nói khác
+    };
+  }
+  const HINH = {
+    "Hải Trung Kim": "vàng dưới đáy biển", "Giản Hạ Thủy": "nước dưới khe", "Đại Lâm Mộc": "cây rừng lớn", "Lộ Bàng Thổ": "đất ven đường", "Kiếm Phong Kim": "kim loại ở mũi kiếm",
+    "Tuyền Trung Thủy": "nước trong suối", "Lư Trung Hỏa": "lửa trong lò", "Thành Đầu Thổ": "đất trên thành", "Bạch Lạp Kim": "kim loại mới nấu chảy", "Dương Liễu Mộc": "cây dương liễu",
+    "Sơn Đầu Hỏa": "lửa trên núi", "Ốc Thượng Thổ": "đất trên mái nhà", "Trường Lưu Thủy": "nước sông dài", "Tùng Bách Mộc": "cây tùng, cây bách", "Tích Lịch Hỏa": "lửa sấm sét",
+    "Sa Trung Kim": "vàng lẫn trong cát", "Thiên Hà Thủy": "nước mưa trên trời", "Bình Địa Mộc": "cây cỏ ngoài đồng", "Bích Thượng Thổ": "đất trên vách", "Kim Bạch Kim": "vàng dát mỏng",
+    "Đại Khê Thủy": "nước suối lớn", "Sơn Hạ Hỏa": "lửa dưới chân núi", "Đại Dịch Thổ": "đất bãi rộng", "Thoa Xuyến Kim": "vàng trang sức", "Tang Đố Mộc": "cây dâu",
+    "Phúc Đăng Hỏa": "lửa ngọn đèn", "Sa Trung Thổ": "đất lẫn trong cát", "Đại Hải Thủy": "nước biển lớn", "Thạch Lựu Mộc": "cây thạch lựu", "Thiên Thượng Hỏa": "lửa trên trời"
+  };
+  const SINH = { "Mộc": "củi nuôi lửa", "Hỏa": "lửa tàn thành đất", "Thổ": "trong đất mới có kim loại", "Kim": "kim sinh ra nước", "Thủy": "nước tưới cho cây" };
+  const KHAC = { "Mộc": "rễ cây hút hết đất", "Thổ": "đất lấp thì nước khó chảy", "Thủy": "nước làm tắt lửa", "Hỏa": "lửa nung chảy kim loại", "Kim": "kim loại chặt cây" };
+  const VAT = { "Thủy": "bể cá, đèn ngủ xanh dương", "Mộc": "cây xanh, đồ gỗ, màu xanh lá", "Hỏa": "đèn đỏ, đồ màu đỏ, hồng, tím", "Thổ": "gốm sứ, đá, màu vàng, nâu đất", "Kim": "đồ kim loại, màu trắng, ánh kim" };
+  const CAN_CUA = h => LT.CAN_TEN.filter((x, i) => ["Mộc", "Mộc", "Hỏa", "Hỏa", "Thổ", "Thổ", "Kim", "Kim", "Thủy", "Thủy"][i] === h);
+
+  /* ── Nhãn: cùng công thức với phiếu (đối chiếu trong kiemThu) ── */
+  const nhan3 = d => d >= 0.6 ? "tot" : d > -0.6 ? "vua" : "xau";
+  function nhanVC(v) { const n = nhan3(v.diem); return n === "tot" && [v.tc.diem, v.tc.ht.diem, v.tm.diem, v.dc.diem].some(x => x <= -0.6) ? "vua" : n; }
+  function nhanCon(c, ch, vo) {
+    let n = nhan3(c.diem); if (n !== "tot") return n;
+    if ([c.tcC.tong, c.tcM.tong, c.tm.diem, c.dcPart].some(x => x <= -0.6)) return "vua";
+    if ((c.canhBao || []).some(w => /^Tương Thừa|^Chuỗi Thiên Can|ẩn tuổi/.test(w))) return "vua";
+    const t = LT.thucTeCon(ch, vo, c.con); return (t.aTC === "con" && c.tcC.tong < 0) || t.aTM === "con" ? "vua" : n;
+  }
+  function nhanNha(r) {
+    const n = nhan3(r.diem); if (n !== "tot") return n;
+    if (r.conPT.some(c => /cực xấu/.test(String((c.tm && c.tm.luan) || "")) || nhanCon(c, r.ch, r.vo) !== "tot") || nhanVC(r.vc) !== "tot") return "vua";
+    return n;
+  }
+
+  /* ── Xưng hô: Thầy xưng "tôi", gọi "anh", "chị"; từ 65 tuổi âm gọi "ông", "bà"; con là "cháu", con từ 30 tuổi gọi "con" ── */
+  function xung(ch, vo, nam) {
+    const gia = [ch, vo].some(m => m && nam - m.nam + 1 >= 65);
+    return { gia, a: gia ? "ông" : "anh", c: gia ? "bà" : "chị", ac: gia ? "ông bà" : "anh chị", tuoiA: ch ? nam - ch.nam + 1 : 0, tuoiC: vo ? nam - vo.nam + 1 : 0 };
+  }
+  const GIA = [["sau này {a}", "về già {a}"], ["sau này có {c}", "về già có {c}"], ["về sau {a}", "về già {a}"], ["ráng qua mấy năm đầu, về sau êm dần", "qua được bấy nhiêu năm là nhờ vậy"]];
+  const thay = (t, X) => (X.gia ? GIA.reduce((z, p) => z.split(p[0]).join(p[1]), t) : t).replace(/\{ac\}/g, X.ac).replace(/\{Ac\}/g, hoa(X.ac)).replace(/\{a\}/g, X.a).replace(/\{A\}/g, hoa(X.a)).replace(/\{c\}/g, X.c).replace(/\{C\}/g, hoa(X.c)).replace(/\{k\}/g, X.k || "cháu").replace(/\{K\}/g, hoa(X.k || "cháu"));
+  const gon = t => t.replace(/\s+/g, " ").replace(/ ([,.;:])/g, "$1").replace(/\.\./g, ".").trim();
+  const NOI2 = { "Được cái ": "Thêm nữa, ", "Bù lại, ": "Thêm nữa, ", "Bù lại ": "Thêm nữa, ", "Có điều ": "Còn một chỗ nữa, ", "Chỉ có điều ": "Có một chỗ phải giữ, ", "Trước mắt, ": "Với lại, ", "Trước mắt ": "Với lại ", "Thêm nữa, ": "" };
+  function sua(t) { // viết hoa đầu câu, một đoạn không dùng hai lần cùng một chữ nối
+    const co = {}, HB = { "Được cái ": 1, "Bù lại, ": 1, "Bù lại ": 1 };
+    return gon(t).split(/(?<=[.?!]) (?=\S)/).map(c => { c = hoa(c);
+      for (const n in NOI2) if (c.indexOf(n) === 0) { const nhom = HB[n] ? "duoc" : n.trim().replace(/,$/, ""); if (co[nhom]) c = hoa(NOI2[n] + c.slice(n.length)); co[nhom] = 1; break; }
+      return c; }).join(" ");
+  }
+  const doan = (t, cc) => ({ t: sua(t), cc: cc || "" });
+  function motLan(L) { const co = {}, ds = Object.keys(SINH).map(k => SINH[k]).concat(Object.keys(KHAC).map(k => KHAC[k]));
+    L.forEach(z => ds.forEach(c => { let i = z.t.indexOf(", " + c); while (i >= 0) { const k = i + 2 + c.length; if (co[c] && /^[,.]/.test(z.t.slice(k))) { z.t = z.t.slice(0, i) + z.t.slice(k); i = z.t.indexOf(", " + c, i); } else { co[c] = 1; i = z.t.indexOf(", " + c, k); } } }));
+    return L; }
+  const mg = m => `mạng ${m.mang.ten}`;
+  const mgH = (m, dung) => { const h = HINH[m.mang.ten]; if (!h || dung[m.mang.ten]) return `mạng ${m.mang.ten}`; dung[m.mang.ten] = 1; return `mạng ${m.mang.ten} là ${h}`; };
+
+  /* ═════ 1. VỢ CHỒNG ═════ */
+  function khoiVC(ch, vo, v, X, R, gonLai) {
+    const x = ch.can.ten, y = vo.can.ten, tc = v.tc.ma, tm = v.tm.ma, ht = v.tc.ht.ma, dung = X.dung || {}, B = [];
+    const cu = X.tuoiA >= 48 || X.tuoiC >= 45, tre = X.tuoiA < 32;
+    const canKhac = /KHAC/.test(tc), mangKhac = /KHAC/.test(tm), canBinh = /BINH/.test(tc), mangBinh = /BINH/.test(tm);
+    const duoi = (/BINH_(\w+)/.exec(tc) || [])[1];
+    /* Thiên Can */
+    let T = "";
+    const nghia = "Thiên Can nói về công việc với tính nết";
+    if (X.gia && canKhac) T = tc === "TC_VC_KHAC_THUAN" ? R("tcKTg", [`Thiên Can của {a} là ${x}, của {c} là ${y}, ${x} khắc ${y}. ${nghia}, nên bao nhiêu năm nay {a} vẫn quen cho ý mình là đúng, thương mà ít nói ra. Hồi còn làm ăn, công việc của {a} hay lên xuống, những lúc đó hai người dễ gắt nhau. Được cái {a} có trách nhiệm, không bỏ bê vợ con.`, `Về Thiên Can, ${x} của {a} khắc ${y} của {c}. {A} giữ ý mình, ít chịu nghe, {c} nhịn nhiều. Việc làm của {a} hồi trước cũng có lúc lên lúc xuống. Nhưng {a} vẫn lo cho nhà, chỗ đó {c} biết hơn ai hết.`]) : R("tcKNg", [`Thiên Can ${y} của {c} khắc ${x} của {a}, nên hồi còn làm ăn {c} phải bươn chải nhiều, {a} phụ thêm. Việc của {a} khi được khi không, trong nhà cũng có lúc to tiếng. Giờ con cái lớn rồi, chuyện cũ nên cho qua.`, `${nghia}. ${y} của {c} khắc ${x} của {a}, bao nhiêu năm nay {c} là người xông xáo hơn, {a} phần nhiều đi theo. {C} nói nhẹ một chút là {a} chịu nghe.`]);
+    else if (tc === "TC_VC_SINH_THUAN") T = R("tcST", [`Thiên Can ${x} của {a} sinh cho ${y} của {c}, đây là kiểu hợp quý nhất giữa vợ với chồng. {A} biết thương, biết lo cho nhà.`, `{A} mang Thiên Can ${x}, {c} mang Thiên Can ${y}, ${x} sinh cho ${y}. Chồng sinh cho vợ là thuận nhất, nên {a} là người có trách nhiệm, thương vợ thương con.`, `Về Thiên Can thì {ac} được chỗ quý nhất: ${x} của {a} sinh cho ${y} của {c}. {A} chịu lo, việc nhà không để {c} gánh một mình.`])
+      + " " + (v.tc.dd ? R("tcST1", ["Tình nghĩa thì về ở với nhau là thấy ngay.", "Thương nhau thì thấy sớm, không phải chờ lâu."]) : cu ? "Hồi đầu chưa thấy đâu, ở với nhau lâu rồi mới rõ." : R("tcST2", [`Chỉ là phải ở với nhau một thời gian, nhanh cũng chừng ${v.tc.doSo.nhanh} năm, mới thấy rõ.`, "Có điều cái hợp này tới chậm, vài năm đầu chưa thấy rõ thì cũng đừng sốt ruột."]));
+    else if (tc === "TC_VC_SINH_NGHICH") T = R("tcSN", [`Thiên Can ${y} của {c} sinh cho ${x} của {a}, tức là vợ đỡ cho chồng. {C} quán xuyến việc nhà, nhiều khi là người lo kinh tế chính, {a} đứng phía sau phụ.`, `{C} mang Thiên Can ${y}, sinh cho ${x} của {a}. {A} được nhờ vợ nhiều, còn {c} thì lo trong lo ngoài.`])
+      + " " + (!mangKhac && v.dc.diem > -0.6 && (chiVuong(v.dc) || /khac/.test(ht)) ? R("tcSN3", ["Tình nghĩa thì không mất, chỉ là {c} cực hơn.", "{C} không than, mà {a} nên để ý đỡ cho {c}."]) : mangKhac || v.dc.diem <= -0.6 ? R("tcSN1", ["Mấy mặt khác lại có chỗ khắc, nên {c} dễ quá sức, {a} để ý gánh bớt cho {c}.", "Chỗ khác trong hai tuổi còn vướng, {c} ôm hết thì có ngày mệt, {a} đỡ được việc nào thì đỡ."]) : R("tcSN2", ["Mấy mặt khác không khắc nên vợ chồng vẫn thuận, chỉ là {c} cực hơn.", "Hai người vẫn hòa thuận, {a} biết ơn vợ là được."]));
+    else if (tc === "TC_VC_KHAC_THUAN") T = R("tcKT", [`Thiên Can của {a} là ${x}, của {c} là ${y}, ${x} khắc ${y}. ${nghia}, nên {a} hay cho ý mình là đúng, có thương vợ con cũng ít nói ra miệng, {c} ở gần mà nhiều lúc vẫn thấy xa. Công việc của {a} dễ lên xuống, lúc việc không thuận thì về nhà hai vợ chồng cũng dễ gắt nhau. Được cái {a} là người có trách nhiệm, không bỏ bê vợ con.`,
+      `${nghia}. ${x} của {a} khắc ${y} của {c}, nên trong nhà {a} hay quyết trước, hỏi sau, {c} có buồn thì cũng để trong bụng. Việc làm của {a} khi được khi không, mấy lúc đó vợ chồng dễ nặng lời. Bù lại {a} vẫn lo cho nhà, chỉ là không khéo nói.`,
+      `Về Thiên Can, ${x} của {a} khắc ${y} của {c}. Chồng khắc vợ thì {a} giữ ý mình, ít chịu nghe, thương mà không nói. Công việc của {a} có lúc đi xuống, chuyện ngoài đường dễ đem về nhà. Nhưng {a} có trách nhiệm, chỗ đó {c} yên tâm được.`]);
+    else if (tc === "TC_VC_KHAC_NGHICH") T = R("tcKN", [`Thiên Can ${y} của {c} khắc ${x} của {a}. Vợ khắc chồng ở Thiên Can thì {c} phải bươn chải lo kinh tế, {a} phụ nhiều hơn là làm chính. Công việc của {a} lại dễ lên xuống, những lúc đó trong nhà dễ to tiếng. {A} đừng vì vậy mà tủi, {c} cũng đừng đem chuyện tiền ra so.`,
+      `${nghia}. ${y} của {c} khắc ${x} của {a}, nên {c} là người xông xáo hơn, tiền nong {c} lo nhiều, còn việc của {a} hay thay đổi. Chỗ này dễ sinh cãi vã, {c} nói nhẹ một chút là {a} chịu nghe.`]);
+    else if (mangBinh && tm !== "TM_VC_CUNG_TUOI") T = `Thiên Can ${x === y ? `hai người cùng là ${x}` : `${x} của {a} với ${y} của {c} cùng hành ${ch.can.hanh}`}, Thân Mạng cũng cùng hành ${ch.mang.hanh}, nên hai mặt chính đều yên, không ai khắc ai. ` + tinhBinh(duoi, R, coKhac(v));
+    else T = `Thiên Can ${x === y ? `của hai người cùng là ${x}` : `${x} của {a} với ${y} của {c} cùng hành ${ch.can.hanh}`}, không ai khắc ai. ` + tinhBinh(duoi, R, coKhac(v));
+    const tienTot = v.tc.diem > 0;
+    let H = "";
+    if (ht === "HT_HOP") H = R("htHop", [`Khắc vậy mà ${x} với ${y} lại là một cặp hợp ở Hậu Thiên, tức là hợp về lâu về dài. Nhiều cặp khắc Thiên Can không có được chỗ đỡ này. ${cu ? "Mấy năm đầu là khó nhất, qua được rồi thì càng về sau càng hiểu ý nhau." : "Mấy năm đầu là khó nhất, càng ở với nhau lâu thì càng hiểu ý nhau."}`, `Được cái ở Hậu Thiên, tức là đường dài, ${x} với ${y} lại hợp thành một cặp. Vợ chồng khắc mà có chỗ hợp này thì ${cu ? "ở với nhau tới giờ là nhờ vậy, về sau còn êm hơn." : "ráng qua mấy năm đầu, về sau êm dần."}`]);
+    else if (ht === "HT_A_sinh_B") H = tienTot ? R("htAB1", [`Về lâu dài ${x} vẫn sinh cho ${y} nên tình nghĩa bền.`, `Xem đường dài thì ${x} còn sinh cho ${y}, nên càng về sau {a} càng thương vợ.`]) : R("htAB2", [`Được cái về lâu dài ${x} lại sinh cho ${y}, càng lớn tuổi {a} càng biết lo cho {c}.`, `Bù lại, ở Hậu Thiên tức là đường dài, ${x} quay ra sinh cho ${y}, về sau {a} mềm hơn bây giờ.`]);
+    else if (ht === "HT_B_sinh_A") H = tienTot ? R("htBA1", [`Về lâu dài ${y} còn đỡ lại cho ${x}, nên về già {a} nhờ {c} nhiều.`, `Xem đường dài thì ${y} sinh cho ${x}, sau này có {c} đỡ cho {a}.`]) : R("htBA2", [`Được cái về lâu dài ${y} lại sinh cho ${x}, sau này {a} nhờ {c} nhiều.`, `Bù lại, đường dài thì ${y} đỡ cho ${x}, vợ chồng về sau dựa được vào nhau.`]);
+    else if (ht === "HT_A_khac_B") H = tienTot ? R("htAK1", [`Chỉ có điều ở Hậu Thiên, tức là về lâu dài, ${x} lại khắc ${y}, chuyện nhỏ để dồn lâu ngày dễ thành giận. Có gì nói ngay thì hơn.`, `Có một chỗ phải giữ: đường dài thì ${x} khắc ${y}, {a} dễ bớt nghe {c} đi. {A} nhớ hỏi ý vợ trước khi quyết.`]) : R("htAK2", [`Về lâu dài ${x} vẫn còn khắc ${y}, nên đừng trông ở lâu rồi tự hết, phải tập nhường nhau ${cu ? "thêm" : "từ bây giờ"}.`, `Đường dài thì ${x} vẫn khắc ${y}, chỗ này không tự êm được, hai người phải chủ động mà giữ.`]);
+    else if (ht === "HT_B_khac_A") H = tienTot ? R("htBK1", [`Chỉ có điều ở Hậu Thiên, tức là về lâu dài, ${y} lại khắc ${x}, {c} có gì không vừa ý thì nói ra, đừng để dồn lại.`, `Đường dài thì ${y} khắc ${x}, {c} dễ có lúc chán, {a} đừng thấy yên mà tưởng không có chuyện.`]) : R("htBK2", [`Về lâu dài ${y} còn khắc ${x}, chuyện cũ dễ bị nhắc lại, hai người phải biết bỏ qua cho nhau.`, `Đường dài thì ${y} vẫn khắc ${x}, giận nhau đừng để qua đêm.`]);
+    else if (ht === "HT_TRUNG" && !gonLai) H = "Về lâu dài hai người vẫn cùng một nhịp.";
+    B.push({ ma: "can", w: 0.55 * Math.abs(1.432 * v.tc.tong), dau: v.tc.tong, t: T + " " + H, t0: T, h: canKhac && ht === "HT_HOP" && !gonLai ? H : "", cc: `Thiên Can ${v.tc.nhan} (${so2(v.tc.diem)}); Hậu Thiên ${so2(v.tc.ht.diem)}` });
+    /* Thân Mạng */
+    let M = "";
+    const C1 = mgH(ch, dung), V1 = ch.mang.ten === vo.mang.ten ? "" : mgH(vo, dung), tien = R("tmN", ["Thân Mạng là chuyện tiền nong trong nhà.", "Còn Thân Mạng thì nói về tiền bạc, nhà cửa.", "Tiền nong thì xem Thân Mạng."]);
+    if (tm === "TM_VC_SINH_THUAN") M = `${tien} {C} ${V1}, {a} ${C1}, ${SINH[vo.mang.hanh]}, vợ sinh cho chồng là thuận nhất. ` + R("tmST", ["{C} đảm đang, thương chồng con, chuyện làm ăn trong nhà có {c} đỡ một tay.", "Có {c} lo thì nhà có nền, {a} ra ngoài làm cũng yên tâm.", "{C} là người giữ nhà, biết lo cho chồng cho con."]) + (v.tm.dd ? "" : cu ? "" : R("tmST2", [" Cái này đi chậm, phải vài năm mới thấy.", " Của cải lên từ từ, không phải ngày một ngày hai."]));
+    else if (tm === "TM_VC_SINH_NGHICH") M = `${tien} {A} ${C1}, {c} ${V1}, ${SINH[ch.mang.hanh]}, tức là {a} phải bỏ sức ra trước. ` + (cu ? R("tmSNc", ["Hồi mới cưới chắc {ac} vất vả, gần như tay trắng mà gây dựng.", "Ngày trước hai người gần như bắt đầu từ tay trắng, có được bây giờ là do cùng làm."]) : tre ? R("tmSNt", ["Mấy năm đầu thường vất vả, gần như tay trắng mà gây dựng, hai người đừng nản.", "Lúc mới cưới tiền bạc thường eo hẹp, phải cùng làm mới có."]) : R("tmSN", ["Hồi mới cưới thường vất vả, gần như tay trắng mà gây dựng.", "Lúc mới lấy nhau tiền bạc eo hẹp, có gì cũng do hai người tự làm ra."])) + (canKhac ? " Được cái chịu khó thì vẫn lên, chỉ là chậm." : R("tmSN9", /BINH_DUONG/.test(tc) ? [" Được cái cả hai cùng chịu làm nên dần dần cũng khá."] : [" Được cái {a} chiều vợ, hai người chịu làm nên dần dần cũng khá.", " Vợ chồng thương nhau, cùng làm nên khó mấy cũng qua."]));
+    else if (tm === "TM_VC_KHAC_NGHICH") M = `${v.tc.tong <= -0.6 ? R("tmKNm", ["Chỗ nặng hơn là Thân Mạng, tức là chuyện tiền nong trong nhà.", "Thân Mạng là chuyện tiền nong, chỗ này cũng khắc."]) : R("tmKNm2", ["Chỗ phải để ý là Thân Mạng, tức là chuyện tiền nong trong nhà.", "Vướng là vướng ở Thân Mạng, tức là tiền bạc trong nhà."])} {C} ${V1}, {a} ${C1}, ${KHAC[vo.mang.hanh]}${v.tc.tong <= -0.6 ? "" : ", hai mạng khắc nhau"}. ` + (tc === "TC_VC_KHAC_THUAN" ? R("tmKN1", ["Vì vậy phần lo tiền hay dồn về phía {c}, có lúc {c} làm ra nhiều hơn {a}. {C} gánh nhiều thì muốn mọi chuyện theo ý mình, {a} lại quen giữ ý {a}, nói vài câu là thành cãi. Cái này do tuổi khắc nhau, đừng ai trách ai.", "Phần lo tiền nghiêng về phía {c}, mà ai lo nhiều thì cũng muốn được quyết. {A} thì không chịu nhường, nên hay cãi nhau vì tiền chứ không phải vì hết thương."])
+      : tc === "TC_VC_KHAC_NGHICH" ? R("tmKN2", ["Cả hai mặt {c} đều khắc {a}, nên việc lớn việc nhỏ dồn về tay {c}, {a} dễ chần chừ, để {c} quyết. Lâu ngày {c} mệt mà {a} cũng buồn. Việc nào {a} làm được, {c} cứ giao hẳn cho {a}.", "{C} làm ra nhiều hơn, cũng nói nhiều hơn, {a} thì cứ lui dần. Hai người hay khắc khẩu, {c} bớt nói một câu, {a} bớt im một chút là đỡ."])
+      : tc === "TC_VC_SINH_THUAN" ? R("tmKN3", ["{A} có lo cho nhà thật, mà tiền nong phần nhiều vẫn tới tay {c}, {c} lo nhiều nên hay muốn chồng làm theo ý mình. Nói chuyện tiền là dễ khắc khẩu, còn chuyện khác thì {ac} vẫn thương nhau.", "Hồi đầu tiền bạc khó, {c} phải xoay nhiều. {C} quen lo nên hay nhắc, {a} nghe riết cũng bực. Thương thì có thương, chỉ là nói chuyện tiền hay lệch nhau."])
+      : R("tmKN4", ["Phần lo tiền hay dồn về phía {c}, có lúc {c} làm ra nhiều hơn {a}. {C} gánh nhiều nên muốn mọi chuyện theo ý mình, nói với nhau lâu lâu lại thành cãi. {A} có trách nhiệm, chỉ là hay chần chừ, {a} quyết sớm hơn một chút là {c} nhẹ người.", "Lúc đầu khó, {c} phải xoay tiền nhiều hơn. Ai lo nhiều thì nói nhiều, {a} nghe mệt nên hay im, mà im thì {c} lại càng giận."]));
+    else if (tm === "TM_VC_KHAC_THUAN") M = `${canKhac ? R("tmKTm", ["Thân Mạng là chuyện tiền nong, chỗ này cũng khắc.", "Tới Thân Mạng, tức là chuyện tiền nong, lại thêm một chỗ khắc."]) : R("tmKTm2", ["Chỗ phải để ý là Thân Mạng, tức là chuyện tiền nong trong nhà.", "Vướng là vướng ở Thân Mạng, tức là tiền bạc trong nhà."])} {A} ${C1}, {c} ${V1}, ${KHAC[ch.mang.hanh]}${canKhac ? "" : ", hai mạng khắc nhau"}. ` + (cu ? "Hồi đầu {c} phải bươn chải nhiều, {a} phụ thêm. " : "Mấy năm đầu {c} phải bươn chải nhiều, {a} phụ thêm. ") + (tc === "TC_VC_KHAC_THUAN" ? R("tmKT1", ["Hai mặt đều là {a} lấn {c}, nên {a} phải tập nghe nhiều hơn nói. {C} nói chưa hết câu mà bị gạt đi thì lần sau {c} không nói nữa.", "Thiên Can với Thân Mạng cùng một kiểu, {a} nói là {c} khó cãi lại. Nhà yên hay không phần lớn ở chỗ {a} chịu nghe."])
+      : tc === "TC_VC_KHAC_NGHICH" ? R("tmKT2", ["Thiên Can thì {c} lấn {a}, Thân Mạng thì {a} lấn {c}, nên không ai chịu ai, nói vài câu là to tiếng. Lúc nóng thì một người ra ngoài một chút, nguội rồi nói tiếp.", "Một mặt {c} khắc {a}, một mặt {a} khắc {c}, cho nên hai người hay hơn thua lời nói. Bỏ được cái hơn thua là nhà êm."])
+      : tc === "TC_VC_SINH_NGHICH" ? R("tmKT3", ["{C} đã lo kinh tế mà {a} còn hay gạt ý của {c}, chỗ này {a} phải giữ lời. {C} cần được nghe hơn là cần được giúp.", "{C} lo nhiều mà nói ra hay bị {a} ngắt ngang, tủi thân là ở đó."])
+      : /BINH_(NGHICH|AM)/.test(tc) ? R("tmKT4", ["Bình thường {a} nhường {c}, riêng chuyện tiền {a} lại hay gạt ý của {c} đi. Tiền là của chung, {a} nghe {c} nói hết đã.", "{A} chiều vợ thật, mà đụng tới tiền thì lại hay tự quyết. Chuyện đó nên bàn trước với {c}."])
+      : R("tmKT5", ["{A} hay ngắt lời, gạt ý của {c}, nên nói tới tiền là dễ cãi. {A} chịu khó nghe {c} nói hết câu, chuyện sẽ khác.", "Nói tới tiền là {a} hay áp ý mình xuống, {c} không phục nên cãi lại. Ngồi tính bằng giấy tờ thì đỡ hơn nói miệng."]));
+    else if (tm === "TM_VC_CUNG_TUOI") M = R("tmCT", [`{Ac} cùng tuổi ${ch.ten}. Người xưa nói vợ chồng cùng tuổi thì nằm duỗi mà ăn, không thì manh chiếu rách cũng không có mà nằm, nghĩa là được hay không đều do tuổi con, nhất là con út.`, `Hai người cùng tuổi ${ch.ten}, cùng ${mg(ch)}. Vợ chồng cùng tuổi thì tuổi con quyết định gần hết, khá lên hay cứ lận đận là ở con út.`]);
+    else if (!canBinh) M = `${tien} Hai người cùng mạng ${ch.mang.hanh}, không khắc nhau, nên tiền bạc trong nhà giữ được mức yên. ` + (canKhac ? "" : tinhBinh((/BINH_(\w+)/.exec(tm) || [])[1], R, coKhac(v)));
+    else M = R("tmBB", ["Tiền bạc trong nhà giữ được mức yên, khá lên tới đâu phần nhiều nhờ tuổi con.", "Nhà kiểu này ổn mà không bật mạnh, muốn khá hơn thì trông vào tuổi con."]);
+    B.push({ ma: "mang", w: 0.30 * Math.abs(0.975 * v.tm.diem) + (tm === "TM_VC_CUNG_TUOI" ? 0.3 : 0), dau: v.tm.diem, t: M, cc: `Thân Mạng ${v.tm.nhan} (${so2(v.tm.diem)})` });
+    /* Địa Chi */
+    const D = chiVC(ch, vo, v.dc, R, X, /KHAC/.test(tc) || /KHAC/.test(tm), v.tc.tong > 0 && v.tm.diem > 0);
+    if (D) B.push({ ma: "chi", w: 0.15 * Math.abs(1.17 * v.dc.diem), dau: v.dc.diem, t: D, cc: `Địa Chi ${ch.chi.ten}–${vo.chi.ten} (${so2(v.dc.diem)})` });
+    return B;
+  }
+  function tinhBinh(d, R, kh) {
+    if (kh) return { THUAN: "Tính nết thì đúng vai, {a} ra {a}, {c} ra {c}.", DUONG: "Tính nết thì cả hai đều cứng, ngang nhau.", AM: "Tính nết thì {c} khéo, {a} hay chiều {c}.", NGHICH: "Tính nết thì {a} hiền, việc nhà phần nhiều {c} quyết." }[d] || "";
+    return { THUAN: R("bT", ["Chồng Dương vợ Âm, đúng vai đúng chỗ, nên ít khi chọi nhau.", "{A} ra {a}, {c} ra {c}, mỗi người một việc, nhà dễ yên."]), DUONG: R("bD", ["{C} sắc sảo, có lúc lấn {a} một chút, mà {a} cũng vững nên hai bên ngang nhau.", "Cả hai đều cứng, {c} có khi lướt {a}, nhưng không ai đè được ai, việc gì cũng bàn ngang hàng."]), AM: R("bA", ["{C} khéo, nhanh ý hơn, {a} hay chiều {c} nên nhà vẫn yên.", "{C} khôn khéo, nhiều chuyện {c} tính trước, {a} thì chiều vợ."]), NGHICH: R("bN", ["{A} hiền, hay nể vợ, việc nhà phần nhiều {c} quyết.", "Trong nhà {c} cứng hơn {a}, {a} nhường nhiều, về sau {c} là người chèo lái."]) }[d] || "";
+  }
+  function chiVC(ch, vo, o, R, X, kh, tot) { // kh: hai mặt chính có khắc; tot: hai mặt chính đều tốt
+    const p = ch.chi.ten, q = vo.chi.ten;
+    if (o.trung) return ch.idx60 === vo.idx60 ? "" : R("cTr", [`Hai người cùng tuổi ${p}, tính giống nhau nên dễ hiểu nhau, mà lúc bướng thì cũng bướng như nhau.`, `{A} tuổi ${p}, {c} cũng tuổi ${p}, tính nết gần nhau, khỏi nói nhiều cũng hiểu.`]);
+    if (kh && o.tamHop) return R("cTHk", [`Được cái tuổi ${p} với tuổi ${q} cùng nhóm Tam Hợp, cãi nhau rồi cũng mau làm lành.`, `Được cái ${p} với ${q} là Tam Hợp, chuyện lớn vẫn nhìn về một hướng, giận cũng không lâu.`]);
+    if (kh && o.nhiHop) return `Được cái ${p} với ${q} là cặp Nhị Hợp, có giận cũng mau làm lành.`;
+    if (kh && /sinh/.test(o.qhHanh) && !o.trung && !o.xung && !o.haiL && !o.tuyet) return R("cSk", [`Được cái tuổi ${p} với tuổi ${q} sinh cho nhau, giận cũng không lâu.`, `Được cái tuổi ${p} với tuổi ${q} không xung không hại, nên có gì rồi cũng qua.`]);
+    if (tot && (o.xung || o.haiL || o.tuyet)) return o.xung ? `Có điều tuổi ${p} với tuổi ${q} xung nhau, cùng một chuyện mà hai người hay nhìn hai hướng. Để nguội rồi nói lại là được.` : o.haiL ? `Có điều tuổi ${p} với tuổi ${q} phạm Lục Hại, giận mà không nói ra thì để lâu thành xa. Ai buồn chuyện gì thì nói cho người kia biết.` : `Có điều tuổi ${p} với tuổi ${q} phạm Tứ Tuyệt, thương nhau mà ít nói ra, đi đâu làm gì cũng nhớ hỏi han nhau.`;
+    if (o.tamHop) return R("cTH", [`Tuổi ${p} với tuổi ${q} cùng nhóm Tam Hợp, tính nết dễ hợp, nói với nhau mau hiểu.`, `Được cặp ${p} với ${q} là Tam Hợp, hai người cùng nhìn một hướng, chuyện gì cũng dễ bàn.`]);
+    if (o.nhiHop) return R("cNH", [`Tuổi ${p} với tuổi ${q} là cặp Nhị Hợp, trong nhà hòa thuận, biết đỡ nhau.`, `${p} với ${q} là Nhị Hợp, có giận cũng mau làm lành.`]);
+    if (o.xung) return R("cX", [`Tuổi ${p} với tuổi ${q} xung nhau, cùng một chuyện mà hai người hay nhìn hai hướng. Đừng cố cãi cho ra ai đúng ai sai, để nguội rồi nói lại.`, `${p} với ${q} là cặp xung, tính nết ngược nhau. Chuyện nhỏ thì mỗi người nhường một lần, chuyện lớn thì nhờ người lớn trong nhà nghe giùm.`]);
+    if (o.haiL) return R("cH", [`Tuổi ${p} với tuổi ${q} phạm Lục Hại, giận mà không nói ra, để lâu thành xa. Ai buồn chuyện gì thì nói cho người kia biết.`, `${p} với ${q} là Lục Hại, bề ngoài êm mà trong bụng hay để ý nhau từng chút. Có gì nói thẳng, nói nhẹ thôi.`]);
+    if (o.tuyet) return R("cT", [`Tuổi ${p} với tuổi ${q} phạm Tứ Tuyệt, hay mỗi người một nơi, khó ngồi lại tâm sự, mà tình thì vẫn còn. Đi đâu làm gì cũng nhớ hỏi han nhau.`, `${p} với ${q} là Tứ Tuyệt, vợ chồng dễ ở xa hoặc ít nói chuyện với nhau. Thương thì vẫn thương, chỉ là phải tập nói ra.`]);
+    if (/khac/.test(o.qhHanh)) { const n = LT.quanHe(ch.chi.hanh, vo.chi.hanh) === "A_khac_B"; const a = n ? ch : vo, b = n ? vo : ch; return R("cK", [`Tuổi ${p} với tuổi ${q} không xung, không hại, chỉ là ${a.chi.ten} thuộc ${a.chi.hanh} khắc ${b.chi.ten} thuộc ${b.chi.hanh}, nên hòa khí phải giữ. Ai thấy mình sắp to tiếng thì dừng trước một câu.`, `Tuổi ${p} với tuổi ${q} không phạm gì nặng, có điều ${a.chi.hanh} khắc ${b.chi.hanh} nên lâu lâu cũng trái ý, nhường nhau một câu là qua.`]); }
+    if (/sinh/.test(o.qhHanh)) return R("cS", [`Tuổi ${p} với tuổi ${q} cũng thuận hòa.`, `${p} với ${q} sinh cho nhau, trong nhà dễ giữ được tiếng nhẹ.`]);
+    return "";
+  }
+  function moVC(v, X, R) {
+    const n = nhanVC(v), tK = /KHAC/.test(v.tc.ma), mK = /KHAC/.test(v.tm.ma), tT = /KHAC_THUAN/.test(v.tc.ma), mT = /KHAC_THUAN/.test(v.tm.ma), cX = v.dc.diem <= -0.6;
+    if (v.cungTuoi) return R("mo", ["{Ac} cùng tuổi, hợp hay không đều nhìn vào tuổi con.", "Vợ chồng cùng tuổi thì chuyện của hai người chưa nói hết được, phải xem tới tuổi con."]);
+    if (n === "xau") return R("mo", tK && mK ? ["Hai tuổi này khắc nhau cả hai mặt chính, ở với nhau được mà phải biết nhường, không cứng với nhau được.", "Nói thật với {ac}, hai tuổi này khắc nhiều hơn hợp. Khắc không phải là không ở được, chỉ là phải giữ nhau kỹ hơn người ta."] : ["Hai tuổi này có chỗ khắc nặng, phải biết chỗ đó mà tránh thì nhà mới yên.", "Hai tuổi này không dễ, mà biết trước chỗ vướng thì vẫn sống êm được."]);
+    const HTk = /khac/.test(v.tc.ht.ma), chiK = chiVuong(v.dc), gay = v.tm.ma === "TM_VC_SINH_NGHICH", nguoc = v.tc.ma === "TC_VC_SINH_NGHICH";
+    if (n === "tot" && (gay || nguoc || HTk || chiK || tK || mK)) return R("mo", gay ? (X.tuoiA >= 48 || X.tuoiC >= 45 ? ["{Ac} hợp tuổi, cực là cực hồi mới lấy nhau thôi.", "Hai tuổi này hợp nhau, chỉ có hồi đầu là phải gắng chuyện tiền."] : ["{Ac} hợp tuổi, chỉ có mấy năm đầu phải gắng chuyện tiền.", "Hai tuổi này hợp nhau, lúc đầu tiền bạc hơi eo hẹp mà về sau được."]) : ["Hai tuổi này hợp nhau, có một hai chỗ nhỏ biết mà giữ là được.", "{Ac} hợp tuổi, chỗ lớn thuận cả, chỉ để ý vài chuyện nhỏ."]);
+    if (n === "tot") return R("mo", ["Hai tuổi này hợp nhau, về ở với nhau nhà dễ yên.", "{Ac} hợp tuổi, chỗ này tôi mừng cho hai người.", "Tuổi của {ac} thuận nhau, cả chuyện tình nghĩa lẫn chuyện tiền."]);
+    if (tK && mK) return R("mo", tT && !mT ? ["Hai tuổi này sống với nhau được, mà phải nhường nhau, vì cả {a} lẫn {c} đều muốn mình là người quyết.", "{Ac} ở với nhau được, chỉ là trong nhà có hai người cùng muốn cầm trịch, nên phải biết chia việc mà quyết."] : !tT && mT ? ["Hai tuổi này ở với nhau được, mà hay hơn thua lời nói, ai cũng phải bớt một chút.", "{Ac} sống với nhau được, khó là khó ở chỗ không ai chịu nhường ai."] : tT ? ["Hai tuổi này ở với nhau được, êm hay không phần lớn ở chỗ {a} chịu nghe {c}.", "{Ac} sống với nhau được, mà {a} phải bớt cái tính quyết một mình."] : ["Hai tuổi này ở với nhau được, mà {c} gánh phần nặng, {a} phải đỡ cho {c}.", "{Ac} sống với nhau được, chỉ là việc nhà nghiêng hết về phía {c}, phải chia lại."]);
+    if (tK) return R("mo", ["Hai tuổi này có hợp có khắc, tiền nong thì được, vướng là vướng ở tính nết.", "{Ac} ở với nhau được, chỉ có tính nết hai người là phải nhường qua nhường lại."]);
+    if (mK) return R("mo", ["Hai tuổi này thương nhau được, chỉ hay lệch nhau chuyện tiền.", "Tình nghĩa của {ac} thì được, chuyện tiền nong mới là chỗ phải ngồi lại với nhau."]);
+    if (/SINH_THUAN/.test(v.tc.ma) && !cX) return R("mo", ["Hai tuổi này hợp ở Thiên Can, mặt khác thì vừa phải, sống êm được.", "{Ac} được chỗ Thiên Can hợp nhau, còn lại ở mức vừa."]);
+    if (cX) return R("mo", ["Hai tuổi này mặt chính thì được, chỉ có tính tình là hay trái ý.", "{Ac} hợp ở chỗ lớn, còn chuyện nhỏ hằng ngày thì phải nhường nhau."]);
+    if (HTk || chiK || nguoc || gay) return R("mo", ["Hai tuổi này ở mức vừa, có chỗ được, có chỗ phải nhường nhau.", "{Ac} sống với nhau được, tuổi ở mức vừa, chỗ nào vướng thì nói ra với nhau."]);
+    return R("mo", ["Hai tuổi này ở mức vừa, không khắc mà cũng chưa phải là thật hợp, sống êm được.", "{Ac} không vướng gì nặng, tuổi ở mức vừa, nhà khá lên là do hai người cùng làm."]);
+  }
+  /* Thiên Can nói trước; Thân Mạng chỉ lên trước khi Thiên Can yên mà Thân Mạng nặng hơn hẳn */
+  function xepVC(B, v) { const can = B.find(b => b.ma === "can"), m = B.find(b => b.ma === "mang"), L = !/KHAC/.test(v.tc.ma) && m.w > can.w * 1.5 ? [m, can] : [can, m]; return L.concat(B.filter(b => b.ma === "chi")); }
+  function gioiHan(vo, nam) { return nam - vo.nam + 1; }
+  function doanTuoiCon(ch, vo, v, X, R, nam) {
+    const g = [], tm = gioiHan(vo, nam);
+    if (v.hgTC) { const L = CAN_CUA(v.hgTC); g.push({ c: `có Thiên Can ${L[0]} hoặc ${L[1]}`, n: `nối được ${ch.can.ten} của {a} với ${vo.can.ten} của {c}` }); }
+    if (v.hgTM) g.push({ c: `mạng ${v.hgTM}`, n: `nối được ${ch.mang.hanh} của {a} với ${vo.mang.hanh} của {c}` });
+    if (!g.length) return "";
+    const mo = R("conMo", ["Thương nhau thì cứ ở với nhau, chỗ khắc này tuổi con gỡ được.", "Yêu nhau cứ lấy, khắc ở vợ chồng thì có tuổi con gỡ.", "Khắc vậy chứ không phải hết cách, vợ chồng khắc thì trông vào tuổi con."]);
+    const giua = g.map(x => `${"{k} nào " + x.c} thì ${x.n}`).join(", ");
+    if (tm >= 50) return `${R("conMoG", ["Vợ chồng khắc thì tuổi con là người đỡ.", "Bao nhiêu năm nay, chỗ khắc này đỡ được là nhờ tuổi con."])} Trong nhà, con nào ${g.map(x => x.c).join(", hoặc ")} thì con đó đang đỡ cho cha mẹ, {ac} để ý sẽ thấy nhà êm hơn từ lúc có con đó.`;
+    if (tm > 42) return `${mo} Con cái trong nhà, ${giua}. {Ac} gửi năm sinh của các {k}, tôi xem {k} nào đang đỡ cho cha mẹ.`;
+    return `${mo} ${hoa(giua)}. ` + R("conCuoi", ["{Ac} có {k} rồi thì gửi năm sinh của {k}, tôi xem {k} nào đang đỡ cho cha mẹ.", "Có {k} rồi thì {ac} gửi năm sinh, còn chưa có thì mình chọn năm cho hợp."]);
+  }
+  function khuyenVC(v, X, R) {
+    const L = [], tK = /KHAC/.test(v.tc.ma), mK = /KHAC/.test(v.tm.ma);
+    if (mK) L.push(R("kM", ["chuyện tiền hai người chia rõ ai lo khoản nào", "tiền nong có sổ sách, khoản nào chung khoản nào riêng nói cho rõ", "mỗi tháng ngồi lại tính tiền với nhau một lần"]));
+    if (tK) L.push(R("kC", ["chuyện lớn thì bàn xong rồi hẵng quyết", "việc lớn đừng ai tự quyết một mình", "có việc gì lớn thì báo cho nhau biết trước"]));
+    if (!L.length) return "";
+    return hoa(R("kMo", ["còn bây giờ, ", "trước mắt, ", "việc làm được ngay là "]) + L.join(", ")) + ".";
+  }
+  /* câu cuối cho nhà không có chỗ khắc: không nhắc chữ khắc */
+  const TUOI_MOT_PHAN_YEN = ["Tuổi chỉ là một phần, còn số của mỗi người với nhà cửa, đất đai nữa, nên hợp tuổi rồi cũng đừng ỷ.", "Tuổi giúp mình được một phần, còn lại là ở cách sống với nhau.", "Luận tuổi là một phần, bản mệnh từng người với nhà cửa đất đai cũng nặng không kém."];
+  const chiVuong = o => !!(o.xung || o.haiL || o.tuyet || (!o.tamHop && !o.nhiHop && !o.trung && /khac/.test(o.qhHanh || "")));
+  const coKhac = v => /KHAC/.test(v.tc.ma + v.tm.ma) || /khac/.test(v.tc.ht.ma) || chiVuong(v.dc);
+  const TUOI_MOT_PHAN = ["Luận tuổi là một phần, bản mệnh từng người với nhà cửa đất đai cũng nặng không kém, nên đừng thấy vậy mà lo quá, cũng đừng ỷ vào đó.", "Tuổi tác nói được khuynh hướng, còn sống ra sao là ở mình. Biết chỗ khắc mà tránh thì khắc cũng thành nhẹ.", "Tuổi chỉ là một phần, còn số của mỗi người với nhà cửa, đất đai nữa. Hợp thì đừng ỷ, khắc thì đừng nản.", "Xem tuổi để biết chỗ nào nên giữ, còn sống với nhau ra sao vẫn là ở hai người.", "Tuổi giúp mình thêm bớt được ít nhiều, còn bản mệnh với nhà đất nữa. Ăn ở tử tế thì khắc mấy cũng nhẹ đi."];
+  function voChong(ch, vo, nam) {
+    const v = LT.phanTichVoChong(ch, vo), X = xung(ch, vo, nam), R = may(`vc${ch.nam}-${vo.nam}`);
+    const B = xepVC(khoiVC(ch, vo, v, X, R), v), out = [];
+    out.push(doan(thay(moVC(v, X, R), X), `Tổng vợ chồng ${so2(v.diem)}`));
+    B.forEach((b, i) => { let t = b.t; const tr = B[i - 1]; if (b.ma === "mang" && i === 0) t = t.replace(/^Chỗ nặng hơn là/, "Chỗ nặng nhất là").replace(/^Còn /, "").replace(/, chỗ này cũng khắc\./, ", chỗ này khắc.").replace(/, lại thêm một chỗ khắc\./, ", là chỗ khắc nặng nhất.").replace(/^Tới Thân Mạng/, "Thân Mạng"); if (tr && b.ma === "can" && tr.dau < -0.6 && b.dau >= 0.6) t = "Bù lại, về Thiên Can thì thuận. " + t;
+      if (b.h) { out.push(doan(thay(b.t0, X), b.cc)); out.push(doan(thay(b.h.replace(/^Được cái /, ""), X), `Hậu Thiên ${ch.can.ten}–${vo.can.ten} hợp`)); } else out.push(doan(thay(hoa(t), X), b.cc)); });
+    if (v.cungTuoi) { const t = gioiHan(vo, nam); out.push(doan(thay(t > 42 ? "{Ac} gửi năm sinh của các {k}, tôi xem {k} nào đang nâng nhà mình lên." : "{Ac} có {k} rồi thì gửi năm sinh của {k} cho tôi xem. Còn chưa có thì chọn năm cho kỹ, với nhà này tuổi con là chính.", X), "Vợ chồng cùng tuổi: tuổi con út quyết định")); }
+    const con = doanTuoiCon(ch, vo, v, X, R, nam); if (con) out.push(doan(thay(con, X), `Hướng hóa giải: ${[v.hgTC ? "Thiên Can hành " + v.hgTC : "", v.hgTM ? "mạng " + v.hgTM : ""].filter(Boolean).join(", ")}`));
+    const kh = khuyenVC(v, X, R), cuoi = kh || (nhanVC(v) === "tot" ? R("kT", ["Hợp tuổi là vốn sẵn, giữ được lời ăn tiếng nói với nhau nữa thì nhà càng khá.", "{Ac} cứ vậy mà sống với nhau, có gì vui buồn thì nói cho nhau nghe."]) : R("kV", ["{Ac} giữ hòa khí trong nhà, việc gì cũng bàn với nhau thì ổn.", "Nhà yên là nhờ hai người chịu nói chuyện với nhau, giữ được vậy là tốt."]));
+    out.push(doan(thay(cuoi, X) + " " + R("mp", coKhac(v) ? TUOI_MOT_PHAN : TUOI_MOT_PHAN_YEN), "Lời khuyên theo chỗ khắc ở trên"));
+    return motLan(out);
+  }
+  /* bản ngắn cho phiếu cưới */
+  function voChongNgan(ch, vo, nam) {
+    const v = LT.phanTichVoChong(ch, vo), X = xung(ch, vo, nam), R = may(`vn${ch.nam}-${vo.nam}`), B = khoiVC(ch, vo, v, X, R, true);
+    const t = [moVC(v, X, R)].concat(B.filter(b => b.ma !== "chi").sort((a, b) => b.w - a.w).slice(0, 1).map(b => hoa((b.t0 || b.t).replace(/^Chỗ nặng hơn là/, "Chỗ phải để ý là")))), D = B.find(b => b.ma === "chi"), chonMa = B.filter(b => b.ma !== "chi").sort((a, b) => b.w - a.w)[0].ma;
+    if (chonMa === "can" && /KHAC/.test(v.tm.ma)) { const n = /NGHICH/.test(v.tm.ma), a = n ? vo : ch, b = n ? ch : vo; t.push(`Vướng là ở Thân Mạng, mạng ${a.mang.ten} của ${n ? "{c}" : "{a}"} khắc mạng ${b.mang.ten} của ${n ? "{a}" : "{c}"}, chuyện tiền dễ lệch nhau.`); }
+    if (chonMa === "mang" && /KHAC/.test(v.tc.ma)) { const n = /NGHICH/.test(v.tc.ma), a = n ? vo : ch, b = n ? ch : vo; t.push(`Còn Thiên Can thì ${a.can.ten} của ${n ? "{c}" : "{a}"} khắc ${b.can.ten} của ${n ? "{a}" : "{c}"}, tính nết phải nhường nhau.`); }
+    if (D) t.push(D.t);
+    const g = [v.hgTC ? `có Thiên Can ${CAN_CUA(v.hgTC).join(" hoặc ")}` : "", v.hgTM ? `mạng ${v.hgTM}` : ""].filter(Boolean);
+    t.push(g.length ? `Yêu nhau cứ lấy, chỗ khắc này sau có con thì chọn {k} ${g.join(", hoặc ")} là gỡ được.` : "Yêu nhau cứ lấy, sau này chọn năm sinh con cho khéo nữa là đẹp.");
+    return [doan(thay(t.join(" "), X), `Tổng vợ chồng ${so2(v.diem)}`)];
+  }
+
+  /* ═════ 2. GIA ĐÌNH ═════ */
+  function tenCon(c, r) { const m = c.con, n = r.conPT.length, i = r.conPT.indexOf(c); return `${m.gioi === "nu" ? "gái" : "trai"}${n === 1 ? "" : i === n - 1 ? " út" : i === 0 ? " đầu" : " thứ " + (["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy", "tám"][i + 1] || i + 1)}`; }
+  function kCon(c, nam) { return nam - c.con.nam + 1 >= 30 ? "con" : "cháu"; }
+  function yCon(c, r, X, R, bt) { bt = bt || {}; // bt.tien: đoạn này có ý tiền bạc, công việc đi xuống // các ý tốt, xấu của một người con với cha mẹ
+    const con = c.con, ch = r.ch, vo = r.vo, k = con.can.ten, T = [], D = [], trai = con.gioi === "nam", tuoi = X.nam - con.nam + 1, lon = tuoi > 10, be = tuoi <= 3;
+    const KM = con.mang, dung = X.dung, tt = LT.thucTeCon(ch, vo, con);
+    const goi = m => mgH(m, dung);
+    /* Thiên Can với cha */
+    const a = c.tcC, m = c.tcM, hopA = a.ht.ma === "HT_HOP", hopM = m.ht.ma === "HT_HOP";
+    if (a.qh === "A_sinh_B" && a.tong > 0.2) T.push({ w: a.tong, ai: "cha", ma: "canCha", t: R("ca1", [`Thiên Can ${ch.can.ten} của {a} sinh cho ${k} của {k}, cha lo được cho con, dạy con cũng dễ nghe`, `${ch.can.ten} của {a} sinh cho ${k} của {k}, {k} được nhờ cha`]), n: `Thiên Can ${ch.can.ten} của {a} sinh cho ${k} của {k}, cha vẫn lo được cho con` });
+    if (a.qh === "B_sinh_A" && a.tong > 0.2) T.push({ w: a.tong, ai: "cha", ma: "canCha", t: R("ca2", [`Thiên Can ${k} của {k} sinh cho ${ch.can.ten} của {a}, {k} là người đỡ cho cha, chỉ là tới chậm`, `${k} của {k} sinh cho ${ch.can.ten} của {a}, càng lớn {k} càng giúp được cha`]) });
+    if (a.qh === "dong" && a.tong > 0.2) T.push({ w: 0.25, ai: "cha", ma: "canCha", t: `Thiên Can hai cha con cùng hành ${ch.can.hanh} nên yên ổn`, n: `Thiên Can hai cha con cùng hành ${ch.can.hanh}, không khắc nhau` });
+    if (tt.aTC === "con") D.push({ w: Math.max(0.7, -a.tong * 1.4), ai: "cha", ma: "conKhacCha", nhe: a.tong >= 0, t: `Thiên Can ${k} của {k} khắc ${ch.can.ten} của {a}, ` + (a.tong >= 0 || hopA ? R("ka1", [`công việc của {a} có lúc phải thay đổi, được cái về lâu dài hai cha con lại hợp nên gỡ được`, `có {k} rồi việc làm của {a} có lúc xáo trộn, mà đường dài thì cha con vẫn thuận nên không nặng`]) : be ? "chỗ này phải để ý, mấy năm này công việc của {a} dễ trục trặc, có khi phải đổi việc" : R("ka2", [`chỗ này nặng, từ khi có {k} công việc của {a} dễ trục trặc, có lúc phải đổi việc`, `con khắc cha ở Thiên Can là chỗ khó nhất, mấy năm sau khi sinh {k}, việc làm của {a} hay lên xuống, tính {a} cũng dễ bực hơn trước`])) });
+    if (tt.aTC === "cha" && a.tong < 0) D.push({ w: -a.tong, ai: "cha", ma: "chaKhacCon", t: `Thiên Can ${ch.can.ten} của {a} khắc ${k} của {k}, ` + (trai ? R("kb1", [`cha nghiêm nên {k} sợ cha hơn là gần cha, việc học với tiếng tăm của {k} cũng tới chậm`, `{k} vâng lời cha mà trong bụng hay ngại, chuyện học hành, công danh phải từ từ`]) : R("kb2", [`cha nghiêm, {k} có nề nếp mà ít dám nói với cha, tiền bạc trong nhà cũng có lúc chậm lại`, `{k} biết sợ cha, chỉ là việc làm của {a} có lúc không thuận`])) });
+    if (tt.aTC === "cha" && a.tong >= 0) T.push({ w: 0.3 + a.tong * 0.5, ai: "cha", ma: "canCha", t: `Thiên Can ${ch.can.ten} của {a} có khắc ${k} của {k}, mà về lâu dài hai cha con lại ${hopA ? "hợp nhau" : "thuận"}, nên cha nghiêm mà con vẫn gần`, n: `Thiên Can ${ch.can.ten} của {a} có khắc ${k} của {k}, mà về lâu dài lại ${hopA ? "hợp" : "thuận"} nên nhẹ đi` });
+    /* Thiên Can với mẹ */
+    if (m.qh === "A_sinh_B" && m.tong > 0.2) T.push({ w: m.tong * 0.8, ai: "me", ma: "canMe", t: R("ma1", [`${vo.can.ten} của {c} sinh cho ${k} của {k}, mẹ con hòa thuận`, `Thiên Can ${vo.can.ten} của {c} nuôi ${k} của {k}, {k} nhờ mẹ`]), n: `Thiên Can ${vo.can.ten} của {c} nuôi ${k} của {k}, mẹ vẫn thương, vẫn lo cho {k}` });
+    if (m.qh === "B_sinh_A" && m.tong > 0.2) T.push({ w: m.tong * 0.8, ai: "me", ma: "canMe", t: R("ma2", [`${k} của {k} sinh cho ${vo.can.ten} của {c}, {k} biết thương mẹ, đỡ cho mẹ`, `Thiên Can ${k} của {k} sinh cho ${vo.can.ten} của {c}, về sau mẹ nhờ được {k}`]) });
+    if (m.qh === "B_khac_A" && m.tong < -0.2) D.push({ w: -m.tong * 0.7, ai: "me", ma: "canKhacMe", t: `Thiên Can ${k} của {k} khắc ${vo.can.ten} của {c}` });
+    if (m.qh === "A_khac_B" && m.tong < -0.2) D.push({ w: -m.tong * 0.7, ai: "me", ma: "meKhacCan", t: `Thiên Can ${vo.can.ten} của {c} khắc ${k} của {k}` });
+    /* Thân Mạng */
+    const qm = LT.quanHe(vo.mang.hanh, KM.hanh), qc = LT.quanHe(ch.mang.hanh, KM.hanh), tm = c.tm.diem;
+    if (qm === "B_khac_A") D.push({ w: Math.max(1, -tm * 1.3), ai: "me", ma: "conKhacMe", t: `mạng ${KM.ten} của {k} khắc mạng ${vo.mang.ten} của {c}` });
+    else if (qm === "A_khac_B" && tm <= 0.6) D.push({ w: Math.max(0.5, -tm), ai: "me", ma: "meKhacCon", t: `mạng ${vo.mang.ten} của {c} khắc mạng ${KM.ten} của {k}` });
+    else if (qm === "A_sinh_B" && tm > 0) T.push({ w: tm + (qc === "A_sinh_B" ? 0.5 : 0), ai: qc === "A_sinh_B" ? "cả" : "me", ma: "meSinhCon", t: qc === "A_sinh_B" ? R("mm1", [`mạng của cả {a} lẫn {c} đều nuôi mạng ${KM.ten} của {k}, ${bt.tien ? "đây là chỗ đỡ lớn nhất" : "nhà nhờ đó mà khá"}`, `cha mẹ cùng sinh cho mạng ${KM.ten} của {k}, đây là chỗ rất tốt`]) : R("mm2", [`mạng ${vo.mang.ten} của {c} nuôi mạng ${KM.ten} của {k}, ${SINH[vo.mang.hanh]}, ${bt.tien ? "mẹ sinh cho con là chỗ thuận" : "mẹ con thuận mà chuyện làm ăn trong nhà cũng thuận"}`, `{c} ${goi(vo)}, {k} ${mg(con)}, ${SINH[vo.mang.hanh]}, mẹ sinh cho con là thuận nhất`]) + (qc === "A_khac_B" ? ", chỉ là mạng của {a} lại khắc {k} nên được một nửa" : "") });
+    else if (qm === "B_sinh_A") { const yeu = lon ? "nên hồi nhỏ hơi yếu, càng lớn càng dễ chịu" : "nên lúc nhỏ hơi yếu, phải chăm kỹ, càng lớn càng khỏe"; if (tm > -0.3) T.push({ w: Math.max(0.35, tm), ai: "me", ma: "conSinhMe", t: `mạng ${KM.ten} của {k} nuôi mạng ${vo.mang.ten} của {c}, ${SINH[KM.hanh]}, {k} đem sức đỡ mẹ ${yeu}` }); else D.push({ w: -tm, ai: qc === "A_khac_B" ? "cha" : "me", ma: "conSinhMeXau", t: `mạng ${KM.ten} của {k} phải nuôi mẹ` + (qc === "A_khac_B" ? ` mà còn bị mạng ${ch.mang.ten} của {a} khắc` : "") + `, ${yeu}` }); }
+    else if (qm === "dong") { if (qc === "A_khac_B" && tm < 0.3) D.push({ w: Math.max(0.6, -tm), ai: "cha", ma: "chaKhacMang", t: `mạng ${ch.mang.ten} của {a} khắc mạng ${KM.ten} của {k}, ${KHAC[ch.mang.hanh]}, ` + R("chaKM", ["{a} làm chính trong nhà mà vất vả, có lúc không được như ý, {c} cũng phải lo theo", "chuyện làm ăn của {a} dễ chậm lại, hai vợ chồng cùng phải gắng", "tiền {a} làm ra có lúc không như tính, trong nhà nên để dành một khoản"]) }); else if (tm >= 0.6 && qc === "A_sinh_B") T.push({ w: tm, ai: "cha", ma: "chaSinhCon", t: `mạng ${ch.mang.ten} của {a} nuôi mạng ${KM.ten} của {k}` + (trai ? ", lại cùng hành với mẹ" + (bt.tien ? ", nền nhà nhờ vậy mà vững" : ", nhà yên mà làm ăn cũng được") : ", con gái nhờ đức cha, chỗ này quý") }); else if (tm >= 0.6 && qc === "B_sinh_A") T.push({ w: tm, ai: "cha", ma: "conSinhCha", t: `mạng ${KM.ten} của {k} nuôi mạng ${ch.mang.ten} của {a}, lại cùng hành với mẹ${bt.tien ? "" : ", nhà khá lên từ từ"}` }); else if (tm > 0.2) T.push({ w: 0.3, ai: "cả", ma: "cungMang", t: qc === "dong" ? `cả ba người cùng mạng ${KM.hanh}, trong nhà yên ổn` : `mạng của {k} cùng hành với mẹ nên mẹ con dễ gần`, n: `mạng của {k} cùng hành với mẹ, không khắc nhau` }); }
+    if (qc === "B_khac_A" && qm !== "B_khac_A" && tm >= 0.6) T.push({ w: tm, ai: "cả", ma: "conKhacChaMang", t: R("cg", [`mạng ${KM.ten} của {k} có khắc lại cha mà đỡ được cho mẹ, thế này lại tốt, {k} càng lớn nhà càng yên`, `về Thân Mạng, {k} khắc cha một chút mà thuận với mẹ, người trong nghề coi là thế tốt, về sau có hậu`]) });
+    /* Địa Chi */
+    const cc = { cha: c.dcC, me: c.dcM }, ten = { cha: "{a}", me: "{c}" }, tuoiCM = { cha: ch, me: vo };
+    const hop = ["cha", "me"].filter(p => cc[p].tamHop || cc[p].nhiHop);
+    if (hop.length === 2) T.push({ w: 1.6, ai: "cả", ma: "chiHop2", t: `tuổi ${con.chi.ten} của {k} hợp cả cha lẫn mẹ, ` + ["cha", "me"].map(p => `${tuoiCM[p].chi.ten} của ${ten[p]} là ${cc[p].tamHop ? "Tam Hợp" : "Nhị Hợp"}`).join(", ") });
+    else hop.forEach(p => T.push({ w: 1.2, ai: p, ma: "chiHop", t: `${con.chi.ten} với ${tuoiCM[p].chi.ten} ${cc[p].tamHop ? "cùng nhóm Tam Hợp" : "là cặp Nhị Hợp"}, ` + R("ch" + p, p === "cha" ? ["cha nói thì {k} dễ nghe", "hai cha con dễ gần nhau"] : [tuoi >= 25 ? "mẹ con dễ hiểu ý nhau" : "{k} quấn mẹ, mẹ nói là nghe", "mẹ con dễ hiểu ý nhau"]), n: `${con.chi.ten} với ${tuoiCM[p].chi.ten} ${cc[p].tamHop ? "cùng nhóm Tam Hợp" : "là cặp Nhị Hợp"}, ${p === "cha" ? "hai cha con" : "mẹ con"} có trái ý nhau rồi cũng mau làm lành` }));
+    ["cha", "me"].forEach(p => { const o = cc[p], n = ten[p], z = tuoiCM[p].chi.ten, v = p === "cha" ? "cha" : "mẹ";
+      if (o.xung) D.push({ w: p === "me" ? 1.1 : 0.7, ai: p, ma: "chiXung", t: `${z} của ${n} gặp ${con.chi.ten} của {k} là xung, ` + (be ? `sau này {k} hay có ý ngược với ${v}` : R("cx" + p, [`{k} hay có ý ngược với ${v}`, `một chuyện mà ${v} nghĩ một đằng, {k} nghĩ một nẻo`])) });
+      if (o.haiL) D.push({ w: p === "me" ? 0.9 : 0.55, ai: p, ma: "chiHai", t: `${z} với ${con.chi.ten} phạm Lục Hại, ` + R("chh" + p, [`${v} con giận nhau hay để trong bụng`, `giữa {k} với ${v} hay có chuyện buồn mà không ai nói ra`]) });
+      if (o.tuyet) D.push({ w: p === "me" ? 0.9 : 0.55, ai: p, ma: "chiTuyet", t: `${z} với ${con.chi.ten} phạm Tứ Tuyệt, ` + (tuoi >= 25 ? `${v} con thương nhau mà hay ở xa, ít tâm sự` : `sau này {k} dễ đi học, đi làm xa ${v}, thương mà ít tâm sự`) });
+      if (o.trung) D.push({ w: 0.35, ai: p, ma: "chiTrung", t: `{k} cùng tuổi ${con.chi.ten} với ${v}, tính ${tuoi <= 12 ? "lớn lên" : ""} hơi bướng, dạy phải nhẹ` });
+    });
+    const quanHeXau = ["conKhacCha", "chaKhacCon", "canKhacMe", "meKhacCan", "conKhacMe", "meKhacCon", "chiXung", "chiHai", "chiTuyet", "chiTrung"];
+    T.forEach(z => { if (z.n && D.some(d => (d.ai === z.ai || (z.ma === "cungMang" && d.ai === "me")) && quanHeXau.indexOf(d.ma) >= 0)) z.t = z.n; });
+    if (D.some(d => d.ai === "me" && quanHeXau.indexOf(d.ma) >= 0)) T.forEach(z => { z.t = z.t.replace(/, mẹ con thuận mà chuyện làm ăn trong nhà cũng thuận/, ", chuyện làm ăn trong nhà cũng thuận"); });
+    T.sort((p, q) => q.w - p.w); D.sort((p, q) => q.w - p.w);
+    /* gộp các ý cùng nói một chuyện: con khắc mẹ ở cả Thiên Can lẫn Thân Mạng */
+    const gK = D.find(z => z.ma === "conKhacMe"), g2 = D.find(z => z.ma === "canKhacMe"), g3 = D.find(z => z.ma === "meKhacCan"), gM = D.find(z => z.ma === "meKhacCon");
+    const hau1 = R("hkm", [`Khắc vậy không phải {k} hư, chỉ là hai mẹ con khắc khẩu, mẹ càng nhắc thì con càng cãi.`, `Mẹ con thương nhau mà nói chuyện hay ngang nhau, câu trước câu sau là giận.`]), hau2 = be ? "Thân Mạng còn là chuyện tiền bạc, nên mấy năm này trong nhà dễ chi nhiều hơn thu, {ac} tính trước là được." : R("htien", ["Thân Mạng còn là chuyện tiền bạc, nên quãng sau khi sinh {k}, trong nhà dễ có lúc chi nhiều hơn thu. Cái đó do tuổi, {ac} đừng trách {k}.", "Có {k} rồi tiền bạc trong nhà cũng có lúc hụt hơn trước, chuyện đó do tuổi chứ không phải lỗi của ai."]);
+    const bo = z => { const i = D.indexOf(z); if (i >= 0) D.splice(i, 1); };
+    if (gK) { if (g2) { gK.t = `${hoa(g2.t)}, ${gK.t.replace(" khắc mạng", " lại khắc mạng")}`; bo(g2); } gK.sau = hau1 + " " + hau2; }
+    else if (g2) g2.sau = D.some(z => z !== g2 && z.ai === "me") ? "" : R("hcm", ["Chỗ này nhẹ thôi, {k} hay cãi mẹ mà không để bụng.", "Mẹ con hay trái ý chuyện nhỏ, không có gì nặng."]);
+    let coIch = 0; if (gM) { if (g3) { gM.t = `${hoa(g3.t)}, ${gM.t.replace(" khắc mạng", " cũng khắc mạng")}`; bo(g3); } gM.t += `, ${KHAC[vo.mang.hanh]}`; if (KM.ten === "Sa Trung Kim" && vo.mang.hanh === "Hỏa") { coIch = 1; gM.t = gM.t.replace(/, [^,]*$/, "") + ", mà vàng lẫn trong cát phải có lửa mới lọc ra được, nên khắc này lại có ích một phần"; } if (KM.ten === "Bình Địa Mộc" && vo.mang.hanh === "Kim") { coIch = 1; gM.t = gM.t.replace(/, [^,]*$/, "") + ", mà cây cỏ ngoài đồng cắt rồi lại mọc nên không nặng"; } gM.sau = coIch ? (tuoi >= 25 ? "Mẹ nghiêm mà {k} nên người, giờ {c} chỉ cần để {k} tự quyết." : "Mẹ nghiêm một chút cũng tốt cho {k}, {c} chỉ cần đừng gạt ý {k} đi.") : tuoi >= 25 ? R("hmkL", ["Hồi nhỏ mẹ hay ép, giờ {k} lớn rồi, {c} để {k} tự quyết việc của mình thì hai bên đều nhẹ lòng.", "{C} thương mà hay nói át, {k} lớn rồi nên {c} nghe nhiều hơn dặn."]) : R("hmk", ["Mẹ hay ép, hay gạt ý của {k}, {c} để {k} nói hết đã. Chuyện làm ăn trong nhà cũng vất vả hơn một chút.", "{C} thương con mà hay nói át đi, {k} ít dám nói thật với mẹ. Kinh tế trong nhà từ lúc có {k} cũng phải tính kỹ hơn."]); if (be && !coIch) gM.sau = "Sau này {c} dễ ép {k} theo ý mình, nhớ để {k} được nói. Mấy năm này chuyện làm ăn trong nhà cũng vất vả hơn một chút."; }
+    else if (g3) g3.sau = R("g3s", ["Mẹ hơi nghiêm với {k}, nói nhẹ một chút thì {k} dễ nghe hơn.", "{C} hay nhắc {k} nhiều, bớt đi một câu là mẹ con vui."]);
+    D.sort((p, q) => q.w - p.w);
+    return { T, D };
+  }
+  function doanCon(c, r, X, R) {
+    const con = c.con, nam = X.nam, tuoi = nam - con.nam + 1, k = kCon(c, nam); X.k = k;
+    const n = nhanCon(c, r.ch, r.vo), ten = tenCon(c, r), goi = `${k} ${ten} ${con.ten}`, g = r.giaiDoan.find(z => z.con === con), d = g ? (g.verdict !== undefined ? g.verdict : g.diem) : 0, tt0 = LT.thucTeCon(r.ch, r.vo, con), qm0 = LT.quanHe(r.vo.mang.hanh, con.mang.hanh), qc0 = LT.quanHe(r.ch.mang.hanh, con.mang.hanh),
+      tienXuong = d <= -0.3 || !!tt0.aTC && tt0.aTC !== "" && (tt0.aTC === "con" || c.tcC.tong < 0) || /khac/.test(qm0) || (qm0 === "dong" && qc0 === "A_khac_B"), Y = yCon(c, r, X, R, { tien: tienXuong }), nhieu = r.conPT.length >= 3;
+    const maxT = c.laUt || !nhieu ? 3 : 2, maxD = c.laUt || !nhieu ? 3 : 2;
+    const giai = [];
+    if (c.hg.tc && c.hg.tc.ok) giai.push({ nua: !c.hg.tc.tt, t: `Thiên Can ${con.can.ten} của {k} đứng giữa nối ${r.ch.can.ten} của {a} với ${r.vo.can.ten} của {c}` });
+    if (c.hg.tm && c.hg.tm.ok) giai.push({ nua: false, t: `mạng ${con.mang.hanh} của {k} đứng giữa nối ${r.ch.mang.hanh} của {a} với ${r.vo.mang.hanh} của {c}` });
+    const S = [], xauAi = Y.D.length ? Y.D[0].ai : "", totAi = Y.T.length ? Y.T[0].ai : "", nguoi = { cha: "cha", me: "mẹ" };
+    const loaiCon = { nuoi: `{K} là con nuôi nên hợp hay khắc đều nhẹ hơn con ruột.`, rieng_chong: `{K} là con riêng của {a}, nên hợp khắc với {c} nhẹ hơn mẹ ruột.`, rieng_vo: `{K} là con riêng của {c}, nên hợp khắc với {a} nhẹ hơn cha ruột.` }[con.loai] || "";
+    /* câu mở */
+    let mo;
+    const Dn = Y.D.filter(z => !z.nhe), motBen = Dn.length && Dn.every(z => z.ai === Dn[0].ai) && nguoi[Dn[0].ai] ? Dn[0].ai : "";
+    if (n === "tot" && !giai.length && Dn.length) mo = motBen ? R("moC0", [`${hoa(goi)} hợp ${motBen === "cha" ? "mẹ" : "cha"} nhất, với ${nguoi[motBen]} thì phải nhẹ lời.`, `${hoa(goi)} tốt cho nhà, chỉ hay trái ý ${nguoi[motBen]}.`]) : `${hoa(goi)} tốt cho nhà, có vài chỗ nhỏ phải để ý.`;
+    else if (n === "tot" && !giai.length && (Y.D.length || Y.T.slice(0, maxT).some(z => /được một nửa|có khắc/.test(z.t)))) mo = R("moC00", [`${hoa(goi)} hợp cha mẹ, chỉ có một chỗ nhỏ chưa trọn.`, `${hoa(goi)} tốt cho nhà, được nhiều hơn mất.`]);
+    else if (n === "tot") mo = giai.length ? R("moC1", [`${hoa(goi)} là người đỡ cho cả nhà.`, `Nhà này được ${goi}.`]) : R("moC2", [`${hoa(goi)} hợp cha mẹ.`, `${hoa(goi)} thì thuận, {ac} yên tâm.`, `Có ${goi} là nhà được nhờ.`]);
+    else if (n === "xau") mo = xauAi === "me" && Y.T.some(z => z.ai === "cha") && !Y.D.some(z => z.ai === "cha" && z.w >= 0.5) ? R("moC3", [`${hoa(goi)} hợp cha hơn hợp mẹ, với mẹ thì khó.`, `${hoa(goi)} là chỗ phải để ý, nhất là với mẹ.`]) : xauAi === "cha" && Y.T.some(z => z.ai === "me") && !Y.D.some(z => z.ai === "me" && z.w >= 0.5) ? R("moC4", [`${hoa(goi)} gần mẹ hơn, với cha thì khó.`, `${hoa(goi)} là chỗ phải để ý, nhất là với cha.`]) : motBen && !Y.T.some(z => z.ai === motBen) ? `${hoa(goi)} là chỗ phải để ý, nhất là với ${nguoi[motBen]}.` : R("moC5", [`${hoa(goi)} ${Y.T.some(z => /thuận nhất|quấn mẹ|cha con dễ gần/.test(z.t)) ? "có chỗ khắc nặng" : "khắc với cha mẹ nhiều chỗ"}, ${tuoi >= 25 ? "nói với con phải nhẹ" : "phải thương mà dạy"}, không cứng được.`, `${hoa(goi)} là chỗ khó nhất trong nhà, nói ra để {ac} biết mà lựa.`]);
+    else if (Y.D.length && !Y.T.length) mo = R("moC9", [`${hoa(goi)} có chỗ phải để ý${nguoi[xauAi] && Y.D.every(z => z.ai === xauAi) ? ", nhất là với " + nguoi[xauAi] : ""}.`, `${hoa(goi)} hơi khó một chút${nguoi[xauAi] && Y.D.every(z => z.ai === xauAi) ? " với " + nguoi[xauAi] : ""}.`]);
+    else mo = Y.D.length && Y.T.length ? (xauAi !== totAi && nguoi[totAi] && nguoi[xauAi] && !Y.D.some(z => z.ai === totAi) && !Y.T.some(z => z.ai === xauAi || z.ai === "cả") ? R("moC6", [`${hoa(goi)} hợp ${nguoi[totAi]} hơn hợp ${nguoi[xauAi]}.`, `${hoa(goi)} với ${nguoi[totAi]} thì thuận, với ${nguoi[xauAi]} thì phải lựa lời.`]) : R("moC7", [`${hoa(goi)} có chỗ được, có chỗ phải để ý.`, `${hoa(goi)} nửa thuận nửa khó.`])) : R("moC8", [`${hoa(goi)} ở mức vừa${Y.T.slice(0, maxT).some(z => /được một nửa|có khắc/.test(z.t)) ? ", được chỗ này thì thiếu chỗ kia một chút" : giai.length ? " mà lại đỡ được cho cha mẹ" : ", không vướng gì nặng"}.`, `${hoa(goi)} thì bình thường, nuôi dạy như mọi đứa trẻ.`].map(t => tuoi > 18 ? t.replace(", nuôi dạy như mọi đứa trẻ", ", không có gì phải lo") : t));
+    S.push(mo);
+    if (c.laUt) S.push(r.conPT.length > 1 ? R("ut", ["Người xưa nói giàu con út, khó con út, xem tuổi gia đình thì con út nặng nhất.", "Con út nặng nhất trong tuổi gia đình, nhà khá hay khó nhìn vào con út nhiều.", "Tuổi gia đình thì con út là người quyết định nhiều nhất."]) : tuoi <= 25 ? R("ut1", ["Nhà mới có một {k} nên tuổi của {k} nặng nhất.", "Hiện nhà có một mình {k}, hợp khắc gì cũng nhìn vào {k}."]) : "Nhà có một người con nên hợp khắc đều nhìn vào con.");
+    /* thân đoạn: xấu trước nếu nhãn xấu */
+    const cau = (z, i) => hoa(z.t) + "." + (z.sau ? " " + z.sau : "");
+    const TT = Y.T.slice(0, n === "xau" ? 2 : maxT), DD = Y.D.filter((z, i) => i < maxD || z.ma === "conKhacCha" || z.ma === "conKhacMe");
+    const khoiT = TT.length ? TT.map(cau).join(" ") : "", khoiD = DD.map(cau).join(" ");
+    const giaiT = giai.length ? hoa(giai.map(z => z.t).join(", ")) + ", " + (r.vc.hgTC && r.vc.hgTM && giai.length === 1 ? `gỡ được ${giai[0].nua ? "một phần " : ""}chỗ khắc về ${/^Thiên Can/.test(giai[0].t) ? "Thiên Can" : "Thân Mạng"} của cha mẹ.` : giai.every(z => z.nua) ? R("gi1", ["gỡ được một phần chỗ khắc của cha mẹ.", "đỡ bớt chỗ khắc giữa hai vợ chồng."]) : R("gi2", ["chỗ khắc của cha mẹ nhờ vậy mà gỡ được.", "nên từ khi có {k}, vợ chồng bớt chọi nhau."])) : "";
+    if (n === "xau") { S.push(khoiD); if (giaiT) S.push("Bù lại, " + thuong(giaiT)); if (khoiT) S.push((giaiT ? "" : R("bl", ["Được cái ", "Bù lại, "])) + (giaiT ? khoiT : thuong(khoiT))); }
+    else { if (giaiT) S.push(giaiT); if (khoiT) S.push(khoiT); if (khoiD) S.push(khoiT || giaiT ? noiXau(khoiD, R) : khoiD); }
+    if (loaiCon) S.push(loaiCon);
+    if ((c.canhBao || []).some(w => /^Tương Thừa/.test(w))) S.push(R("tth", ["{K} còn nhỏ mà cha mẹ sinh cho mạnh quá, như củi nhỏ gặp lửa lớn, nên dễ ốm vặt, mấy năm đầu chăm kỹ một chút.", "Mấy năm đầu {k} dễ ốm vặt, vì mạng còn non mà được sinh nhiều quá, qua bảy tuổi thì khỏe dần."]));
+    /* nhà đổi ra sao từ lúc có con */
+    const ve = c.huong === "danh" ? "công danh" : "tiền bạc", dungSau = DD.some(z => ["conKhacMe", "meKhacCon", "conKhacCha", "chaKhacCon", "chaKhacMang"].indexOf(z.ma) >= 0 && !/có ích một phần|cắt rồi lại mọc/.test(z.t));
+    if (g) { const chua = tuoi <= 3;
+      if (d > 0.25 && dungSau && n !== "xau") S.push(R("gd0", ["Tuy vậy tính chung cả nhà, từ lúc có {k} vẫn là đi lên.", "Dù vậy xét cả nhà thì có {k} vẫn hơn trước."]));
+      else if (d > 1.2 && n !== "xau") S.push(R("gd1", [`Có {k} rồi chuyện làm ăn trong nhà đi lên, rõ nhất là về ${ve}.`, `Từ lúc có {k}, nhà ${chua ? "bắt đầu" : ""} lên hẳn một bậc, nghiêng về ${ve}.`]));
+      else if (d > 0.25 && n !== "xau") S.push(R("gd2", [`Có {k} rồi nhà khá hơn trước, nghiêng về ${ve}, lên từ từ chứ không nhanh.`, `Từ lúc có {k} nhà nhích lên từng chút, phần nhiều là về ${ve}.`]));
+      else if (d > 1.2) S.push("Tuổi {k} lại giúp cả nhà xếp thành thế đẹp trên Thiên bàn, nên xét chung thì nhà vẫn đi lên.");
+      else if (d <= -0.3 && !dungSau && DD.length) S.push(chua ? "Mấy năm này nhà mình vất vả hơn một chút, {ac} đừng làm gì quá sức." : "Mấy năm sau khi có {k}, nhà vất vả hơn trước một chút."); }
+    /* một lời dặn */
+    const ma = DD.map(z => z.ma), chaDuoc = c.dcC.tamHop || c.dcC.nhiHop || c.tcC.tong > 0.3, meDuoc = c.dcM.tamHop || c.dcM.nhiHop || c.tcM.tong > 0.3;
+    if (tuoi > 6) {
+      if (ma.includes("conKhacMe") || ma.includes("chiXung") && xauAi === "me") S.push(chaDuoc && !c.dcC.xung ? R("dan1", ["Chuyện nào khó nói, {c} để {a} nói với {k}.", "Có gì cần uốn nắn thì {a} đứng ra nói, {k} nghe {a} hơn."]) : R("dan2", ["{C} lựa lúc {k} vui hãy nói, nói một lần thôi.", "{C} bớt nhắc lại chuyện cũ, {k} sẽ chịu nghe hơn."]));
+      else if (c.dcC.xung || ma.includes("conKhacCha") || ma.includes("chaKhacCon")) S.push(meDuoc ? R("dan3", [tuoi >= 25 ? "{K} lớn rồi, {a} nghe {k} nói hết đã, chuyện khó thì nhờ {c} nói giúp." : "{A} nghe {k} nói hết rồi hãy dạy, chuyện khó thì nhờ {c} nói giúp.", "Hai cha con căng thì để {c} đứng giữa."]) : R("dan4", [tuoi >= 25 ? "{K} lớn rồi, {a} nghe {k} nói hết đã rồi hẵng góp ý." : "{A} nghe {k} nói hết rồi hãy dạy.", "{A} bớt nóng với {k}, nói chậm thì {k} chịu nghe."]));
+    }
+    return doan(thay(S.join(" "), X), `${con.nhan || ten}: ${so2(c.diem)}; Thiên Can cha ${so2(c.tcC.tong)}, mẹ ${so2(c.tcM.tong)}; Thân Mạng ${so2(c.tm.diem)}; Địa Chi ${so2(c.dcPart)}${giai.length ? "; có hóa giải" : ""}`);
+  }
+  const RIENG = () => LT.CAN_TEN.concat(LT.CHI_TEN || ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"], ["Thiên", "Địa", "Tam", "Nhị", "Lục", "Tứ", "Hậu"]);
+  const thuong = t => RIENG().indexOf(t.split(/[ ,]/)[0]) >= 0 ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  function noiXau(t, R) { return R("nx", ["Chỗ phải để ý là ", "Có điều ", "Có điều "]) + thuong(t); }
+  function theCuc(r, X, R) {
+    const cc = r.cc, t = [], tot = [], n = r.members.length;
+    if (n < 3) return null;
+    const chi = []; r.members.forEach(m => { if (chi.indexOf(m.chi.ten) < 0) chi.push(m.chi.ten); });
+    const ds = `${hoa(demChu(n))} người${chi.length < n ? "" : ""}, ${chi.length > 1 ? "các tuổi " + chi.join(", ") : "cùng tuổi " + chi[0]}`;
+    const lon = cc.doiXung.length && !cc.tot.some(z => /^Đối xứng nhỏ/.test(z));
+    if (cc.phiTien) tot.push("gọi là Phi tiễn xuyên vân, nhà chăm làm, nhờ sức mình mà nên");
+    else if (lon) tot.push(R("cc1", ["cân hai bên, gọi là Đối xứng toàn gia, cả công danh lẫn tiền bạc đều có đường đi lên", "thành thế Đối xứng toàn gia, nhà nào được thế này thì làm ăn hay đi thi cử đều dễ hơn người ta"]));
+    else if (cc.doiXung.length) tot.push("cân được ba cung, gọi là Đối xứng nhỏ, chưa phải thế lớn mà cũng giữ cho nhà yên");
+    else if (cc.tuThan) tot.push("tự cân một góc, gọi là Đối xứng tự thân, nhà ổn định, khá lên dần");
+    const them = [];
+    if (cc.tamHop.length) { const h = cc.tamHop[0], TTc = ({ "Thủy": [2, 3, 4], "Mộc": [5, 6, 7], "Hỏa": [8, 9, 10], "Kim": [11, 0, 1] })[h.hanh]; let y = X.nam; while (TTc.indexOf((y - 4) % 12) < 0) y++; let y2 = y; while (TTc.indexOf((y2 + 1 - 4) % 12) >= 0) y2++; them.push(`Nhà đủ bộ Tam Hợp ${h.chi.join(", ")}, lúc lên thì lên nhanh, mà gặp Tam Tai thì cả nhà cùng gặp một lượt. ${y === X.nam ? "Đợt này là" : "Đợt tới là"} ${y === y2 ? "năm " + y : "từ " + y + " tới " + y2}, mấy năm đó đừng làm gì quá lớn.`); }
+    if (cc.tuHoa.length) { const b = cc.tuHoa[0].ten; them.push(/Sinh/.test(b) ? "Bốn tuổi hợp thành bộ Tứ Sinh, làm ăn mau phát lúc đầu, về sau đi chậm mà no đủ." : /Vượng/.test(b) ? "Bốn tuổi hợp thành bộ Tứ Vượng, nhà lên mạnh ở tuổi trung niên, đủ ăn đủ mặc cả đời." : "Bốn tuổi hợp thành bộ Tứ Mộ, còn gọi là Tứ Phúc, lên chậm mà chắc, càng về sau càng vững."); }
+    if (cc.lienChau) { const l = "Liên châu trân bảo, các tuổi nối nhau đều, nhà sống yên ổn"; if (tot.length) tot.push("lại thành " + l); else tot.push("thành " + l); }
+    const xung = cc.xungCap.filter(x => x.moi), xungCM = xung.length;
+    if (!tot.length && !them.length) { const cap = capConCon(r, X); return cap ? doan(thay(cap, X), "Quan hệ Địa Chi giữa các con") : null; }
+    if (tot.length) t.push(`${ds}, xếp lên Thiên bàn thì ${tot.join(", ")}.`);
+    them.forEach(z => t.push(z));
+    if (xungCM && cc.tuHoa.length) t.push("Trong nhà có tuổi xung nhau, mà đủ bộ bốn thì cái xung đó lại hóa hay.");
+    else if (xungCM && lon) t.push(R("ccx", ["Cái xung giữa mấy tuổi trong nhà nằm gọn trong thế đó nên nhẹ đi nhiều.", "Có cặp tuổi xung nhau mà đứng trong thế này thì không còn nặng."]));
+    const cap = capConCon(r, X); if (cap && !lon && !cc.tuHoa.length) t.push(cap);
+    return doan(thay(hoa(t.join(" ")), X), `Cách cục ${so2(cc.diem)}`);
+  }
+  function capConCon(r, X) { // hai anh chị em xung, hại nhau
+    const L = [], P = r.conPT; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const o = LT.dcCap(P[i].con, P[j].con); if (o.xung || o.haiL) L.push(`${tenCon(P[i], r)} với ${tenCon(P[j], r)}`); }
+    if (!L.length) return ""; X.k = r.conPT.some(c => kCon(c, X.nam) === "con") ? "con" : "cháu";
+    return L.length === 1 ? `{K} ${L[0].replace(" với ", " với {k} ")} hay chọi nhau, {ac} đừng bênh hẳn bên nào.` : `Mấy anh chị em trong nhà có cặp hay chọi nhau (${L.join("; ")}), {ac} đừng so {k} này với {k} kia.`;
+  }
+  /* o = { nam, dung (khuyên dừng ở con út), qua (mẹ quá tuổi khuyến nghị) } */
+  function giaDinh(r, o) {
+    o = Object.assign({}, o, { qua: o.qua || gioiHan(r.vo, o.nam) > 42 });
+    const nam = o.nam, X = xung(r.ch, r.vo, nam), hat = `gd${r.members.map(m => m.nam + (m.gioi === "nu" ? "g" : "t")).join("-")}`, R = may(hat), out = []; X.nam = nam; X.dung = {}; X.k = "cháu";
+    const n = nhanNha(r), v = r.vc, B = khoiVC(r.ch, r.vo, v, X, R, true), coCC = r.cc.tot.length > 0;
+    /* chỗ phải để ý */
+    const cho = [], daGo = c => (v.hgTC ? r.conPT.some(z => z.hg.tc && z.hg.tc.ok) : true) && (v.hgTM ? r.conPT.some(z => z.hg.tm && z.hg.tm.ok) : true);
+    if ((v.hgTC || v.hgTM) && !daGo()) cho.push({ t: "chính hai vợ chồng", d: v.diem });
+    r.conPT.forEach(c => { const X2 = Object.assign({}, X, { dung: {} }), Y = yCon(c, r, X2, () => ""), k = kCon(c, nam), tot = nhanCon(c, r.ch, r.vo) === "tot", tong = Y.D.filter(z => !z.nhe).reduce((a, z) => a + z.w, 0), nang = Y.D.filter(z => !z.nhe && (tot ? z.ma === "chiXung" : z.w >= 0.55 || (tong >= 0.8 && z.w >= 0.5))); if (nang.length) { const ai = nang.map(z => z.ai).filter((z, i, a) => a.indexOf(z) === i); cho.push({ t: `${k} ${tenCon(c, r)} với ${ai.length > 1 || ai[0] === "cả" ? "cha mẹ" : ai[0] === "cha" ? "cha" : "mẹ"}`, d: c.diem }); } });
+    if (cho.length > 3) cho.sort((a, b) => a.d - b.d); cho.forEach((z, i) => { cho[i] = z.t; });
+    const nen = coCC ? R("nen1", ["Nhà này nền tốt", "Nhà mình có nền", "Nền của nhà này tốt"]) : n === "xau" ? R("nen2", ["Nhà này nền còn yếu", "Tuổi trong nhà khắc hơi nhiều"]) : n === "tot" ? R("nen3", ["Nhà này thuận", "Tuổi trong nhà hợp nhau"]) : R("nen4", ["Nhà này ở mức vừa", "Nhà này có hợp có khắc"]);
+    const mo = !cho.length ? (n === "tot" ? `${nen}, vài chỗ nhỏ bên dưới biết mà giữ là được.` : n === "xau" ? `${nen}, mà không phải không gỡ được, {ac} đọc kỹ từng chỗ bên dưới.` : `${nen}, giữ được hòa khí trong nhà là ổn.`) : cho.length <= 3 ? `${nen}, ${n === "xau" ? "phải để ý" : "cần để ý nhất là"} ${cho.length === 1 ? (n === "xau" ? "một chỗ: " : "") : demChu(cho.length) + " chỗ: "}${noi(cho, ", và ")}.` : `${nen}, có mấy chỗ phải để ý, nhiều nhất là ${noi(cho.slice(0, 2), ", và ")}.`;
+    const hai = !r.conPT.length;
+    out.push(doan(thay(hai ? moVC(v, X, R) : mo, X), `Tổng gia đạo ${so2(r.diem)}`));
+    /* vợ chồng: gọn trong một đoạn */
+    const V = xepVC(B.filter(b => b.ma !== "chi"), v), chi = B.find(b => b.ma === "chi"), nv = nhanVC(v);
+    const moV = v.cungTuoi || hai ? "" : nv === "tot" ? R("mv1", ["Vợ chồng {ac} hợp tuổi.", "Hai vợ chồng thì hợp nhau."]) : nv === "xau" ? R("mv2", ["Vợ chồng {ac} khắc nhau nhiều.", "Hai vợ chồng là chỗ khắc nặng."]) : R("mv3", ["Vợ chồng {ac} có chỗ hợp, có chỗ phải nhường.", "Hai vợ chồng thì vừa hợp vừa khắc."]);
+    const tv = V.map((b, i) => i ? b.t : b.t.replace(/^Chỗ nặng hơn là/, "Chỗ nặng là").replace(/^Còn /, "")), dai = tv.join(" ").length > 620;
+    if (dai) { out.push(doan(thay(`${moV} ${tv[0]}`, X), `Vợ chồng ${so2(v.diem)}; ${V[0].cc}`)); out.push(doan(thay(`${tv[1]} ${chi ? chi.t : ""}`, X), [V[1].cc, chi ? chi.cc : ""].filter(Boolean).join("; "))); }
+    else out.push(doan(thay(`${moV} ${tv.join(" ")} ${chi ? chi.t : ""}`, X), `Vợ chồng ${so2(v.diem)}; ${B.map(b => b.cc).join("; ")}`));
+    r.conPT.forEach(c => out.push(doanCon(c, r, X, R)));
+    X.k = r.conPT.length && r.conPT.every(c => kCon(c, nam) === "con") ? "con" : "cháu";
+    const cc = theCuc(r, X, R); if (cc) out.push(cc);
+    /* năm đang xem */
+    const vn = vanGon(r, nam, X, R); if (vn) out.push(vn);
+    /* việc nên làm */
+    const viec = [], utK = r.conPT.length ? kCon(r.conPT[r.conPT.length - 1], nam) : "cháu"; X.k = utK;
+    if (o.dung) viec.push(R("dung", [nhanCon(r.conPT[r.conPT.length - 1], r.ch, r.vo) !== "tot" ? "Còn chuyện con cái, nhà mình vậy là đủ, tôi khuyên dừng ở {k} út, sinh thêm dễ làm lệch cái thế đang có." : "Còn chuyện con cái, nhà mình đủ {k} hợp tuổi rồi, tôi khuyên dừng ở {k} út, sinh thêm dễ làm hỏng cái thế đang có.", "Con cái thì vậy là đẹp, tôi khuyên dừng ở {k} út. Thêm một tuổi nữa vào, cái thế này dễ lệch."]));
+    else if (!o.qua) {
+      const can = []; if (v.hgTC && !r.conPT.some(z => z.hg.tc && z.hg.tc.ok)) can.push(`có Thiên Can ${CAN_CUA(v.hgTC).join(" hoặc ")}`); if (v.hgTM && !r.conPT.some(z => z.hg.tm && z.hg.tm.ok)) can.push(`mạng ${v.hgTM}`);
+      const conLai = v.hgTC && v.hgTM && can.length === 1 ? `chỗ khắc về ${/Thiên Can/.test(can[0]) ? "Thiên Can" : "Thân Mạng"} của hai vợ chồng` : "chỗ khắc của hai vợ chồng";
+      if (can.length) viec.push(R("them", [`{Ac} có định sinh thêm thì chọn cháu ${can.join(", hoặc ")}, cháu đó sẽ gỡ ${conLai}.`, `${hoa(conLai)} còn chờ một cháu ${can.join(", hoặc ")}. {Ac} muốn sinh thêm thì nhắm tuổi đó.`]));
+      else if (!coCC) viec.push(R("them2", ["{Ac} còn muốn sinh thêm thì chọn năm cho khéo, thêm một tuổi hợp là cả nhà thành thế đẹp.", "Các tuổi trong nhà chưa xếp thành thế gì, muốn có thêm cháu thì nên coi năm trước."]));
+    }
+    if (v.hgTM && !r.conPT.some(z => z.hg.tm && z.hg.tm.ok)) viec.push(R("vat", [`Trong nhà để thêm đồ hành ${v.hgTM}, như ${VAT[v.hgTM]}, cũng đỡ được phần nào cho hai vợ chồng.`, `Trước mắt trong nhà nên có ${VAT[v.hgTM]}, là đồ hành ${v.hgTM}, đứng giữa cho vợ chồng bớt khắc.`]));
+    const kv = khuyenVC(v, X, R); if (kv && nv !== "tot") viec.push(kv);
+    if (!viec.length) viec.push(n === "tot" ? R("vt", ["Nhà đang thuận, {ac} cứ giữ nếp như vậy.", "Vậy là đẹp rồi, giữ được hòa khí trong nhà là nhà còn lên."]) : cho.length ? R("vv", ["Mấy chỗ khắc ở trên không có gì phải sợ, vợ chồng nhường nhau, thương con mà dạy thì qua hết.", "{Ac} biết chỗ nào khó thì nhẹ tay ở chỗ đó, nhà sẽ êm."]) : R("vv0", ["{Ac} giữ hòa khí trong nhà, việc gì cũng nói với nhau một tiếng là ổn.", "Nhà yên là nhờ người trong nhà chịu nói chuyện với nhau, {ac} giữ nếp đó."]));
+    out.push(doan(thay(viec.join(" ") + " " + R("mpg", cho.length || coKhac(v) ? TUOI_MOT_PHAN : TUOI_MOT_PHAN_YEN), X), "Phần Nên làm của phiếu"));
+    return motLan(out);
+  }
+
+  /* ═════ 3. VẬN HẠN ═════ */
+  /* Tính chất 9 sao theo bảng của Thầy, tách theo từng mặt để gộp với Thiên Can và Thân Mạng. d: mặt; x: 1 xấu, 0 tốt. [nam, nữ] */
+  const SAO = {
+    "La Hầu": [[["loi", 1, "dễ dính miệng tiếng, tranh cãi, giấy tờ"], ["suc", 1, "trong người cũng dễ mệt"]], [["loi", 1, "có chút miệng tiếng, với phụ nữ thì nhẹ"]]],
+    "Thổ Tú": [[["loi", 1, "hay có người nói ra nói vào"], ["khac", 1, "đi xa không thuận, trong nhà dễ buồn"]], [["tinh", 1, "dễ buồn chuyện tình cảm, chuyện nhà"], ["loi", 1, "coi chừng người nói sau lưng"]]],
+    "Thủy Diệu": [[["tinh", 1, "có lộc nhỏ mà hay buồn chuyện tình cảm"], ["loi", 1, "giữ lời ăn tiếng nói, đi sông nước thì cẩn thận"]], [["tinh", 1, "có lộc nhỏ mà hay buồn chuyện nhà"], ["loi", 1, "giữ lời ăn tiếng nói, đi sông nước thì cẩn thận"]]],
+    "Thái Bạch": [[["tien", 1, "dễ hao tiền, có kẻ xấu bụng, kiêng màu trắng"]], [["tien", 1, "dễ hao tiền, ai làm chủ thì phải để ý hơn, kiêng màu trắng"]]],
+    "Thái Dương": [[["viec", 0, "được về công danh, tiền bạc"]], [["tien", 1, "đàn ông thì tốt, phụ nữ lại hao tiền"], ["suc", 1, "hao sức"]]],
+    "Vân Hớn": [[["loi", 1, "dễ nóng, dễ sinh chuyện miệng tiếng, giấy tờ"]], [["loi", 1, "dễ nóng, dễ sinh chuyện miệng tiếng"], ["suc", 1, "sức khỏe cũng để ý"]]],
+    "Kế Đô": [[["loi", 1, "có chuyện thị phi, với đàn ông thì nhẹ"]], [["loi", 1, "dễ gặp thị phi, buồn bực trong lòng"], ["viec", 1, "làm ăn vất vả hơn"]]],
+    "Thái Âm": [[["viec", 0, "được chuyện danh lợi, tốt nhất tháng 8, tháng 9 âm, tới tháng 11, 12 thì giữ lại"]], [["viec", 0, "danh lợi có được"], ["suc", 1, "sức khỏe phải để ý, nhất là tháng 11, 12 âm"]]],
+    "Mộc Đức": [[["khac", 0, "là sao tốt, trong nhà yên vui, hòa thuận"]], [["khac", 0, "là sao tốt, trong nhà yên vui, hòa thuận"]]]
+  };
+  const SAO_NHO = { // trẻ dưới 18 tuổi âm: cùng tính chất, nói theo chuyện của trẻ
+    "La Hầu": [[["loi", 1, "dễ dính chuyện cãi cọ với bạn"], ["suc", 1, "người cũng dễ mệt"]], [["loi", 1, "có chút miệng tiếng với bạn bè, con gái thì nhẹ"]]],
+    "Thổ Tú": [[["tinh", 1, "trong lòng dễ buồn, đi xa thì phải có người lớn"]], [["tinh", 1, "trong lòng dễ buồn, cha mẹ hỏi han nhiều hơn"]]],
+    "Thủy Diệu": [[["tinh", 1, "hay buồn vu vơ, giữ lời nói, đi sông nước thì phải có người lớn"]], [["tinh", 1, "hay buồn vu vơ, giữ lời nói, đi sông nước thì phải có người lớn"]]],
+    "Thái Bạch": [[["tien", 1, "hay hao mất đồ, kiêng màu trắng"]], [["tien", 1, "hay hao mất đồ, kiêng màu trắng"]]],
+    "Thái Dương": [[["khac", 0, "là sao tốt cho con trai"]], [["suc", 1, "con trai thì tốt, con gái dễ mệt, chăm kỹ một chút"]]],
+    "Vân Hớn": [[["loi", 1, "hay sinh chuyện miệng tiếng, cha mẹ nhắc {k} bớt nóng"]], [["loi", 1, "hay sinh chuyện miệng tiếng, cha mẹ nhắc {k} bớt nóng"]]],
+    "Kế Đô": [[["loi", 1, "có chuyện thị phi, con trai thì nhẹ"]], [["tinh", 1, "hay buồn trong lòng, cha mẹ hỏi han nhiều hơn"]]],
+    "Thái Âm": [[["khac", 0, "là sao tốt, nhất là tháng 8, tháng 9 âm"]], [["khac", 0, "là sao tốt"], ["suc", 1, "sức khỏe phải để ý, nhất là tháng 11, 12 âm"]]],
+    "Mộc Đức": [[["khac", 0, "là sao tốt, trong nhà yên vui"]], [["khac", 0, "là sao tốt, trong nhà yên vui"]]]
+  };
+  const hanCua = v => v.flags.filter(f => /Tam Tai|Thái Tuế|Xung/.test(f));
+  const mucV = d => d >= 0.6 ? "tot" : d > -0.6 ? "vua" : "xau";
+  const mucNguoi = v => { const k = mucV(v.diem); return k === "tot" && hanCua(v).length ? "vua" : k; };
+  function yNam(m, v, ky, S, R, nho, nhe) { // nhe: năm không ở mức cần thận trọng → nói nhẹ
+    // các ý của một người trong năm, xếp theo sức nặng
+    const w = m.gioi === "nu" ? [0.35, 0.40, 0.25] : [0.55, 0.30, 0.15], nu = m.gioi === "nu", L = [], kc = ky.can.ten, pc = m.can.ten, hopHT = LT.CAP_HT[kc] === pc;
+    const g = v.flags.map(f => /Tam Tai \(năm (\d)/.exec(f)).filter(Boolean)[0];
+    if (v.flags.includes("Xung Thái Tuế")) L.push({ w: 3, x: 1, t: nho ? `${S} tuổi ${m.chi.ten} gặp năm ${ky.chi.ten} là Xung Thái Tuế, dễ có chuyện thay đổi như đổi lớp, đổi chỗ ở, cha mẹ ở gần {k} nhiều hơn.` : R("xtt", [`${S} tuổi ${m.chi.ten} gặp năm ${ky.chi.ten} là Xung Thái Tuế, tuổi mình với tuổi của năm chọi nhau, nên hay có chuyện đổi ngoài ý mình.`, `${m.chi.ten} với ${ky.chi.ten} xung nhau, ${S} phạm Xung Thái Tuế. Năm này dễ có thay đổi, việc lớn đừng quyết vội.`]), c: "Xung Thái Tuế" });
+    if (v.flags.includes("Thái Tuế")) L.push({ w: 3, x: 1, t: nho ? `Năm ${ky.chi.ten} đúng năm tuổi của ${S}, phạm Thái Tuế, {k} dễ bướng, dễ giận, cha mẹ kiên nhẫn một chút.` : R("tt", [`Năm ${ky.chi.ten} đúng năm tuổi của ${S}, phạm Thái Tuế, việc gì cũng chậm lại một nhịp, đừng nóng.`, `${S} gặp năm tuổi, tức là Thái Tuế. Năm tuổi thì giữ hơn là tiến, ai rủ làm lớn cũng khoan đã.`]), c: "Thái Tuế" });
+    if (g) { const thu = +g[1], nang = nu ? thu >= 2 : thu <= 2; L.push({ w: 2.8, x: 1, t: nho ? `${S} gặp Tam Tai năm ${["", "đầu", "giữa", "cuối"][thu]}, ${nu ? "con gái thì hai năm sau của Tam Tai nặng hơn năm đầu" : "con trai thì hai năm đầu của Tam Tai nặng hơn năm cuối"}. ${nang ? "Nghe vậy cha mẹ đừng lo quá, chỉ là chăm {k} kỹ hơn." : "Năm này rơi vào quãng nhẹ."}` : R("tam", [`${S} ${thu === 1 ? "bước vào năm đầu của" : thu === 2 ? "đang ở năm giữa của" : "tới năm cuối của"} Tam Tai${nang ? (nu ? ", con gái, đàn bà thì hai năm sau nặng hơn năm đầu, nên năm này phải giữ" : ", đàn ông thì hai năm đầu nặng hơn, nên năm này phải giữ") : (nu ? ", phụ nữ thì năm đầu còn nhẹ" : ", đàn ông thì tới năm này đã nhẹ đi")}.`, `Năm này ${S} gặp Tam Tai, ${thu === 1 ? "mới là năm đầu" : thu === 2 ? "là năm giữa" : "là năm cuối"}${nang ? ", đúng quãng nặng, việc lớn nên để qua" : ", quãng này nhẹ hơn"}.`]), c: `Tam Tai ${thu}/3` }); }
+    const tc = v.tc * w[0], tm = v.tm * w[1], dc = v.dc * w[2];
+    const canChinh = nu || nho ? "" : R("cc", ["Đàn ông thì Thiên Can là chính, ", "Với đàn ông, xem Thiên Can trước: ", ""]);
+    let t = "", tr = 0; if (hopHT && /khac/.test(v.qTC)) tr = 1;
+    if (v.qTC === "A_khac_B") t = hopHT ? `năm ${kc} có khắc ${pc} của ${S}, mà hai Can này lại hợp nhau ở Hậu Thiên, nên việc lúc đầu vướng, sau gỡ được` : R("n1", [`năm ${kc} khắc thẳng vào ${pc} của ${S}, ${nho ? "học hành dễ có lúc chểnh mảng" : nhe ? "công việc có lúc vướng" : "công việc dễ gặp trở ngại"}`, `${kc} của năm khắc ${pc} của ${S}, ${nho ? "việc học phải kèm sát hơn" : nhe ? "có việc phải làm đi làm lại" : "làm gì cũng gặp người cản, việc cản"}`]);
+    else if (v.qTC === "B_khac_A") t = hopHT ? `${pc} của ${S} khắc lại ${kc} của năm, mà hai Can này hợp nhau ở Hậu Thiên, nên cực mà vẫn được việc` : R("n2", [`${pc} của ${S} khắc lại ${kc} của năm, ${nho ? "{k} hay bướng, dạy phải kiên nhẫn" : nhe ? "việc nào cũng phải bỏ công hơn một chút" : "việc gì cũng phải bỏ công gấp đôi mới xong"}`, nho ? `${pc} của ${S} khắc ${kc} của năm, {k} học được mà mau chán` : `${S} phải gồng với năm này, ${pc} khắc ${kc}, việc xong được mà cực`]);
+    else if (v.qTC === "B_sinh_A" && tc >= 0) { tr = 1; t = nho ? `${pc} của ${S} sinh cho ${kc} của năm, {k} chịu khó học là có kết quả` : R("n3b", [`${pc} của ${S} sinh cho ${kc} của năm, bỏ công ra trước rồi việc cũng chạy`, `${S} phải bỏ công cho năm này, ${pc} sinh cho ${kc}, cực một chút mà không uổng công`]); }
+    else if (v.qTC === "B_sinh_A") t = nho ? `${pc} của ${S} phải sinh cho ${kc} của năm, {k} học hành mau nản` : R("n3", [`${pc} của ${S} phải sinh cho ${kc} của năm, làm nhiều mà giữ lại ít`, `${pc} sinh ra cho ${kc}, ${S} hay phải lo việc của người khác`]);
+    else if (v.qTC === "A_sinh_B") t = tc >= 0 ? R("n4", [`năm ${kc} sinh cho ${pc} của ${S}, ${nho ? "việc học có người kèm, có tiến" : "công việc có người đỡ"}`, `${kc} của năm sinh cho ${pc}, ${S} ${nho ? "học hành dễ dạy hơn" : "làm việc dễ có người giúp"}`]) : `năm ${kc} có sinh cho ${pc} của ${S} mà về sau lại khắc, việc đầu năm trôi, sau dễ vướng`;
+    else t = tc >= 0 ? `Thiên Can của ${S} cùng hành với năm nên đứng vững` : `Thiên Can của ${S} cùng hành với năm mà về sau lại khắc, đừng thấy yên mà chủ quan`;
+    if (Math.abs(tc) >= 0.12) L.push({ w: Math.abs(tc) * (nu ? 1 : 1.2), x: tr ? 2 : tc < 0 ? 1 : 0, ma: "can", d: "viec", pol: tr ? 2 : tc < 0 ? 1 : 0, t: hoa(canChinh + t) + ".", c: `Thiên Can ${so2(tc)}` });
+    const KM = ky.mang, PM = m.mang; let u = "", ur = 0;
+    if (v.qTM === "A_khac_B") u = (PM.ten === "Sa Trung Kim" && KM.hanh === "Hỏa") ? `hành khí của năm là ${KM.ten}, ${S} mạng ${PM.ten}, lửa có nung mà vàng lẫn trong cát phải có lửa mới lọc ra được, nên mệt mà không nặng` : `hành khí của năm là ${KM.ten}, ${S} mạng ${PM.ten}, ${KHAC[KM.hanh]}, nên dễ mệt`;
+    else if (v.qTM === "B_khac_A") u = R("m2", [`${S} mạng ${PM.ten} khắc lại hành khí ${KM.hanh} của năm, ${nhe ? "hơi tốn sức" : "sức bỏ ra nhiều nên rất mệt"}`, `hành khí ${KM.hanh} của năm bị mạng ${PM.ten} của ${S} khắc, năm này phải giữ sức`]);
+    else if (v.qTM === "B_sinh_A" && tm >= 0) { ur = 1; u = R("m3b", [`${S} mạng ${PM.ten} nuôi hành khí ${KM.hanh} của năm, có hao sức mà không nặng`, `mạng ${PM.ten} của ${S} sinh cho hành khí ${KM.hanh} của năm, hơi mệt một chút`]); }
+    else if (v.qTM === "B_sinh_A") u = R("m3", [`${S} mạng ${PM.ten} phải nuôi hành khí ${KM.hanh} của năm nên dễ hao sức`, `mạng ${PM.ten} của ${S} đem sức cho năm, người dễ đuối`]);
+    else if (v.qTM === "A_sinh_B") u = R("m4", [`hành khí ${KM.hanh} của năm nuôi mạng ${PM.ten} của ${S}, ${nho ? "{k} khỏe" : "trong người có sức"}`, `${S} mạng ${PM.ten} được năm sinh cho, người khỏe`]);
+    else u = `${S} mạng ${PM.ten} gặp năm ${KM.hanh}, cùng hành nên có sức`;
+    if (Math.abs(tm) >= 0.12) L.push({ w: Math.abs(tm) * (nu ? 1.2 : 1), x: ur ? 2 : tm < 0 ? 1 : 0, ma: "mang", d: "suc", pol: ur ? 2 : tm < 0 ? 1 : 0, t: hoa(u) + ".", c: `hành khí ${so2(tm)}` });
+    if (v.flags.includes("Tam Hợp") || v.flags.includes("Nhị Hợp")) L.push({ w: 0.35 + Math.abs(dc), x: 0, t: `${m.chi.ten} với ${ky.chi.ten} ${v.flags.includes("Tam Hợp") ? "cùng nhóm Tam Hợp" : "là cặp Nhị Hợp"}, có người giúp.`, c: v.flags.includes("Tam Hợp") ? "Tam Hợp" : "Nhị Hợp" });
+    if (v.flags.includes("Lục Hại")) L.push({ w: 0.3 + Math.abs(dc), x: 1, t: `${m.chi.ten} với ${ky.chi.ten} phạm Lục Hại, ${nho ? "dễ giận hờn với bạn" : "dễ có chuyện buồn lòng với người quen"}.`, c: "Lục Hại" });
+    if (v.flags.includes("Tuyệt")) L.push({ w: 0.3 + Math.abs(dc), x: 1, t: `${m.chi.ten} với ${ky.chi.ten} phạm Tuyệt, ${nho ? "{k} hay giữ chuyện trong lòng, cha mẹ hỏi han thêm" : "có chuyện khó mà ít người chia sẻ được"}.`, c: "Tứ Tuyệt" });
+    L.sort((p, q) => q.w - p.w); return L;
+  }
+  /* Sao: phần nào cùng mặt mà ngược chiều với Thiên Can (việc) hoặc Thân Mạng (sức) thì gộp thành một ý, bỏ câu lẻ. Trả về { sao, bo: [mã ý đã gộp], gop: [câu gộp] } */
+  function saoYKien(m, v, ky, S, R, chon, k) {
+    if (!v.sao || !v.sao.ten) return { sao: "", bo: [], gop: [] };
+    const nho = v.tuoiAm < 18, ten = v.sao.ten, P = (nho ? SAO_NHO : SAO)[ten][m.gioi === "nu" ? 1 : 0], bo = [], gop = [], con = [];
+    P.forEach(p => {
+      const y = chon.find(z => z.d === p[0] && (z.pol !== 2 ? z.pol !== p[1] : p[0] === "viec" && p[1] === 1));
+      if (!y) { con.push(p); return; }
+      bo.push(y.ma);
+      const goc = y.ma === "can" ? (v.qTC === "dong" ? `Thiên Can của ${S} cùng hành với năm` : y.pol ? `${LT.quanHe(ky.can.hanh, m.can.hanh) === "A_khac_B" ? `năm ${ky.can.ten} khắc ${m.can.ten} của ${S}` : `${m.can.ten} của ${S} vướng với ${ky.can.ten} của năm`}` : `năm ${ky.can.ten} sinh cho ${m.can.ten} của ${S}`) : v.qTM === "dong" ? `${S} mạng ${m.mang.ten} cùng hành với năm` : `${S} mạng ${m.mang.ten} được năm sinh cho`;
+      if (y.pol === 2) { gop.push(/khac/.test(v.qTC) ? `${ky.can.ten} của năm với ${m.can.ten} của ${S} khắc mà lại hợp nên việc gỡ được, chỉ là gặp sao ${ten} thì cực hơn mọi năm.` : `${m.can.ten} của ${S} sinh cho ${ky.can.ten} của năm, phải bỏ công ra trước, lại gặp sao ${ten} nên việc có chạy cũng cực hơn mọi năm.`); return; }
+      if (p[0] === "suc") gop.push(R("gopS", [`${hoa(goc)} nên sức vẫn có, gặp sao ${ten} thì hao đi một phần, vừa đủ bù lại nhau, có mệt cũng không nặng.`, `Sao ${ten} hay làm người ta mệt, may ${goc} nên bù lại được, ${S} chỉ cần đừng thức khuya, đừng cố quá.`]));
+      else if (p[1] === 0) gop.push(R("gopV", [`Về công việc thì ${goc}, ${nhe0(k)}, may có sao ${ten} đỡ về danh với lộc nên vướng mà rồi cũng qua.`, `${hoa(goc)} thì việc hay vướng, mà ${S} được sao ${ten} chiếu, đỡ về công danh, nên chậm mà rồi cũng qua.`]));
+      else gop.push(`Về công việc thì ${goc}, có người đỡ, mà gặp sao ${ten} nên việc có xong cũng cực hơn mọi năm.`);
+    });
+    let c = ""; if (con.length) { const daNhac = gop.some(z => z.indexOf("sao " + ten) >= 0 || z.indexOf("Sao " + ten) >= 0), t1 = con.filter(p => p[1] === 0).map(p => p[2]).join(", "), t2 = con.filter(p => p[1] === 1).map(p => p[2]).join(", "), y = t1 && t2 ? `${t1}, mà ${t2}` : t1 || t2, tot = !t2;
+      c = daNhac ? `Sao này ${/^là sao/.test(y) ? y : /^đàn ông thì tốt/.test(y) ? "với phụ nữ còn dễ hao tiền" : "còn " + y}.` : tot && k === "xau" ? `Được cái có sao ${ten} chiếu, ${y}.` : !t1 && k === "tot" ? `Có điều gặp sao ${ten}, ${y}.` : R("sao", [`Sao ${ten} chiếu, ${y}.`, `Năm này ${S} gặp sao ${ten}, ${y}.`, `Thêm sao ${ten}, ${y}.`]); }
+    return { sao: c, bo, gop };
+  }
+  const nhe0 = k => k === "xau" ? "việc hay gặp trở ngại" : "việc có lúc vướng";
+  function thangCua(m, nam) { const ths = LT.cacThangAm(nam, 7), x = [], t = []; ths.forEach(z => { const v = LT.vanThang(m, nam, z.thang, m.gioi), ten = z.thang + (z.nhuan ? " nhuận" : ""); if (v.diem <= -0.6) x.push({ ten, d: v.diem, i: z.thang }); if (v.diem >= 0.6) t.push({ ten, d: v.diem, i: z.thang }); }); return { x, t }; }
+  function thangCau(T, S, R, nho) {
+    const o = [], ds = L => L.map(z => z.ten);
+    if (T.x.length) {
+      const xep = T.x.slice().sort((a, b) => a.d - b.d), theoThu = L => ds(L.slice().sort((a, b) => a.i - b.i));
+      if (T.x.length === 1) o.push(R("th1", [`Chỉ để ý tháng ${T.x[0].ten} âm.`, `Riêng tháng ${T.x[0].ten} âm thì giữ một chút.`]));
+      else if (T.x.length > 4) { const sau = xep[2]; o.push(`Hai tháng phải giữ nhất là tháng ${noi(theoThu(xep.slice(0, 2)), " với tháng ")} âm, sau đó là tháng ${sau.ten}.`); }
+      else o.push(nho ? `${hoa(S)} cần chăm kỹ ở các tháng ${noi(ds(T.x), ", ")} âm.` : R("thx", [`Các tháng ${noi(ds(T.x), ", ")} âm ${S} làm chậm lại một chút.`, `Tháng cần giữ là ${noi(ds(T.x), ", ")} âm.`]));
+    }
+    if (T.t.length > 4) { const hay = T.t.slice().sort((a, b) => b.d - a.d).slice(0, 3).sort((a, b) => a.i - b.i); o.push(`Tháng thuận thì nhiều, nhất là ${noi(ds(hay), " với ")} âm.`); }
+    else if (T.t.length) o.push(nho ? `Tháng ${noi(ds(T.t), ", ")} âm {k} khá hơn.` : R("tht", [`Tháng thuận là ${noi(ds(T.t), ", ")} âm, việc cần làm thì dồn vào đó.`, `Muốn làm gì thì chọn tháng ${noi(ds(T.t), ", ")} âm.`]));
+    return o.join(" ");
+  }
+  function dan(m, v, S, R, nho) {
+    if (mucNguoi(v) !== "xau") return "";
+    if (nho) return R("dn", [v.tm < 0 ? "Cha mẹ thấy {k} không khỏe thì cho đi khám sớm." : "Cha mẹ để ý chuyện học, chuyện bạn bè của {k} nhiều hơn một chút.", "{K} đi chơi, đi học xa thì người lớn để mắt tới."]);
+    const s = v.sao && v.sao.ten, L = [], gia = v.tuoiAm >= 65;
+    if (s === "Thái Bạch" || (s === "Thái Dương" && m.gioi === "nu")) L.push(`Tiền bạc ${S} đừng cho vay, đừng đứng tên giùm ai.`);
+    if (["La Hầu", "Vân Hớn", "Kế Đô", "Thổ Tú"].includes(s)) L.push(R("dm", [`Nghe ai nói gì ${S} hỏi lại cho rõ rồi hẵng tin.`, `Ai nói gì ${S} cũng bớt đáp lại một câu.`, `Giấy tờ gì ${S} cũng đọc kỹ rồi mới ký.`]));
+    if (v.tm < 0) L.push(gia ? "Thấy trong người không khỏe thì báo con cháu đưa đi khám sớm." : R("dk", [`${hoa(S)} bớt ôm việc, thấy trong người không khỏe thì đi khám sớm.`, `${hoa(S)} nhớ ngủ cho đủ, mệt thì nghỉ, đừng cố.`]));
+    return L.slice(0, 2).join(" ");
+  }
+  function doanNguoi(m, nam, S, R, o) {
+    o = o || {}; const ky = LT.tuoi(nam), v = LT.vanNam(m, nam, m.gioi), nho = v.tuoiAm < 18, k = mucNguoi(v), L = yNam(m, v, ky, S, R, nho, k !== "xau"), han = hanCua(v), out = [];
+    const mo = { xau: han.length ? "" : R("mnx", [`${hoa(S)} không phạm hạn lớn, mà năm này cũng không nhẹ.`, `${hoa(S)} thì năm này vất vả hơn mọi năm.`]), vua: R("mnv", [`${hoa(S)} thì năm này bình thường.`, `Năm này của ${S} ở mức vừa.`, `${hoa(S)} không có gì nặng.`]), tot: R("mnt", [`${hoa(S)} thì năm này thuận.`, `Năm này ${S} khá.`, `${hoa(S)} được năm đỡ.`]) }[k];
+    const hanL = L.filter(z => z.w >= 2.5), kh = L.filter(z => z.w < 2.5); let chon = kh.slice(0, o.gon ? 1 : 2);
+    /* cho khớp nhãn: năm xấu nêu lý do xấu, năm tốt nêu lý do tốt trước */
+    if (k === "xau" && !chon.some(z => z.x) && kh.some(z => z.x)) chon = [kh.find(z => z.x)].concat(chon).slice(0, 2);
+    if (k === "tot" && !chon.some(z => !z.x) && kh.some(z => !z.x)) chon = [kh.find(z => !z.x)].concat(chon).slice(0, 2);
+    const sy = o.gon ? { sao: "", bo: [], gop: [] } : saoYKien(m, v, ky, S, R, chon, k); chon = chon.filter(z => sy.bo.indexOf(z.ma) < 0);
+    const coX = chon.some(z => z.x === 1), coT = chon.some(z => z.x === 0) || sy.gop.length;
+    if (k === "vua" && !han.length && coX) { if (!o.mot) out.push(coT ? R("mnv2", [`Năm này của ${S} ở mức vừa, có chỗ đỡ, có chỗ phải giữ.`, `${hoa(S)} thì năm này nửa được nửa vướng.`]) : R("mnv3", [`Năm này của ${S} ở mức vừa, có vướng mà không nặng.`, `${hoa(S)} thì năm này hơi vất vả, chưa tới mức phải lo.`])); }
+    else if (mo && !(k === "vua" && han.length) && !o.mot) out.push(mo);
+    hanL.forEach(z => out.push(hoa(z.t)));
+    /* cùng chiều với nhãn nói trước, ý hai mặt nói giữa, ý ngược chiều nói sau với chữ nối */
+    const xauT = k === "xau" || (k === "vua" && (hanL.length || coX)), cung = chon.filter(z => z.x === (xauT ? 1 : 0)), giua = chon.filter(z => z.x === 2), trai = chon.filter(z => z.x === (xauT ? 0 : 1));
+    cung.concat(giua).forEach(z => out.push(z.t)); sy.gop.forEach(z => out.push(z));
+    if (trai.length) { const t = hoa(trai.map(z => z.t).join(" ").replace(/^(Đàn ông thì Thiên Can là chính, |Với đàn ông, xem Thiên Can trước: )/, "")); out.push(cung.length || giua.length || hanL.length || sy.gop.length ? (xauT ? "Được cái " : "Có điều ") + thuong(t) : t); }
+    if (k === "vua" && han.length && !trai.length && o.gon !== true) out.push(`Xét chung thì ${S} vẫn ở mức vừa, giữ được là qua.`);
+    if (sy.sao) out.push(sy.sao);
+    if (!o.gon) { const th = thangCau(thangCua(m, nam), S, R, nho); if (th) out.push(th); const d = dan(m, v, S, R, nho); if (d) out.push(d); }
+    /* nhắc tên đầy đủ một lần, sau đó gọi gọn */
+    let bai = out.join(" "); const kk = v.tuoiAm >= 30 ? "con" : "cháu"; bai = bai.replace(/\{k\}/g, kk).replace(/\{K\}/g, hoa(kk));
+    if (S.indexOf(" ") > 0) { let lan = 0; bai = bai.replace(new RegExp(S + "|" + hoa(S), "g"), z => lan++ ? (z === S ? kk : hoa(kk)) : z); }
+    return { t: bai, k, v, han, vuong: coX || sy.gop.length > 0, cc: `${so2(v.diem)}: ${L.map(z => z.c).join(", ")}${v.sao.ten ? ", sao " + v.sao.ten + " " + so2(v.sao.diem) : ""}` };
+  }
+  function goiNguoi(m, r, X) { return m.vai === "chong" ? X.a : m.vai === "vo" ? X.c : (() => { const c = r.cons.length, i = r.cons.indexOf(m), k = X.nam - m.nam + 1 >= 30 ? "con" : "cháu"; return c === 1 ? k + (m.gioi === "nu" ? " gái" : " trai") : `${k} ${m.gioi === "nu" ? "gái" : "trai"} ${i === c - 1 ? "út" : i === 0 ? "đầu" : "thứ " + ["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy"][i + 1]}`; })(); }
+  function vanGon(r, nam, X, R) { // một đoạn ngắn trong phiếu gia đình
+    const ds = r.members.map(m => ({ m, v: LT.vanNam(m, nam, m.gioi), S: goiNguoi(m, r, X) })), han = ds.filter(z => hanCua(z.v).length), xau = ds.filter(z => mucNguoi(z.v) === "xau"), ky = LT.tuoi(nam), t = [];
+    const tam = han.filter(z => z.v.flags.some(f => /^Tam Tai/.test(f))), tue = han.filter(z => z.v.flags.includes("Thái Tuế")), xung = han.filter(z => z.v.flags.includes("Xung Thái Tuế"));
+    if (tam.length) { const thu = tam.map(z => +/Tam Tai \(năm (\d)/.exec(z.v.flags.find(f => /^Tam Tai/.test(f)))[1])[0]; t.push(`${noi(tam.map(z => z.S))} ${tam.length > 1 ? "cùng " : ""}gặp Tam Tai năm thứ ${["", "nhất", "hai", "ba"][thu]}`); }
+    if (tue.length) t.push(`${noi(tue.map(z => z.S))} gặp năm tuổi, là Thái Tuế`);
+    if (xung.length) t.push(`${noi(xung.map(z => z.S))} phạm Xung Thái Tuế`);
+    const nang = ds.slice().sort((a, b) => a.v.diem - b.v.diem)[0];
+    let s;
+    if (t.length) s = `${R("vg0", ["Riêng năm", "Còn năm"])} ${ky.ten} này ${t.join(", ")}.` + (mucNguoi(nang.v) === "xau" ? ` Mệt nhất nhà là ${nang.S}.` : "") + " " + (han.every(z => z.v.tuoiAm < 18) ? "Năm này cha mẹ chăm {k} kỹ hơn một chút." : R("vg1", ["Việc lớn như xây nhà hay bỏ vốn thì khoan đã.", "Động thổ, bỏ tiền lớn thì để năm khác."]));
+    else if (xau.length) s = `Năm ${ky.ten} này trong nhà không ai phạm hạn lớn, chỉ có ${noi(xau.map(z => z.S))} hơi vất vả, nhớ giữ sức.`;
+    else { const tot = ds.filter(z => mucNguoi(z.v) === "tot"); s = `Năm ${ky.ten} này ${tot.length ? noi(tot.map(z => z.S)) + " thì thuận, " : ""}cả nhà không ai phạm hạn lớn, làm ăn như bình thường.`; }
+    X.k = "cháu"; return doan(thay(s, X), `Vận ${nam}: ${ds.map(z => `${z.S} ${so2(z.v.diem)}`).join(", ")}`);
+  }
+  /* thứ tự nói trong bài vận: vợ chồng ai nặng hơn nói trước, rồi tới các con */
+  function thuTuVan(r, nam) { const d = m => LT.vanNam(m, nam, m.gioi).diem; return r.members.filter(m => m.vai !== "con").sort((a, b) => d(a) - d(b)).concat(r.members.filter(m => m.vai === "con")); }
+  /* r: { members, ch, vo, cons }; o = { nam, mot (xem một người) } */
+  function vanHan(r, o) {
+    const nam = o.nam, ky = LT.tuoi(nam), X = o.mot ? null : xung(r.ch, r.vo, nam), out = [], R = may(`vh${nam}-${r.members.map(m => m.nam + (m.gioi || "")).join("-")}`);
+    const cuoiNam = ky.can.am ? R("cn1", [`${ky.ten} là năm Âm, càng về cuối năm càng rõ, qua nửa năm rồi cũng đừng chủ quan.`, `Năm Âm thì sức của năm dồn về cuối, mấy tháng cuối năm phải để ý hơn.`]) : R("cn2", [`${ky.ten} là năm Dương, mạnh ở đầu năm rồi giảm dần, qua được nửa năm là nhẹ hơn.`, `Năm Dương thì đầu năm rõ nhất, về cuối năm dịu đi.`]);
+    if (o.mot) {
+      const m = r.ch, t = nam - m.nam + 1, S = t < 18 ? "cháu" : t >= 65 ? (m.gioi === "nu" ? "bà" : "ông") : m.gioi === "nu" ? "chị" : "anh", d = doanNguoi(m, nam, S, R, { mot: 1 }), hs = d.k;
+      out.push(doan({ xau: `Năm ${ky.ten} ${S} nên giữ, chưa phải năm để làm lớn.`, vua: d.han.length ? `Năm ${ky.ten} ${S} có hạn mà không nặng, giữ kỹ là qua.` : d.vuong ? `Năm ${ky.ten} của ${S} ở mức vừa, có chỗ vướng mà không nặng.` : `Năm ${ky.ten} của ${S} bình thường, ${t < 18 ? "học hành sinh hoạt" : t >= 65 ? "sống" : "làm việc"} như mọi năm.`, tot: t < 18 ? `Năm ${ky.ten} của ${S} thuận.` : `Năm ${ky.ten} của ${S} thuận, việc gì tính rồi thì làm.` }[hs], `Điểm năm ${so2(d.v.diem)}`));
+      out.push(doan(d.t, d.cc));
+      const v1 = LT.vanNam(m, nam + 1, m.gioi), k1 = mucNguoi(v1), h1 = hanCua(v1);
+      out.push(doan(`${cuoiNam} ${t < 18 ? "" : hs === "xau" || d.han.length ? (k1 !== "xau" && !h1.length ? `Việc lớn như xây nhà, bỏ vốn, chờ được thì chờ sang ${nam + 1}, năm đó ${S} nhẹ hơn.` : `Việc lớn như xây nhà, bỏ vốn thì phải tính thật kỹ, vì sang ${nam + 1} ${S} vẫn chưa nhẹ.`) : hs === "tot" ? `Sang ${nam + 1} thì ${h1.length ? "có hạn" : k1 === "xau" ? "khó hơn" : "cũng còn được"}, nên việc gì tính được thì làm trong năm nay.`.replace("năm nay", "năm này") : ""}`, `Năm ${nam + 1}: ${so2(v1.diem)}${h1.length ? ", " + h1.join(", ") : ""}`));
+      return out;
+    }
+    X.nam = nam;
+    const ds = r.members.map(m => { const S = goiNguoi(m, r, X); return { m, S, d: doanNguoi(m, nam, S, R) }; });
+    const lon = ds.filter(z => z.m.vai !== "con"), con = ds.filter(z => z.m.vai === "con"), xau = ds.filter(z => z.d.k === "xau").sort((a, b) => a.d.v.diem - b.d.v.diem), tot = ds.filter(z => z.d.k === "tot");
+    const nhan = o.nhan; // "tot" | "vua" | "binh" | "xau"
+    let mo = { xau: R("mv", [`Năm ${ky.ten} nhà mình nên giữ, chưa phải năm để làm lớn.`, `Năm ${ky.ten} này phải đi chậm, nhà mình có người gặp năm nặng.`]), vua: R("mvv", [`Năm ${ky.ten} nhà mình làm được, mà phải giữ.`, `Năm ${ky.ten} không xấu cả nhà, chỉ có người phải để ý.`]), binh: `Năm ${ky.ten} nhà mình bình thường, làm ăn như mọi năm.`, tot: `Năm ${ky.ten} nhà mình thuận, việc gì tính rồi thì làm.` }[nhan] || "";
+    if (xau.length) mo += ` ${hoa(xau.length > 1 ? `nặng nhất là ${xau[0].S}, rồi tới ${noi(xau.slice(1).map(z => z.S))}` : `nặng nhất là ${xau[0].S}`)}` + (xau.length < ds.length && ds.length > 1 ? `, còn ${ds.length - xau.length === 1 ? ds.find(z => z.d.k !== "xau").S : "lại"} thì ${ds.filter(z => z.d.k !== "xau").every(z => z.d.k === "tot") ? "thuận" : "không nặng"}.` : ".");
+    else if (tot.length && nhan !== "tot") mo += ` ${hoa(noi(tot.map(z => z.S)))} thì khá.`;
+    out.push(doan(mo, `Từng người: ${ds.map(z => `${z.S} ${so2(z.d.v.diem)}`).join(", ")}`));
+    thuTuVan(r, nam).map(m => ds.find(z => z.m === m)).forEach(z => out.push(doan(z.d.t, `${z.S}: ${z.d.cc}`)));
+    /* câu chung */
+    const T = lon.map(z => thangCua(z.m, nam)), t = [], chung = T.length === 2 ? T[0].x.filter(p => T[1].x.some(q => q.ten === p.ten)).map(p => ({ ten: p.ten, i: p.i, d: p.d + T[1].x.find(q => q.ten === p.ten).d })).sort((a, b) => a.d - b.d) : [], thuanC = T.length === 2 ? T[0].t.filter(p => T[1].t.some(q => q.ten === p.ten)) : [];
+    if (chung.length) { const c2 = chung.slice(0, 2).sort((a, b) => a.i - b.i).map(z => z.ten); t.push(`Ngoài mấy tháng nặng riêng của từng người, tháng ${noi(c2, " với tháng ")} âm thì ${X.a} với ${X.c} cùng yếu một lượt, ${c2.length > 1 ? "hai tháng đó" : "tháng đó"} đừng ký kết, đừng động thổ.`); }
+    else if (thuanC.length) t.push(`Tháng ${noi(thuanC.map(z => z.ten), ", ")} âm hai vợ chồng cùng thuận, việc chung của nhà nên làm lúc đó.`);
+    const v2 = lon.map(z => ({ S: z.S, v: [nam + 1, nam + 2].map(y => LT.vanNam(z.m, y, z.m.gioi)) })), nhe = i => v2.every(z => mucNguoi(z.v[i]) !== "xau" && !hanCua(z.v[i]).length);
+    if (nhan === "xau" || nhan === "vua") t.push(nhe(0) ? `Việc lớn chờ được thì chờ sang ${nam + 1}, năm đó ${X.a} với ${X.c} đều nhẹ hơn.` : nhe(1) ? `Việc lớn chờ được thì chờ tới ${nam + 2}, sang ${nam + 1} trong hai vợ chồng vẫn còn người vướng.` : `Việc lớn như xây nhà, bỏ vốn thì tính thật kỹ, hai năm tới trong nhà vẫn còn người vướng.`);
+    else if (nhan === "tot") t.push(nhe(0) ? "" : `Sang ${nam + 1} thì trong hai vợ chồng có người vướng, nên việc gì làm được trong năm này thì làm.`);
+    t.push(cuoiNam);
+    out.push(doan(t.join(" "), `Tháng cả hai cùng yếu: ${chung.map(z => z.ten).join(", ") || "không"}; ${nam + 1}: ${v2.map(z => so2(z.v[0].diem)).join(", ")}; ${nam + 2}: ${v2.map(z => so2(z.v[1].diem)).join(", ")}`));
+    return out;
+  }
+
+  /* ═════ 4. CHỌN NĂM SINH CON ═════ */
+  function namCau(L) { return noi(L.map(x => String(x.nam)), ", "); }
+  /* kq = LT.chonNamSinhCon(...); o = { nam, maxMe, ttCa: {năm: true}, dung } */
+  function chonNam(kq, o) {
+    const ch = kq.ch, vo = kq.vo, X = xung(ch, vo, o.nam), v = LT.phanTichVoChong(ch, vo), R = may(`cn${ch.nam}-${vo.nam}-${kq.cons.map(c => c.nam).join("-")}`), out = [], maxMe = o.maxMe || 42, ttCa = o.ttCa || {};
+    X.k = "cháu"; const them = kq.cons.length > 0, vua = x => x.tuoiMe <= maxMe, theo = (a, b) => a.nam - b.nam;
+    const b1 = kq.ds.filter(x => x.bac === 1 && vua(x)).sort(theo), b2 = kq.ds.filter(x => x.bac === 2 && vua(x)).sort(theo), b3 = kq.ds.filter(x => x.bac === 3 && vua(x)).sort(theo);
+    const okM = x => v.hgTM && x.tuoi.mang.hanh === v.hgTM, okC = x => v.hgTC && (x.tuoi.can.hanh === v.hgTC || x.tuoi.can.ht === v.hgTC), key = v.hgTM ? okM : v.hgTC ? okC : () => false;
+    const gioiT = x => x.hopCa2 ? "trai hay gái đều hợp" : x.gioiHopHon === "nam" ? "hợp con trai hơn con gái" : "hợp con gái hơn con trai";
+    const canL = [v.hgTC ? `Thiên Can ${CAN_CUA(v.hgTC).join(" hoặc ")}` : "", v.hgTM ? `mạng ${v.hgTM}` : ""].filter(Boolean);
+    if (o.dung) out.push(doan(thay(R("cnD", ["Con cái của {ac} vậy là đẹp rồi, tôi khuyên dừng ở {k} út. Sinh thêm dễ làm lệch cái thế đang có, mà cũng không có năm nào tốt hơn.", "Tôi khuyên {ac} dừng ở đây. " + (LT.phanTichCon && kq.cons.length && nhanCon(LT.phanTichCon(ch, vo, kq.cons[kq.cons.length - 1], true, o.nam), ch, vo) === "tot" ? "{K} út đang hợp cha mẹ, thêm một tuổi nữa chưa chắc hơn." : "Thế trong nhà đang giữ được, thêm một tuổi nữa chưa chắc hơn.")]) + (b1.length + b2.length ? " Bảng năm vẫn để đó cho {ac} coi." : ""), X), "Khuyên dừng ở con út"));
+    if (!b1.length && !b2.length && !kq.ds.some(vua)) out.push(doan(thay(`Năm ${kq.ds[0].nam} {c} đã ${kq.ds[0].tuoiMe} tuổi âm, qua tuổi sinh con rồi, tôi không khuyên nữa. {Ac} vẫn muốn sinh thì hỏi bác sĩ trước, còn bảng năm để đó cho {ac} coi tuổi nào hợp hơn.`, X), `Ngoài ${maxMe} tuổi âm`));
+    else if (!b1.length && !b2.length) { if (!o.dung) out.push(doan(thay(`Trong ${demChu(kq.ds.length)} năm tới tôi chưa thấy năm nào thật được${kq.ds.some(x => !vua(x)) ? " trong lúc {c} còn tuổi nên sinh" : ""}. {Ac} đừng vội, mà cũng đừng buồn. Có {k} vào năm nào thì {k} vẫn là lộc của nhà.`, X), "Không có năm Nên chọn, Tạm ổn trong tuổi khuyến nghị")); }
+    else if (!o.dung) {
+      const uu = b1.filter(key), chinh = uu.length ? uu[0] : b1[0] || b2[0];
+      const laTam = chinh.bac === 2, y = chinh.nam;
+      out.push(doan(thay(laTam ? `Mấy năm tới không có năm nào thật đẹp, đỡ nhất là năm ${y}, ${chinh.tuoi.ten}. Năm đó {c} ${chinh.tuoiMe} tuổi âm.` : R("cn0", [`${them ? "Muốn có thêm {k}" : "Muốn sinh {k}"} thì tôi chọn năm ${y}, ${chinh.tuoi.ten}. Năm đó {c} ${chinh.tuoiMe} tuổi âm.`, `Năm đẹp nhất cho {ac} là ${y}, ${chinh.tuoi.ten}, lúc đó {c} ${chinh.tuoiMe} tuổi âm.`]), X), `${y} ${["", "Nên chọn", "Tạm ổn"][chinh.bac]}, điểm ${so2(chinh.diemXH)}`));
+      const S = [];
+      if (canL.length) { const D = {}; S.push(v.hgTM && v.hgTC ? R("cnk", ["{Ac} khắc nhau cả Thiên Can lẫn Thân Mạng", "Vợ chồng khắc cả hai mặt"]) + (them ? ", mà {k} sinh sau là con út, nên tuổi {k} này quan trọng lắm." : ", nên tuổi con quan trọng lắm.") : `Vợ chồng khắc nhau ở ${v.hgTM ? "Thân Mạng" : "Thiên Can"}, nên trông vào tuổi con gỡ giùm.`);
+        if (v.hgTM) S.push(`{A} ${mgH(ch, D)}, {c} ${mgH(vo, D)}, ${KHAC[LT.quanHe(ch.mang.hanh, vo.mang.hanh) === "A_khac_B" ? ch.mang.hanh : vo.mang.hanh]}. Có một {k} mạng ${v.hgTM} đứng giữa thì đỡ hẳn.`); else S.push(`Thiên Can ${ch.can.ten} của {a} với ${vo.can.ten} của {c} đang chọi nhau, có một {k} Thiên Can ${CAN_CUA(v.hgTC).join(" hoặc ")} đứng giữa thì nối lại được.`);
+        const co = kq.cons.filter(c => (v.hgTM && c.mang.hanh === v.hgTM) || (!v.hgTM && okC({ tuoi: c }))); if (them) S.push(!uu.length && !co.length ? "" : co.length ? "Trong nhà đã có {k} làm được việc này rồi, nên lần này nhẹ gánh hơn." : kq.cons.length === 1 ? "{K} đầu chưa làm được việc này, nên trông vào {k} sau." : "Mấy {k} trước chưa làm được việc này, nên trông vào {k} sau.");
+        if (!uu.length && !co.length) S.push(v.hgTM && v.hgTC && okC(chinh) ? `Mấy năm được lại không có năm nào {k} mạng ${v.hgTM}, nên mình chọn năm {k} nối được Thiên Can cho cha mẹ.` : "Mấy năm được lại không có năm nào đúng như vậy, nên mình chọn năm {k} hợp cha hợp mẹ là được, còn chỗ khắc thì vợ chồng nhường nhau."); }
+      else S.push(v.cungTuoi ? "Vợ chồng cùng tuổi thì khá hay khó đều ở tuổi con, cho nên chọn năm phải kỹ." : them ? "Vợ chồng không khắc nhau nên không phải trông {k} gỡ, chỉ cần {k} hợp cha hợp mẹ là được. {K} sinh sau là con út nên cũng nặng nhất nhà." : "Vợ chồng không khắc nhau nên dễ chọn, chỉ cần {k} hợp cha hợp mẹ là được.");
+      out.push(doan(thay(S.join(" "), X), canL.length ? `Cần con ${canL.join(", ")}` : "Vợ chồng không cần hóa giải"));
+      const N = []; N.push(`Năm ${y} {k} mạng ${chinh.tuoi.mang.ten}${key(chinh) ? ", đúng cái nhà mình đang cần" : ""}, ${gioiT(chinh)}.`);
+      if (chinh.tuoiMe >= 40) N.push("Lúc đó {c} cũng ngoài bốn mươi rồi, nên hỏi bác sĩ trước cho yên tâm.");
+      const khac1 = b1.filter(x => x !== chinh);
+      if (khac1.length) { const cung = khac1.filter(key), le = khac1.filter(x => !key(x) && x.nam > y); if (cung.length) N.push(`${cung.length > 1 ? "Các năm" : "Năm"} ${namCau(cung)} cũng gỡ được cho cha mẹ, chỉ là lúc đó {c} đã ${cung.map(x => x.tuoiMe).join(", ")} tuổi âm.`); if (le.length) { const cc = v.hgTM && v.hgTC && le.every(okC); N.push(`${cung.length ? "Ngoài ra còn " : "Lỡ năm đó chưa có thì còn "}${namCau(le)}, ${cc ? `Thiên Can của {k} nối được ${ch.can.ten} của {a} với ${vo.can.ten} của {c}` : (le.length > 1 ? "mấy năm này" : "năm này") + " cũng nên chọn"}.`); } if (khac1.some(x => x.tuoiMe >= 39) && chinh.tuoiMe < 39) N.push("Để tới lúc {c} gần bốn mươi thì sức khỏe phải tính thêm."); }
+      const truoc = b1.concat(b2).filter(x => x.nam < y).sort(theo); if (truoc.length) N.push(`Muốn sớm hơn thì có ${namCau(truoc)}, ${truoc.every(x => x.bac === 1) ? "cũng nên chọn" + (!canL.length || !key(chinh) ? "" : v.hgTM && v.hgTC && truoc.every(okC) ? ", chỉ là gỡ được Thiên Can mà chưa gỡ được Thân Mạng" : ", chỉ là chưa gỡ được chỗ khắc của cha mẹ") : "năm tạm được, không bằng " + y}.`);
+      out.push(doan(thay(N.filter((z, i, a) => a.indexOf(z) === i).join(" "), X), `Nên chọn: ${b1.map(x => `${x.nam} (${so2(x.diemXH)})`).join(", ") || "không có"}`));
+    }
+    /* năm tránh, năm tạm */
+    const P = [], c3 = [], t3 = []; b3.forEach(x => { const l = x.nen.lyDo.filter(z => z.loai === "loai"); const cha = l.some(z => z.ma === "TC" && /Thiên Can con/.test(z.tt)), me = l.some(z => z.ma === "TM" && /Thân Mạng con/.test(z.txt)); if (cha) c3.push(x); else if (me) t3.push(x); });
+    if (c3.length || t3.length) { const gan = b3.filter(x => x.nam <= o.nam + 3); P.push(gan.length === 3 ? "Ba năm tới tôi không khuyên." : c3.length + t3.length === 1 ? (kq.ds.some(x => !vua(x)) ? "Trong lúc {c} còn tuổi nên sinh thì có một năm nên tránh." : "Có một năm nên tránh.") : kq.ds.some(x => !vua(x)) ? "Trong lúc {c} còn tuổi nên sinh thì có mấy năm nên tránh." : "Có mấy năm nên tránh.");
+      if (c3.length) P.push(`Năm ${namCau(c3)} Thiên Can của {k} khắc ${ch.can.ten} của {a}, con khắc cha ở Thiên Can là điều kỵ nhất, công việc của {a} dễ trục trặc.`);
+      if (t3.length) P.push(`Năm ${namCau(t3)} mạng của {k} khắc ${mg(vo)} của {c}, tiền bạc trong nhà dễ hụt.`);
+      if (c3.length + t3.length === 1) P.push("Lỡ có {k} vào năm đó cũng đừng buồn, con nào cũng là lộc, mình biết trước để tính cho chắc."); else P.push(R("cnl", ["{K} có đến vào mấy năm đó thì vẫn là lộc của nhà, {ac} cứ vui mà đón, chỉ là mấy năm đầu chi tiêu phải kỹ.", "Lỡ có {k} vào mấy năm đó cũng đừng buồn, con nào cũng là lộc, mình biết trước để tính cho chắc."])); }
+    const sauCung = b1.length && b2.length && b2.every(x => x.nam > b1[0].nam);
+    const b2c = b2.filter(x => !out.some(z => z.t.indexOf("Muốn sớm hơn") >= 0 && z.t.split("Muốn sớm hơn")[1].indexOf(String(x.nam)) >= 0) && !out.some(z => /đỡ nhất là năm/.test(z.t) && z.t.indexOf(String(x.nam)) >= 0));
+    if (b2c.length && !o.dung) P.push(`Năm ${namCau(b2c)} thì tạm được, nhà vất vả hơn một chút${sauCung ? ", nên để sau cùng" : ""}.`);
+    const tc = b1.concat(b2).filter(x => ttCa[x.nam]).map(x => x.nam).sort(); if (tc.length && !o.dung) P.push(`Riêng ${noi(tc.map(String), ", ")} cả nhà cùng gặp Tam Tai, có sinh thì đừng làm thêm việc lớn.`);
+    const qua = kq.ds.filter(x => !vua(x)); if (qua.length && kq.ds.some(vua) && !o.dung) P.push(`Từ ${qua[0].nam} {c} đã ngoài ${maxMe} tuổi âm, tôi không khuyên nữa, muốn sinh thì phải hỏi bác sĩ trước.`);
+    if (P.length) out.push(doan(thay(P.join(" "), X), `Tránh: ${b3.map(x => x.nam).join(", ") || "không"}; tạm ổn: ${b2.map(x => x.nam).join(", ") || "không"}. Câu "lộc của nhà" là lời thêm, không lấy từ bài tính`));
+    return out;
+  }
+
+  /* ═════ 5. CƯỚI HỎI ═════ */
+  function dayNam(L) { const o = []; let a = 0; for (let i = 1; i <= L.length; i++) if (i === L.length || L[i] !== L[i - 1] + 1) { o.push(i - a >= 3 ? `từ ${L[a]} tới ${L[i - 1]}` : L.slice(a, i).join(", ")); a = i; } return noi(o, ", rồi "); }
+  function cuoi(ch, vo, nam) {
+    const out = [], X = xung(ch, vo, nam); X.k = "cháu";
+    const R = may(`cu${ch ? ch.nam : 0}-${vo ? vo.nam : 0}`);
+    if (ch) { const D = [], T = []; for (let y = nam; y < nam + 6; y++) (LT.namCuoi(ch, "nam", y).duoc ? D : T).push(y); out.push(doan(thay(T.length === 0 ? `Chú rể tuổi ${ch.ten} thì sáu năm tới năm nào cưới cũng được, không vướng Tam Tai hay Thái Tuế.` : D.length ? `Con trai lấy vợ thì tránh Tam Tai với Thái Tuế. Chú rể tuổi ${ch.ten} ${D[0] === nam ? "cưới luôn năm " + nam + " cũng được" : "chờ tới " + D[0] + " hãy cưới"}${D.length > 1 ? ", sau đó còn " + dayNam(D.slice(1)) : ""}. Nên tránh ${dayNam(T).replace(/^từ/, "từ")}.` : `Chú rể tuổi ${ch.ten} mấy năm tới đều vướng hạn, phải chờ thêm.`, X), `Năm được: ${D.join(", ") || "không"}; phạm: ${T.join(", ") || "không"}`)); }
+    if (vo) { const tc = LT.thangCuoi(vo.chi.idx).sp; out.push(doan(`Con gái đi lấy chồng thì không kén năm, chỉ chọn tháng. Cô dâu tuổi ${vo.chi.ten} cưới tháng ${noi(tc.daiLoi.map(String), " hoặc tháng ")} âm là đẹp nhất, không kịp thì tháng ${noi(tc.tieuLoi.map(String), " hoặc tháng ")} cũng được.`, `Đại lợi ${tc.daiLoi.join(", ")}; Tiểu lợi ${tc.tieuLoi.join(", ")}`)); }
+    if (ch && vo) voChongNgan(ch, vo, nam).forEach(z => out.push(z));
+    return out;
+  }
+
+  /* ═════ 6. HỢP TÁC, LÀM ĂN ═════ */
+  /* a, b = { ten, m }: a là người chủ đạo; v = LT.phanTichVoChong(a.m, b.m) */
+  function hopTacCap(a, b, v) {
+    const A = a.ten, B = b.ten, R = may(`ht${a.m.nam}-${b.m.nam}`), out = [], x = a.m.can.ten, y = b.m.can.ten, tc = v.tc.ma, tm = v.tm.ma, ht = v.tc.ht.ma, dc = v.dc, p = a.m.chi.ten, q = b.m.chi.ten;
+    const tK = /KHAC/.test(tc), mK = /KHAC/.test(tm), n = nhanVC(v), cX = dc.xung || dc.haiL || dc.tuyet, nho = coKhac(v) || tc === "TC_VC_SINH_NGHICH" || tm === "TM_VC_SINH_NGHICH";
+    const quyen = nhan3((v.tc.diem + v.tc.ht.diem) / 2), vuong = [quyen === "xau" || (tK && quyen !== "tot") ? { k: "ai là người quyết", t: "vướng ở chỗ ai là người quyết" } : 0, nhan3(v.tm.diem) === "xau" ? { k: "tiền bạc chia ra sao", t: "tiền bạc mới là chỗ phải rõ ràng" } : 0, nhan3(dc.diem) === "xau" ? { k: "lúc trái ý thì theo ai", t: "chỉ là tính tình dễ chọi nhau" } : 0].filter(Boolean);
+    const mo = n === "tot" && nho ? R("h2", [`${A} với ${B} làm chung được lâu, vài chỗ nhỏ nói rõ trước là xong.`, `Hai tuổi này hợp làm ăn, chỉ có một hai chỗ phải thỏa thuận trước.`]) : n === "tot" ? R("h0", [`${A} với ${B} làm chung được, cứ yên tâm mà bàn việc lớn.`, `Hai tuổi này hợp làm ăn, ${B} theo ${A} là có đường đi lên.`]) : n === "xau" ? R("h1", [`${A} với ${B} khó làm chung lâu dài, có làm thì giấy tờ phải thật rõ.`, `Hai tuổi này làm chung dễ mệt, nên hợp tác từng việc, đừng góp hết vào một chỗ.`]) : vuong.length > 1 ? `${A} với ${B} làm chung được, mà ${noi(vuong.map(z => z.k), ", ")} đều phải nói rõ từ đầu.` : vuong.length ? `${A} với ${B} làm chung được, ${vuong[0].t}.` : nho ? `${A} với ${B} làm chung ở mức vừa, có chỗ được, có chỗ phải nói trước.` : `${A} với ${B} làm chung ở mức vừa, không vướng gì nặng.`;
+    out.push(doan(mo, `Điểm ${so2(v.diem)}`));
+    const TC = { TC_VC_SINH_THUAN: `Thiên Can ${x} của ${A} sinh cho ${y} của ${B}. ${A} dìu dắt, ${B} được tin dùng, có đất để làm, tiếng tăm chung cũng nhờ vậy mà lên.`, TC_VC_SINH_NGHICH: `Thiên Can ${y} của ${B} sinh cho ${x} của ${A}, tức là ${B} góp sức cho ${A} nhiều. ${A} nhớ ghi công, chia phần cho rõ, kẻo ${B} thấy mình gánh hết.`, TC_VC_KHAC_THUAN: `Thiên Can ${x} của ${A} khắc ${y} của ${B}. ${A} dễ quyết thay, ${B} nói mà ít được nghe, lâu ngày sẽ nản. ${A} giao hẳn một mảng cho ${B} tự lo thì đỡ.`, TC_VC_KHAC_NGHICH: `Thiên Can ${y} của ${B} khắc ${x} của ${A}. ${B} hay có ý riêng, dễ cãi lại, có lúc lấn quyền. Ai quyết việc gì phải ghi ra ngay từ đầu.`, TC_VC_BINH_THUAN: `Thiên Can cùng hành ${a.m.can.hanh}, vai trước vai sau rõ ràng, ${A} dẫn, ${B} theo, ít giành nhau.`, TC_VC_BINH_NGHICH: `Thiên Can cùng hành ${a.m.can.hanh}, mà ${B} có phần mạnh hơn, ${A} hay nhường. Việc nào ai quyết thì nói trước.`, TC_VC_BINH_DUONG: `Thiên Can cùng hành ${a.m.can.hanh}, cả hai đều cứng, cùng chí hướng mà ai cũng muốn đứng tên. Chia mảng mà làm thì hay hơn.`, TC_VC_BINH_AM: `Thiên Can cùng hành ${a.m.can.hanh}, hai người hòa nhã, ít cãi nhau, chỉ là việc lớn hay chần chừ. Nên hẹn ngày phải quyết.` }[tc] || "";
+    const tot = v.tc.diem > 0, HT = { HT_HOP: `Khắc vậy mà về lâu dài ${x} với ${y} lại hợp, làm càng lâu càng ăn ý.`, HT_TRUNG: "Về lâu dài hai bên vẫn cùng một nhịp.", HT_A_sinh_B: tot ? `Đường dài ${A} vẫn đỡ cho ${B}, làm lâu được.` : `Được cái về sau ${A} lại đỡ cho ${B}, qua lúc đầu là dễ hơn.`, HT_B_sinh_A: tot ? `Đường dài ${B} còn đỡ lại cho ${A}.` : `Được cái về sau ${B} lại đỡ cho ${A}, làm lâu thì bớt chọi.`, HT_A_khac_B: tot ? `Có điều về lâu dài ${A} dễ gạt ${B} ra, quyền lợi nên thỏa thuận sớm.` : `Về lâu dài ${A} vẫn dễ gạt ${B} ra, quyền lợi phải thỏa thuận sớm.`, HT_B_khac_A: tot ? `Có điều về lâu dài ${B} dễ không phục ${A}, lúc có lời lớn là lúc phải nói chuyện với nhau.` : `Về lâu dài ${B} vẫn không phục ${A}, tới lúc có lời lớn thì dễ bùng ra.` }[ht] || "";
+    if (tK && quyen === "tot") { const n2 = /NGHICH/.test(tc), P1 = n2 ? B : A, P2 = n2 ? A : B, u = n2 ? y : x, w = n2 ? x : y; out.push(doan(`Thiên Can ${u} của ${P1} khắc ${w} của ${P2}, nên lúc đầu ${P1} dễ quyết thay, ${P2} thấy mình ít được nghe. ${ht === "HT_HOP" ? `Nhưng về lâu dài ${x} với ${y} lại hợp` : "Nhưng về lâu dài hai bên lại đỡ cho nhau"}, qua được lúc đầu thì làm càng lâu càng ăn ý.`, `Thiên Can ${so2(v.tc.diem)}, Hậu Thiên ${so2(v.tc.ht.diem)}`)); }
+    else out.push(doan(`${TC} ${HT}`, `Thiên Can ${so2(v.tc.diem)}, Hậu Thiên ${so2(v.tc.ht.diem)}`));
+    const M = { TM_VC_SINH_THUAN: `Tiền bạc thì xem Thân Mạng. ${B} mạng ${b.m.mang.ten} sinh cho ${A} mạng ${a.m.mang.ten}, ${SINH[b.m.mang.hanh]}, ${B} đem lộc tới cho ${A}, làm chung dễ có lời.`, TM_VC_SINH_NGHICH: `Tiền bạc thì xem Thân Mạng. ${A} mạng ${a.m.mang.ten} sinh cho ${B} mạng ${b.m.mang.ten}, ${SINH[a.m.mang.hanh]}, tức là ${A} phải bỏ công bỏ vốn ra trước, lời tới chậm. Ai góp bao nhiêu nên ghi rõ.`, TM_VC_KHAC_THUAN: `Tiền bạc thì phải để ý. ${A} mạng ${a.m.mang.ten} khắc ${B} mạng ${b.m.mang.ten}, ${KHAC[a.m.mang.hanh]}, phần chia dễ nghiêng về ${A}, ${B} thấy thiệt là rút.`, TM_VC_KHAC_NGHICH: `Tiền bạc là chỗ phải giữ kỹ. ${B} mạng ${b.m.mang.ten} khắc ${A} mạng ${a.m.mang.ten}, ${KHAC[b.m.mang.hanh]}, ${A} dễ hao tiền vì ${B}. Sổ sách, giấy tờ phải rõ từng khoản.`, TM_VC_BINH_THUAN: `Thân Mạng cùng hành ${a.m.mang.hanh}, lời chia đều, ít tranh nhau tiền bạc.`, TM_VC_BINH_NGHICH: `Thân Mạng cùng hành ${a.m.mang.hanh}, mà ${B} dễ nắm phần tiền, ai giữ quỹ thì thống nhất trước.`, TM_VC_BINH_DUONG: `Thân Mạng cùng hành ${a.m.mang.hanh}, đều mạnh, dám làm lớn, mà cũng dễ giành phần lời.`, TM_VC_BINH_AM: `Thân Mạng cùng hành ${a.m.mang.hanh}, làm chắc mà chậm, đừng trông lời nhanh.`, TM_VC_CUNG_TUOI: `Hai người cùng tuổi, hiểu nhau, cùng nhịp, mà ngang vai nên dễ ganh, chia việc cho rõ là được.` }[tm] || "";
+    const C = dc.trung ? (a.m.idx60 === b.m.idx60 ? "" : `Cùng tuổi ${p}, tính giống nhau, dễ hiểu ý.`) : dc.tamHop ? `Tuổi ${p} với tuổi ${q} cùng nhóm Tam Hợp, dễ cùng chí hướng.` : dc.nhiHop ? `Tuổi ${p} với tuổi ${q} là Nhị Hợp, dễ tin nhau.` : dc.xung ? `Tuổi ${p} với tuổi ${q} xung nhau, bàn việc hay cãi. Cãi xong thì chốt bằng giấy, đừng để lửng.` : dc.haiL ? `Tuổi ${p} với tuổi ${q} phạm Lục Hại, dễ nghi nhau mà không nói. Có gì nói trước mặt, đừng nghe người thứ ba.` : dc.tuyet ? `Tuổi ${p} với tuổi ${q} phạm Tứ Tuyệt, mỗi người một hướng, ít trao đổi. Nên có ngày họp cố định.` : /khac/.test(dc.qhHanh) ? `Tính tình hay lệch nhau, mỗi người phải nhường một chút.` : /sinh/.test(dc.qhHanh) ? "Tính tình thì hòa." : "";
+    const vuongLV = tK || mK || /khac/.test(ht) || n === "xau";
+    out.push(doan(`${M} ${C && vuongLV && (dc.tamHop || dc.nhiHop || dc.trung || (/sinh/.test(dc.qhHanh || "") && !cX)) ? "Được cái " + thuong(C) : C && cX && v.tm.diem > 0 ? "Có điều " + thuong(C) : C}`, `Thân Mạng ${so2(v.tm.diem)}, Địa Chi ${so2(v.dc.diem)}`));
+    return out;
+  }
+
+  return { voChong, voChongNgan, giaDinh, vanHan, thuTuVan, doanNguoi, chonNam, cuoi, hopTacCap, nhanVC, nhanCon, nhanNha, may, xung, PHIEN_BAN: "1.0" };
+})();
+</script>
+<script>
 /* ═══════════════════ LUẬN GIA ĐÌNH · CHỌN NĂM SINH CON · VẬN HẠN ═══════════════════ */
 /* Năm âm lịch hiện tại (giờ Việt Nam) – trước Tết vẫn là năm cũ, giống bot */
 function homNayAm() { const n = new Date(Date.now() + 7 * 3600000); return LT.duongSangAm(n.getUTCDate(), n.getUTCMonth() + 1, n.getUTCFullYear(), 7); }
@@ -1896,10 +2535,10 @@ function locKhuyenNghi(r, namHT, kq) {
   });
   return { dung, qua, ds };
 }
-function renderLuan(r, namHT, kq) {
+function renderLuan(r, namHT, kq, chiVC) {
   let h = "";
   /* 1. Bản mệnh */
-  h += `<div class="card"><div class="card-title">👤 1. Bản mệnh các thành viên (Lạc Thư Hoa Giáp)</div><div class="member-cards">`;
+  h += `<div class="card"><div class="card-title">👤 <span class="chu-only">1. </span>Bản mệnh các thành viên (Lạc Thư Hoa Giáp)</div><div class="member-cards">`;
   r.members.forEach(m => {
     const cls = m.vai === "chong" ? "cha" : m.vai === "vo" ? "me" : "con";
     const role = m.vai === "chong" ? "Chồng (Cha)" : m.vai === "vo" ? "Vợ (Mẹ)" : m.nhan + nhanLoai(m.loai);
@@ -1909,10 +2548,13 @@ function renderLuan(r, namHT, kq) {
   });
   h += `</div></div>`;
   /* 2. Thiên bàn */
-  h += `<div class="card"><div class="card-title">🗺️ 2. Thiên bàn 12 Địa Chi</div>${veThienBan(r.members, r.cc)}`;
+  h += `<div class="card"><div class="card-title">🗺️ <span class="chu-only">2. </span>Thiên bàn 12 Địa Chi</div>${veThienBan(r.members, r.cc)}`;
+  if (r.members.length >= 3) h += `<div class="note khach-only" data-moi style="white-space:pre-line">${HT.loc(HT.capTomTat(r.cc, r.members.length))}</div><div class="chu-only">`;
   if (r.cc.tot.length || r.cc.xau.length) h += r.cc.tot.map(t => `<div class="good">✅ ${t}</div>`).join("") + r.cc.xau.map(t => `<div class="warn">⚠️ ${t}</div>`).join("");
   else h += `<div class="note">${r.members.length < 3 ? "Cách cục Địa Chi chỉ xét khi có tối thiểu 3 thành viên (Cha – Mẹ – Con)." : "Cấu trúc tuổi chưa vào cách cục đặc biệt."}</div>`;
+  if (r.members.length >= 3) h += `</div>`;
   h += `</div>`;
+  h += loiNha(r, namHT, kq, chiVC) + `<div class="chu-only">`;
   /* 3. Vợ chồng */
   const vc = r.vc;
   h += `<div class="card"><div class="card-title">💑 3. Vợ – Chồng ${badge(vc.diem)}</div>`;
@@ -1952,7 +2594,7 @@ function renderLuan(r, namHT, kq) {
   const kn = locKhuyenNghi(r, namHT, kq);
   kn.ds.forEach(k => h += `<div class="note">💡 ${k}</div>`);
   h += `<div class="good" style="text-align:center"><em>"Nam nữ yêu nhau cứ lấy!"</em>${kn.dung || kn.qua ? "" : " – điều quan trọng là chọn tuổi con để cân bằng Âm Dương."}</div></div>`;
-  return h;
+  return h + `</div>`;
 }
 function pairRow(lbl, nhan, d, luan, ds, ma) {
   return `<div class="pair-row"><div class="pair-head"><span class="pair-lbl">${lbl}</span>${badge(d)} ${nhan ? `<strong style="font-size:12px">${nhan}</strong>` : ""}<span class="score-only" style="font-size:10px;color:#999">${ma || ""}</span></div>
@@ -1992,10 +2634,10 @@ function renderChonNam(kq) {
   }
   const NHOM = { A: "tạo cách cục tốt", B: "trung tính", C: "tạo cách xấu" };
   let h = `<div class="card"><div class="card-title">🍼 Chọn năm sinh con (${kq.ds.length} năm tới)</div>
-  <div class="note score-only" style="font-size:12px"><strong>Quy trình:</strong> (0) <strong>điều kiện nền</strong> – Thiên Can của con không khắc cha (xét Tiên Thiên 60% + Hậu Thiên 40%) và Thân Mạng của con không khắc mẹ (con gái chịu tác động Thiên Can nhẹ hơn): con khắc cha/mẹ thì loại, cha/mẹ khắc con thì hạ xuống "Tạm ổn"; (1) xét Địa Chi toàn gia đình – nhóm <span class="grp grp-A">A</span> tạo cách cục tốt (đối xứng, Tam Hợp, Tứ hóa, Liên châu), <span class="grp grp-B">B</span> trung tính, <span class="grp grp-C">C</span> tạo cách xấu; (2) điểm cao xếp trước (Thiên Can cha–con, Thân Mạng mẹ–con, hóa giải). <strong>Con út (đứa sinh sau cùng) luôn phải là năm tương tác tốt nhất với cha mẹ.</strong> Bảng liệt kê <strong>mọi năm không bị loại</strong>, xếp từ cao xuống thấp, để cân nhắc cả tuổi của cha mẹ.</div><div class="note" style="font-size:12px">Bảng liệt kê mọi năm không bị loại, xếp từ cao xuống thấp (🟢 Nên chọn · 🟡 Tạm ổn · ⚪ Quá tuổi: mẹ trên ${TUOI_ME_MAX} tuổi âm · ⚠️ mẹ từ 39 tuổi âm). Bấm vào dòng để xem chi tiết từng năm.</div>`;
-  if (qua.length) h += `<div class="warn">⚠️ Từ năm ${Math.min(...kq.ds.filter(r => r.tuoiMe > TUOI_ME_MAX).map(r => r.nam))} mẹ đã trên ${TUOI_ME_MAX} tuổi âm: các năm này ghi <strong>Quá tuổi</strong>, xếp cuối bảng, chỉ để tham khảo về tuổi; nếu vẫn muốn sinh, anh/chị nên hỏi ý kiến bác sĩ.</div>`;
-  if (dung) h += `<div class="good">🛑 <strong>Nên dừng ở đây.</strong> Gia đình đã có ${kq.cons.length} con. Con út <strong>${ut.ut.ten} ${ut.ut.nam}</strong> đã tương tác tốt với cha mẹ (${BAC_NHAN[ut.nen.bac]}; cách cục toàn gia ${ut.nhom === "A" ? "tốt" : "không xấu"})<span class="score-only"> [điểm ${ut.diem.toFixed(2)} · nhóm ${ut.nhom}]</span>, và trong ${kq.ds.length} năm tới <strong>không có năm nào tốt hơn</strong> mà không phá cách cục hiện có. Sinh thêm có thể làm xáo trộn cách cục toàn gia. <em>Nếu vẫn muốn tham khảo, bảng bên dưới liệt kê các năm.</em></div>`;
-  else if (kq.khongCoNamDat) h += `<div class="warn">⚠️ <strong>Chưa có năm nào đạt trọn vẹn</strong> trong ${kq.ds.length} năm tới (đều vướng điều kiện nền). Dưới đây là các năm ít xấu nhất – cân nhắc thêm và đọc kỹ phần chưa đạt của từng năm.</div>`;
+  <div class="note score-only" style="font-size:12px"><strong>Quy trình:</strong> (0) <strong>điều kiện nền</strong> – Thiên Can của con không khắc cha (xét Tiên Thiên 60% + Hậu Thiên 40%) và Thân Mạng của con không khắc mẹ (con gái chịu tác động Thiên Can nhẹ hơn): con khắc cha/mẹ thì loại, cha/mẹ khắc con thì hạ xuống "Tạm ổn"; (1) xét Địa Chi toàn gia đình – nhóm <span class="grp grp-A">A</span> tạo cách cục tốt (đối xứng, Tam Hợp, Tứ hóa, Liên châu), <span class="grp grp-B">B</span> trung tính, <span class="grp grp-C">C</span> tạo cách xấu; (2) điểm cao xếp trước (Thiên Can cha–con, Thân Mạng mẹ–con, hóa giải). <strong>Con út (đứa sinh sau cùng) luôn phải là năm tương tác tốt nhất với cha mẹ.</strong> Bảng liệt kê <strong>mọi năm không bị loại</strong>, xếp từ cao xuống thấp, để cân nhắc cả tuổi của cha mẹ.</div><div class="note" style="font-size:12px">Bảng liệt kê mọi năm không bị loại, xếp từ cao xuống thấp (🟢 Nên chọn · 🟡 Tạm ổn · ⚪ Quá tuổi: mẹ trên ${TUOI_ME_MAX} tuổi âm · ⚠️ mẹ từ 39 tuổi âm). Bấm vào dòng để xem chi tiết từng năm.<span data-moi> Thứ hạng chỉ tính điểm tuổi con. Lời luận bên dưới xét thêm tuổi mẹ và chỗ cần gỡ của cha mẹ, nên năm được khuyên có thể không đứng đầu bảng.</span></div>`;
+  if (qua.length) h += `<div class="warn chu-only">⚠️ Từ năm ${Math.min(...kq.ds.filter(r => r.tuoiMe > TUOI_ME_MAX).map(r => r.nam))} mẹ đã trên ${TUOI_ME_MAX} tuổi âm: các năm này ghi <strong>Quá tuổi</strong>, xếp cuối bảng, chỉ để tham khảo về tuổi; nếu vẫn muốn sinh, anh/chị nên hỏi ý kiến bác sĩ.</div>`;
+  if (dung) h += `<div class="good chu-only">🛑 <strong>Nên dừng ở đây.</strong> Gia đình đã có ${kq.cons.length} con. Con út <strong>${ut.ut.ten} ${ut.ut.nam}</strong> đã tương tác tốt với cha mẹ (${BAC_NHAN[ut.nen.bac]}; cách cục toàn gia ${ut.nhom === "A" ? "tốt" : "không xấu"})<span class="score-only"> [điểm ${ut.diem.toFixed(2)} · nhóm ${ut.nhom}]</span>, và trong ${kq.ds.length} năm tới <strong>không có năm nào tốt hơn</strong> mà không phá cách cục hiện có. Sinh thêm có thể làm xáo trộn cách cục toàn gia. <em>Nếu vẫn muốn tham khảo, bảng bên dưới liệt kê các năm.</em></div>`;
+  else if (kq.khongCoNamDat) h += `<div class="warn chu-only">⚠️ <strong>Chưa có năm nào đạt trọn vẹn</strong> trong ${kq.ds.length} năm tới (đều vướng điều kiện nền). Dưới đây là các năm ít xấu nhất – cân nhắc thêm và đọc kỹ phần chưa đạt của từng năm.</div>`;
   h += `<div class="sub-title">${kq.khongCoNamDat ? "Các năm ít xấu nhất" : `Mọi năm không bị loại (${ds.length} năm)`} – xếp từ cao xuống thấp</div><div class="tbl-wrap tbl-fit"><table><tr><th>#</th><th>Năm</th><th>Can chi · Mạng</th><th>Tuổi V/C</th><th>Bậc</th><th class="score-only">Nhóm</th><th>Trai / Gái</th></tr>`;
   ds.forEach((r, i) => {
     const tn = r.theoGioi.nam, tg = r.theoGioi.nu;
@@ -2004,9 +2646,10 @@ function renderChonNam(kq) {
       <tr id="cn${i}" class="row-detail"><td colspan="7">${chiTietNam(r)}</td></tr>`;
   });
   h += `</table></div>`;
-  const gc = ghiChuNgan(ds); if (gc.length) h += `<div class="note" style="font-size:12.5px"><strong>Lưu ý:</strong><br>${gc.join("<br>")}</div>`;
+  const gc = ghiChuNgan(ds); if (gc.length) h += `<div class="note chu-only" style="font-size:12.5px"><strong>Lưu ý:</strong><br>${gc.join("<br>")}</div>`;
   if (kq.loai.length) h += `<div class="warn score-only">⛔ <strong>Loại – không đạt điều kiện nền:</strong><br>${kq.loai.map(r => `• <strong>${r.nam} ${r.tuoi.ten}</strong>: ${r.nen.lyDo.filter(l => l.loai === "loai").map(l => l.ma === "TC" ? "Thiên Can: " + l.tt.replace("Tiên Thiên (60%): ", "") + (l.toiKy ? " [tối kỵ]" : "") : "Thân Mạng: " + l.txt).join("; ")}${thucTeHtml(r.nen.thucTe)}`).join("<br>")}</div>`;
   if (kq.tranh.length) h += `<div class="warn score-only">⚠️ <strong>Cần cân nhắc thêm (cách cục xấu / điểm thấp):</strong> ${kq.tranh.map(r => `${r.nam} ${r.tuoi.ten}${(x => x.length ? " (" + x.join(", ") + ")" : "")(r.theoGioi[r.gioiHopHon].moiXau.concat(r.theoGioi[r.gioiHopHon].diem < 0 ? ["tương tác Can/Mạng với cha mẹ chưa tốt"] : []))}`).join(" · ")}</div>`;
+  h += `</div>${loiChonNam(kq)}<div class="card">`;
   if (kq.loTrinh && kq.loTrinh.length && !dung) {
     const ltQua = l => quaTuoi(l.bac1, l.tuoiMe1) || quaTuoi(l.bac2, l.tuoiMe2), lts = kq.loTrinh.filter(l => !ltQua(l)).concat(kq.loTrinh.filter(ltQua));
     h += `<div class="sub-title">🧭 Lộ trình sinh ${kq.cons.length ? "thêm " : ""}2 con – con út luôn là năm tốt nhất</div><div class="note" style="font-size:12px">Con đầu có thể chưa toàn diện nhưng nên sinh sớm, khi mẹ còn trẻ; con út sinh sau, đúng năm tốt và hợp độ tuổi của mẹ.</div><div class="tbl-wrap"><table><tr><th>#</th><th>Con đầu</th><th>Con út (tốt nhất)</th><th class="score-only">Cách cục tạo thành</th><th class="score-only">Điểm</th></tr>`;
@@ -2014,7 +2657,7 @@ function renderChonNam(kq) {
     h += `</table></div>`;
     if (lts.some(ltQua)) h += `<div class="note" style="font-size:12px">Phương án có năm mẹ trên ${TUOI_ME_MAX} tuổi âm chỉ để tham khảo về tuổi; nên hỏi ý kiến bác sĩ trước khi quyết định.</div>`;
   }
-  h += `<div class="note" style="font-size:12px">Đã chọn được năm thì bấm vào dòng của năm đó, chọn <strong>Tính tháng trai / gái</strong> để xem tháng thụ thai. Cha mẹ lớn tuổi hoặc không sinh được: có thể nhận con nuôi – "tác dụng nhất định" (Bài XI).</div></div>`;
+  h += `<div class="note" style="font-size:12px">Đã chọn được năm thì bấm vào dòng của năm đó, chọn <strong>Tính tháng trai / gái</strong> để xem tháng thụ thai. Cha mẹ lớn tuổi hoặc không sinh được: có thể nhận con nuôi<span class="chu-only"> – "tác dụng nhất định" (Bài XI)</span>.</div></div>` + ketChonNam(kq);
   return h;
 }
 function nenHtml(n, qua) {
@@ -2060,8 +2703,8 @@ function vanNamGiaDinh(r, y) {
 }
 function renderVanHan(r, namHT) {
   const rows = []; for (let y = namHT; y < namHT + 12; y++) rows.push(vanNamGiaDinh(r, y));
-  let h = `<div class="card"><div class="card-title">📊 Vận hạn gia đình 12 năm (Bài XII)</div>
-    <div class="note" style="font-size:12px">Thiên Can năm tương tác Thiên Can người (Nam chủ đạo); hành khí năm (nạp âm Lạc Thư) tương tác Thân Mạng; Địa Chi năm xét Thái Tuế, Xung, Tam Tai. Cha, mẹ, con út trọng số cao ("Âm thuận tùng Dương", "Giàu con út, khó con út").</div>
+  let h = theVanNam(r, namHT) + `<div class="card"><div class="card-title">📊 Vận hạn gia đình 12 năm<span class="chu-only"> (Bài XII)</span></div>
+    <div class="note khach-only" data-moi style="font-size:12px">Bấm vào từng năm để đọc lời luận của năm đó.</div><div class="note chu-only" style="font-size:12px">Thiên Can năm tương tác Thiên Can người (Nam chủ đạo); hành khí năm (nạp âm Lạc Thư) tương tác Thân Mạng; Địa Chi năm xét Thái Tuế, Xung, Tam Tai. Cha, mẹ, con út trọng số cao ("Âm thuận tùng Dương", "Giàu con út, khó con út").</div>
     ${veBieuDo(rows)}<div class="tbl-wrap tbl-fit"><table><tr><th>Năm</th><th>Hành khí</th><th>Gia đạo</th><th>Lưu ý từng người</th></tr>`;
   rows.forEach((x, i) => {
     const lu = x.ct.map(({ m, v }) => {
@@ -2069,7 +2712,7 @@ function renderVanHan(r, namHT) {
       return f.length || v.sao.xau ? `<div><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan}</strong>: ${f.join(", ")}${v.sao.xau ? (f.length ? ", " : "") + "sao " + v.sao.ten : ""}</div>` : "";
     }).join("");
     h += `<tr class="yr-row" onclick="document.getElementById('vh${i}').classList.toggle('open')"><td><strong>${x.y}</strong><br><small>${x.ky.ten}</small></td><td><span style="color:${MAU[x.ky.mang.hanh]};font-weight:700">${x.ky.mang.hanh}</span><br><small>${x.ky.mang.ten}</small></td><td>${badge(x.diem)}</td><td style="font-size:12px">${lu || "—"}</td></tr>
-      <tr id="vh${i}" class="row-detail"><td colspan="4">${x.ct.map(({ m, v }) => `<div style="margin-bottom:6px;font-size:12.5px"><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan} (${m.ten}, ${v.tuoiAm} tuổi âm)</strong> ${badge(v.diem)}<br>• Thiên Can: ${x.ky.can.ten} ${tenQH(v.qTC)} ${m.can.ten}${v.htTxt ? "; " + v.htTxt : ""}<br>• Thân Mạng: ${v.tmTxt}<br>• Địa Chi: ${v.flags.join(", ") || "bình hòa"}${v.nguyenLy ? "<br>• " + v.nguyenLy : ""}<br>• Sao: ${v.sao.ten ? `<strong>${v.sao.ten}</strong> – ${v.sao.tinhChat}` : "chưa xét sao (dưới 12 tuổi âm)"}</div>`).join("")}<div class="note" style="font-size:12px">${LT.vanNam(r.ch, x.y, "nam").dauNam}</div></td></tr>`;
+      <tr id="vh${i}" class="row-detail"><td colspan="4">${vanNamKhach(r, x, !i)}<div class="chu-only">${x.ct.map(({ m, v }) => `<div style="margin-bottom:6px;font-size:12.5px"><strong>${m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan} (${m.ten}, ${v.tuoiAm} tuổi âm)</strong> ${badge(v.diem)}<br>• Thiên Can: ${x.ky.can.ten} ${tenQH(v.qTC)} ${m.can.ten}${v.htTxt ? "; " + v.htTxt : ""}<br>• Thân Mạng: ${v.tmTxt}<br>• Địa Chi: ${v.flags.join(", ") || "bình hòa"}${v.nguyenLy ? "<br>• " + v.nguyenLy : ""}<br>• Sao: ${v.sao.ten ? `<strong>${v.sao.ten}</strong> – ${v.sao.tinhChat}` : "chưa xét sao (dưới 12 tuổi âm)"}</div>`).join("")}<div class="note" style="font-size:12px">${LT.vanNam(r.ch, x.y, "nam").dauNam}</div></div></td></tr>`;
   });
   h += `</table></div></div>`;
   /* 12 tháng năm xem */
@@ -2081,8 +2724,8 @@ function renderVanHan(r, namHT) {
     const cc = LT.canChiThang(t.thang, namHT);
     h += `<tr><td>${t.thang}${t.nhuan ? " (nhuận)" : ""}</td><td>${cc.ten}<br><small style="color:${MAU[cc.mang.hanh]}">${cc.mang.ten}</small></td>${chinh.map(m => { const v = LT.vanThang(m, namHT, t.thang, m.gioi); return `<td>${badge(v.diem)}<br><small>${v.flags.join(", ")}</small></td>`; }).join("")}</tr>`;
   });
-  h += `</table></div><div class="note" style="font-size:12px">Tháng là "tập hợp con" của năm: tốt xấu của tháng chịu ảnh hưởng vận năm bao trùm (Bài XII).</div></div>`;
-  return h;
+  h += `</table></div><div class="note chu-only" style="font-size:12px">Tháng là "tập hợp con" của năm: tốt xấu của tháng chịu ảnh hưởng vận năm bao trùm (Bài XII).</div></div>`;
+  return h + loiKet("Vận năm là nói chung cho cả tuổi, tốt xấu cụ thể còn tùy hoàn cảnh từng người.");
 }
 function tenQH(q) { return { "A_sinh_B": "sinh", "B_sinh_A": "được sinh bởi", "dong": "bình hòa", "A_khac_B": "khắc", "B_khac_A": "bị khắc bởi" }[q]; }
 function veBieuDo(rows) {
@@ -2288,11 +2931,11 @@ function generateChiTiet() {
     setVal('ctTamTai', tt ? `Có (${tt})` : "Không", !!tt); setVal('ctThaiTue', thaiTue ? "Có (Phạm Thái Tuế)" : "Không", thaiTue); setVal('ctXungThaiTue', xung ? "Có (Phạm Xung Thái Tuế)" : "Không", xung);
     const ho = LT.hoangOc(tuoiAm), kl = LT.kimLau(tuoiAm);
     setVal('ctHoangOc', ho.ten, ho.pham); setVal('ctKimLau', kl.ten, kl.pham);
-    document.getElementById('ctVanNam').innerHTML = `<div style="margin-bottom:6px">${pill(v.diem)} <span style="color:#888;font-size:.85em">(${LT.sang100(v.diem).toFixed(0)}/100)</span></div>
+    document.getElementById('ctVanNam').innerHTML = `<div style="margin-bottom:6px">${pill(v.diem)} <span style="color:#888;font-size:.85em">(${LT.sang100(v.diem).toFixed(0)}/100)</span></div>${loiMotNguoi(p, gioi, namXem, !tt && !thaiTue && !ho.pham && !kl.pham)}<div class="chu-only">
         • <strong>Thiên Can:</strong> năm ${yd.can.ten} (${yd.can.hanh}) ${QH[v.qTC]} ${p.can.ten} (${p.can.hanh})${v.htTxt ? "; " + v.htTxt : ""}${gioi === "nam" ? " – với Nam, Thiên Can là yếu tố chủ đạo." : "."}<br>
         • <strong>Thân Mạng:</strong> hành khí năm ${yd.mang.ten} ↔ bản mệnh ${p.mang.ten}: ${v.tmTxt}.<br>
         • <strong>Địa Chi:</strong> ${yd.chi.ten} ↔ ${p.chi.ten}: ${v.flags.join(", ") || "bình hòa"}.<br>
-        ${v.nguyenLy ? "• <strong>Nguyên lý:</strong> " + v.nguyenLy + ".<br>" : ""}• ${v.dauNam}`;
+        ${v.nguyenLy ? "• <strong>Nguyên lý:</strong> " + v.nguyenLy + ".<br>" : ""}• ${v.dauNam}</div>`;
     document.getElementById('ctSaoChieu').innerText = v.sao.ten ? `${v.sao.ten} (chiếu tháng ${v.sao.thang})` : "Chưa xét sao (dưới 12 tuổi âm)";
     document.getElementById('rowTinhChatSao').style.display = v.sao.ten ? '' : 'none';
     document.getElementById('rowHoaGiai').style.display = v.sao.ten ? 'block' : 'none';
@@ -2476,7 +3119,7 @@ function nhapJSON(inp) {
 }
 
 /* ═══════════════════ HỢP TÁC, LÀM ĂN CHUNG (2–5 người) ═══════════════════ */
-/* Phần trong khối HT chép nguyên văn từ PhieuLuan.gs của bot v2.5.4 – sửa ở bot thì chép lại cả khối. */
+/* Phần trong khối HT chép nguyên văn từ PhieuLuan.gs của bot v2.6.0 – sửa ở bot thì chép lại cả khối. */
 const HT = (function () {
 const namAmHienTai_ = () => namAmNay();
 function locKhach_(s) {
@@ -2611,7 +3254,9 @@ function htCap_(ch, tv, chu) { // một cặp: chủ đạo – thành viên
   b += `<b>💰 ③ Thân Mạng (Lạc Thư Hoa Giáp)</b> <i>(nền tảng, tiền bạc, lợi nhuận, phát triển)</i>${nx_(vc.tm.diem, chu, vc.tm.ma)}\n${e_(tmL)}\n\n`;
   b += `<b>🐉 ④ Địa Chi</b> <i>(hòa khí, tính cách)</i>${nx_(vc.dc.diem, chu)}\n${e_(dcL)}`;
   b += `\n\n<b>Tóm lại giữa hai người:</b>\n${hd[0][0]} Chí hướng, danh tiếng, quyền lực: ${hd[0][1]}\n${hd[1][0]} Tiền bạc, phát triển: ${hd[1][1]}\n${hd[2][0]} Hòa khí, hợp tính: ${hd[2][1]}`;
-  return { vc, body: b + ketNhan_(vc.diem, partsVC_(vc)) + nx_(vc.diem, chu) };
+  const L = GIONG.hopTacCap({ ten: a, m: ch }, { ten: bn, m: tv }, vc), tl = b.slice(b.indexOf("\n\n<b>Tóm lại giữa hai người:"));
+  if (!chu) return { vc, body: luan_(L, false) + tl + nhanGon_(vc.diem, partsVC_(vc)) };
+  return { vc, body: luan_(L, true) + "\n\n" + b + ketNhan_(vc.diem, partsVC_(vc)) + nx_(vc.diem, chu) };
 }
 function htNhanDinh_(cap, ch) { // nhận định chung: ai ăn ý, ai dễ áp đặt / phản đối / mâu thuẫn
   const L = [], tot = [], ap = [], pd = [], tien = [], mt = [];
@@ -2639,7 +3284,7 @@ function phieuHopTac_(d, chu) {
   const cc = ms.length >= 3 ? LT.cachCuc(ms) : null;
   if (cc) parts.push(["Cách cục toàn nhóm", cc.diem]);
   const dTong = parts.reduce((s, x) => s + x[1], 0) / parts.length;
-  items.push({ t: "txt", tieu: "BẢN MỆNH CÁC THÀNH VIÊN", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b>:\n\n${ms.map(m => dongMenh_(m).replace(/^• /, m.htIcon + " ").replace(/(\d{4}) – <b>/, m.gioiThat ? `$1, ${m.gioi === "nam" ? "nam" : "nữ"} – <b>` : "$1 – <b>")).join("\n")}` + htNhanDinh_(cap, ch) + ketNhan_(dTong, parts) + nx_(dTong, chu) });
+  items.push({ t: "txt", tieu: "BẢN MỆNH CÁC THÀNH VIÊN", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b>:\n\n${ms.map(m => dongMenh_(m).replace(/^• /, m.htIcon + " ").replace(/(\d{4}) – <b>/, m.gioiThat ? `$1, ${m.gioi === "nam" ? "nam" : "nữ"} – <b>` : "$1 – <b>")).join("\n")}` + (chu ? htNhanDinh_(cap, ch) + ketNhan_(dTong, parts) : nhanGon_(dTong, parts)) + nx_(dTong, chu) });
   cap.forEach(c => items.push({ t: "txt", tieu: `${c.m.htNgan.toUpperCase()} VỚI NGƯỜI CHỦ ĐẠO`, body: `${ch.htIcon} <b>${e_(ch.htNgan)} (chủ đạo)</b> – ${ch.ten} ${ch.nam}\n${c.m.htIcon} <b>${e_(c.m.htNgan)}</b> – ${c.m.ten} ${c.m.nam}\n\n` + c.r.body }));
   if (cc) items.push({ t: "txt", tieu: "CÁCH CỤC ĐỊA CHI TOÀN NHÓM", body: htLoc_(cachCucTxt_(cc, ms.length, chu), "", "") + ketNhanCC_(cc) + nx_(cc.diem, chu) });
   // ── Vận hạn năm: từng người (chủ đạo như nam, còn lại như nữ)
@@ -2655,6 +3300,19 @@ function phieuHopTac_(d, chu) {
   items.push({ t: "txt", tieu: `VẬN NĂM ${nam} – TỪNG THÀNH VIÊN`, body: vb });
   items.push({ t: "txt", tieu: "LỜI KẾT", body: `Luận tuổi chỉ là <b>một yếu tố tham khảo</b>. Hợp tác bền lâu còn cần thỏa thuận rõ ràng về vốn, quyền hạn và phân chia lợi ích, cùng sự tin cậy giữa các bên.\n\n— TIEN.TQN – Hiệu Dương Minh` });
   return { tomTat: `Hợp tác ${ms.length} người: ` + ms.map(m => `${m.htNgan} ${m.ten}${m.laChuDao ? " (chủ đạo)" : ""}`).join(" · "), items, nutCuoi: [] };
+}
+function luan_(L, chu) { return L.map(z => e_(z.t) + (chu && z.cc ? `\n<i>[${e_(z.cc)}]</i>` : "")).join("\n\n"); }
+function nhanGon_(d, parts, luuY) { const x = nhanLy_(d, parts, luuY); return `\n\n${x[0]} <b>Tổng thể: ${x[1]}</b>`; }
+function capTomTat_(cc, soNguoi) { // chú thích ngắn dưới ảnh
+  if (soNguoi < 3) return "Cách cục Địa Chi xét khi đủ cha – mẹ – con.";
+  const t = tenCachCuc_(cc), L = t.tot.map(x => "✅ " + x).concat(t.xau.map(x => "⚠️ " + x));
+  return L.length ? e_(L.join("\n")) : "Chưa vào cách cục đặc biệt.";
+}
+function mucDiem_(d) { return d >= 0.6 ? "tot" : d > -0.6 ? "vua" : "xau"; }
+function mucNg_(v) { const k = mucDiem_(v.diem); return k === "tot" && hanNam_(v).length ? "vua" : k; }
+function tamTaiCaNha_(ms, y) {
+  const z = ((y - 4) % 12 + 12) % 12, ds = ms.filter(m => m.chi);
+  return ds.length >= 2 && ds.every(m => LT.tamTai(m.chi.idx, z).co);
 }
 const HT_TC = {
   TC_VC_SINH_THUAN: (a, b) => `${a} dìu dắt, nâng đỡ ${b}: hai bên dễ đồng lòng, ${b} được tin dùng, có đất phát huy, danh tiếng của nhóm cũng nhờ vậy mà lên – thế rất tốt cho hợp tác lâu dài.`,
@@ -2688,7 +3346,7 @@ const HT_TM = {
 };
 function e_(s) { return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 /* chu = bản Chủ; bản khách lọc lời như bot */
-return { phieu(d, chu) { const p = phieuHopTac_(d, chu); if (!chu) p.items.forEach(it => it.body = locKhach_(it.body)); return p; } };
+return { phieu(d, chu) { const p = phieuHopTac_(d, chu); if (!chu) p.items.forEach(it => it.body = locKhach_(it.body)); return p; }, loc: locKhach_, capTomTat: capTomTat_, hanNam: hanNam_, mucDiem: mucDiem_, mucNg: mucNg_, tamTaiCaNha: tamTaiCaNha_ };
 })();
 const HT_MAX = 5;
 let htDuLieu = null;
@@ -2792,6 +3450,77 @@ function veDaLuu() {
   document.querySelectorAll("[data-chon-luu]").forEach(e => { const l = e.dataset.chonLuu, ds = daLuu.filter(g => loaiLuu(g) === l).slice(-5).reverse(); e.innerHTML = ds.length ? `<span>📂 Đã lưu:</span>` + ds.map(g => `<button type="button" class="nut-tron" onclick="dungLuu(${g.id},mucNay)">${tenLuu(g.members).replace("Nhóm hợp tác: ", "")}</button>`).join("") : ""; });
 }
 
+/* ═══════════════════ LỜI THẦY – gắn khối GIONG (chung với bot v2.6.0) vào trang ═══════════════════ */
+/* Bản khách đọc lời của GIONG, giống bot. Bản Chủ có thêm căn cứ từng đoạn và còn nguyên phần luận kỹ thuật (class chu-only).
+   data-moi: phần thêm từ v3.2.0, để phép thử tách ra khi so với bản cũ. */
+const KY_TEN = "TIEN.TQN – Hiệu Dương Minh";
+const loiP = L => L.map(z => `<p>${esc(z.t)}${z.cc ? `<span class="can-cu chu-only">[${esc(z.cc)}]</span>` : ""}</p>`).join("");
+const loiKet = t => `<div class="card loi-thay khach-only" data-moi><div class="card-title">🙏 Lời kết</div><div class="loi"><p>${esc(t)}</p><p class="ky">— ${KY_TEN}</p></div></div>`;
+const theLoi = (L, dau) => `<div class="card loi-thay" data-moi><div class="card-title">📜 Lời luận</div>${dau || ""}<div class="loi">${loiP(L)}</div></div>`;
+/* Đoạn cuối là lời kết: bản khách tách thành khung riêng như bot */
+const theLoiKet = L => `<div class="card loi-thay" data-moi><div class="card-title">📜 Lời luận</div><div class="loi">${loiP(L.slice(0, -1))}<div class="chu-only">${loiP(L.slice(-1))}</div></div></div>` + loiKet(L[L.length - 1].t);
+
+/* Khung "Đánh giá nhanh" cho bản khách: giữ đủ các nhãn, lời giải nằm ở Lời luận */
+function danhGiaNhanh(r, chiVC) {
+  const vc = r.vc, d = (t, x, phu) => `<div class="dg-dong${phu ? " phu" : ""}"><span>${t}</span>${badge(x)}</div>`;
+  let h = !chiVC && r.conPT.length ? d("<strong>Tổng gia đạo</strong>", r.diem) : "";
+  h += d("<strong>Vợ chồng</strong>", vc.diem) + d("Thiên Can, từ đầu", vc.tc.diem, 1) + d("Thiên Can, về sau", vc.tc.ht.diem, 1) + d("Thân Mạng", vc.tm.diem, 1) + d("Địa Chi", vc.dc.diem, 1);
+  if (!chiVC && r.conPT.length) {
+    r.conPT.forEach(c => h += d(`<strong>${c.con.nhan}${nhanLoai(c.con.loai)}</strong>${c.laUt && !/út/i.test(c.con.nhan) ? " (con út)" : ""}`, c.diem));
+    h += `<div class="sub-title">Diễn tiến</div>` + r.giaiDoan.map(g => d(g.moc, g.verdict !== undefined ? g.verdict : g.diem)).join("");
+  }
+  return `<div class="card loi-thay khach-only" data-moi><div class="card-title">📌 Đánh giá nhanh</div>${h}</div>`;
+}
+function loiNha(r, nam, kq, chiVC) {
+  const L = chiVC ? GIONG.voChong(r.ch, r.vo, nam) : GIONG.giaDinh(r, { nam, dung: !!(kq && kq.dungLai && kq.dungLai.dung), qua: (nam + 1) - r.vo.nam + 1 > TUOI_ME_MAX });
+  return danhGiaNhanh(r, chiVC) + theLoiKet(L);
+}
+/* Chọn năm sinh con */
+function loiChonNam(kq) {
+  if (!kq.ch || !kq.vo || !kq.goiY.length) return "";
+  const ms = [kq.ch, kq.vo].concat(kq.cons), ttCa = {}; kq.ds.forEach(x => { if (HT.tamTaiCaNha(ms, x.nam)) ttCa[x.nam] = true; });
+  return theLoi(GIONG.chonNam(kq, { nam: namAmNay(), maxMe: TUOI_ME_MAX, ttCa, dung: !!(kq.dungLai && kq.dungLai.dung) }));
+}
+function ketChonNam(kq) { // cùng câu với bot
+  return loiKet(kq.dungLai && kq.dungLai.dung ? "Con cái vậy là ấm nhà rồi, giờ lo nuôi dạy các cháu cho nên người là được." : kq.ds.every(x => x.tuoiMe > TUOI_ME_MAX) ? "Luận tuổi chỉ là một phần, quý nhất vẫn là vợ chồng thương nhau." : "Không phải lúc nào cũng sinh được đúng năm mình muốn, còn tùy tuổi cha mẹ, khoảng cách giữa các con." + (kq.ds.some(x => x.bac === 2 && x.tuoiMe <= TUOI_ME_MAX) ? " Khi đó chọn năm tạm ổn cũng được." : " Con tới năm nào thì thương năm đó."));
+}
+/* Vận hạn: nhãn năm của cả nhà xếp như bot */
+function nhanNamNha(r, nam) {
+  const x = vanNamGiaDinh(r, nam), coHan = x.ct.some(o => HT.hanNam(o.v).length);
+  let mt = HT.mucDiem(x.diem); if (mt === "tot" && coHan) mt = "vua";
+  const binh = mt === "vua" && !coHan && !x.ct.some(o => HT.mucNg(o.v) === "xau");
+  return { nhan: binh ? "binh" : mt, ten: binh ? "⚪ Năm bình thường" : { tot: "🟢 Năm thuận lợi", vua: "🟡 Năm cần giữ gìn", xau: "🔴 Năm cần thận trọng" }[mt] };
+}
+const loiVan = (r, nam) => GIONG.vanHan(r, { nam, mot: false, nhan: nhanNamNha(r, nam).nhan });
+function theVanNam(r, nam) {
+  const k = LT.tuoi(nam);
+  return `<div class="card loi-thay" data-moi><div class="card-title">📜 Vận năm ${nam} (${k.ten})</div><div class="nhan-nam">${nhanNamNha(r, nam).ten}</div><div class="loi">${loiP(loiVan(r, nam))}</div></div>`;
+}
+/* Bấm vào một năm trong bảng 12 năm: bản khách đọc lời của đúng năm đó */
+function vanNamKhach(r, x, laNamXem) {
+  const ten = m => m.vai === "chong" ? "Chồng" : m.vai === "vo" ? "Vợ" : m.nhan;
+  return `<div class="khach-only" data-moi><div class="nhan-ng">${x.ct.map(({ m, v }) => `<span><strong>${ten(m)}</strong> ${badge(v.diem)}</span>`).join("")}</div><div class="loi">${laNamXem ? `<p>Lời luận năm ${x.y} ở ngay đầu trang này.</p>` : loiP(loiVan(r, x.y))}</div></div>`;
+}
+/* Một người trong một năm. Vận năm và hạn làm nhà là hai phép xét riêng, nên nói rõ khi lời luận nhắc tới xây nhà */
+function loiMotNguoi(p, gioi, nam, dongThoOk) {
+  const m = LT.chuanHoa({ vai: gioi === "nu" ? "vo" : "chong", gioi, nam: p.nam }), L = GIONG.vanHan({ members: [m], ch: m, vo: null, cons: [] }, { nam, mot: true });
+  return `<div class="loi" data-moi>${loiP(L)}</div>` + (nam - p.nam >= TUOI_LAM_NHA && L.some(z => /xây nhà/.test(z.t)) ? `<div class="note khach-only" data-moi>Lời trên xét theo vận cả năm. Riêng động thổ còn xét Tam Tai, Thái Tuế, Hoang Ốc, Kim Lâu, năm ${nam} kết quả là <strong>${dongThoOk ? "được" : "không nên"}</strong>.</div>` : "");
+}
+/* Tuổi cưới: ai chưa đến tuổi thì tính từ năm đủ tuổi */
+function loiCuoi(rc, rv, nam) {
+  const ch = rc ? LT.chuanHoa({ vai: "chong", gioi: "nam", nam: rc.namAm }) : null, vo = rv ? LT.chuanHoa({ vai: "vo", gioi: "nu", nam: rv.namAm }) : null;
+  const nho = [[ch, "chú rể", TUOI_CUOI.nam], [vo, "cô dâu", TUOI_CUOI.nu]].filter(x => x[0] && nam - x[0].nam < x[2]), tu = Math.max(nam, ...nho.map(x => x[0].nam + x[2]));
+  const truoc = nho.length ? `<div class="warn">⚠️ Năm ${nam} ${nho.map(x => `${x[1]} mới ${nam - x[0].nam} tuổi`).join(", ")}, chưa đến tuổi cưới. Lời dưới đây tính từ năm ${tu}.</div>` : "";
+  let sau = "";
+  if (vo) {
+    const tc = LT.thangCuoi(vo.chi.idx), loi = tc.sp.daiLoi.concat(tc.sp.tieuLoi), gom = {};
+    tc.canhBao.filter(c => c.bang === "Thiên Sứ").forEach(c => c.thang.forEach(t => (gom[c.pham] = gom[c.pham] || []).push(t)));
+    const v = Object.keys(gom).map(k => `tháng ${gom[k].join(", ")} dính ${k}`);
+    sau = `<div class="note">Tháng cưới trong lời luận lấy theo bảng Thầy Thiên Sứ.${tc.trungSach.length ? ` Xét cả hai bảng thì tháng ${tc.trungSach.join(", ")} chắc hơn, vì không dính tháng phạm nào.` : ""}${v.length ? ` Riêng ${v.join(", ")}, nhà có kiêng thì cân nhắc.` : ""}</div>`;
+  }
+  return `<div class="card loi-thay" data-moi><div class="card-title">📜 Lời luận</div>${truoc}<div class="loi">${loiP(GIONG.cuoi(ch, vo, tu))}</div>${sau}</div>`;
+}
+
 /* ═══════════════════ KHUNG TRANG: MENU, CHUYỂN MỤC, DÙNG CHUNG NĂM SINH ═══════════════════ */
 const MUC = {
   "vo-chong":   { v: "gd", ic: "💑", ten: "Luận tuổi vợ chồng", mo: "Hai tuổi hợp, khắc ở đâu", nut: "🔍 LUẬN TUỔI VỢ CHỒNG" },
@@ -2841,7 +3570,7 @@ function chayLuanGiai(lang) { // lang: chuyển mục tự tính lại thì khô
   const r = LT.luanGiaDinh(mem, namHT), kq = LT.chonNamSinhCon(mem, { namHT, tuNam, soNam: 12, tuoiMeMax: TUOI_ME_MAX });
   KQ = { r, kq, mem };
   const luu = nutLuuHtml("luuGiaDinh()", "Lưu gia đình này");
-  if (m === "vo-chong") res.innerHTML = luu + nhac + `<div class="panel active">${renderLuan(r, namHT, kq)}</div>`;
+  if (m === "vo-chong") res.innerHTML = luu + nhac + `<div class="panel active">${renderLuan(r, namHT, kq, true)}</div>`;
   else res.innerHTML = `<div class="tabs"><button type="button" class="tab" onclick="moTab(0)">👨‍👩‍👧 Gia đình</button><button type="button" class="tab" onclick="moTab(1)">🍼 Chọn năm</button><button type="button" class="tab" onclick="moTab(2)">📅 Vận hạn</button></div>${luu}${nhac}
     <div class="panel">${renderLuan(r, namHT, kq)}</div><div class="panel">${renderChonNam(kq)}</div><div class="panel">${renderVanHan(r, namHT)}</div>`;
   res.innerHTML += `<div class="xem-tiep">${tiepHtml((m === "vo-chong" ? ["gia-dinh", "chon-nam"] : ["vo-chong"]).concat(["trai-gai", "cuoi", "tuoi-tot"]))}</div>`;
@@ -2877,7 +3606,7 @@ function xemCuoi() {
   let h = "";
   if (rc) { const p = LT.tuoi(rc.namAm); h += `<div class="card"><div class="card-title">👨 Chú rể ${p.ten} ${p.nam}</div>${khoiCuoi(p, "nam", nam).html}</div>`; }
   if (rv) { const p = LT.tuoi(rv.namAm); h += `<div class="card"><div class="card-title">👩 Cô dâu ${p.ten} ${p.nam}</div>${khoiCuoi(p, "nu", nam).html}</div>`; }
-  kq.innerHTML = h + `<div class="xem-tiep">${tiepHtml(["vo-chong", "chon-nam", "chi-tiet"])}</div>`;
+  kq.innerHTML = h + loiCuoi(rc, rv, nam) + `<div class="xem-tiep">${tiepHtml(["vo-chong", "chon-nam", "chi-tiet"])}</div>`;
 }
 function sangBieuDo() { const r = LT.docNgaySinh($("ctNamSinh").value); if (r.loi) return; $("dlTuoiSelect").value = r.namAm; $("dlGenderSelect").value = $("ctGioiTinh").value; const y = $("ctNamXem").value; if ([...$("dlYearSelect").options].some(o => o.value === y)) $("dlYearSelect").value = y; currentDashboardData = null; veLaiBD = true; }
 let veLaiBD = false;
