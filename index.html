@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi Lạc Việt</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.4.2-6de0a85435">
+<meta name="ban" content="v3.4.3-aa76e2ece6">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -227,7 +227,7 @@ details[open] summary::before { transform: rotate(90deg); }
 .xem-tiep a { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 7px 13px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--chinh); }
 .xem-tiep a:hover { border-color: var(--chinh-sang); }
 .nguon ul { padding-left: 18px; font-size: 13.5px; } .nguon li { margin: 5px 0; }
-.foot { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12.5px; line-height: 1.6; color: var(--xam-nhat); margin-top: 22px; } .foot img { opacity: .4; flex: none; }
+.foot { text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--xam-nhat); margin-top: 22px; }
 .dc-nam { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; line-height: 1.6; margin: 0 0 10px; color: #444; }
 #caiDat { max-width: 960px; margin: 18px auto 0; text-align: center; } body:not(.o-menu) #caiDat { display: none; } #nutCai { background: #fffefb; border: 1.5px solid var(--kim-anh); color: var(--chinh); border-radius: 22px; padding: 10px 20px; } #cachCai { text-align: left; margin-top: 10px; font-size: 14px; } #cachCai ol { padding-left: 20px; } #cachCai li { margin: 4px 0; }
 #banMoi { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 900; max-width: 420px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--chinh); color: #fff; border: 1px solid var(--kim-anh); border-radius: 12px; padding: 10px 12px 10px 16px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.3); } #banMoi button { border: none; border-radius: 8px; background: #e8c872; color: #2b2208; font-weight: 700; font-size: 14px; padding: 9px 16px; cursor: pointer; }
@@ -550,7 +550,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><img src="an-duong-minh.png" width="34" height="34" alt=""><div>Luận Tuổi Lạc Việt · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.2 · 30/12/2026</span></div></div>
+<div class="foot"><div>Luận Tuổi Lạc Việt · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.3 · 30/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
@@ -2789,7 +2789,7 @@ function renderVanHan(r, namHT) {
     h += `<tr><td>${t.thang}${t.nhuan ? " (nhuận)" : ""}</td><td>${cc.ten}<br><small style="color:${MAU[cc.mang.hanh]}">${cc.mang.ten}</small></td>${chinh.map(m => { const v = LT.vanThang(m, namHT, t.thang, m.gioi); return `<td>${badge(v.diem)}<br><small>${dcThang(v, m)}</small></td>`; }).join("")}</tr>`;
   });
   h += `</table></div><div class="note chu-only" style="font-size:12px">Tháng là "tập hợp con" của năm: tốt xấu của tháng chịu ảnh hưởng vận năm bao trùm (Bài XII).</div></div>`;
-  return h + loiKet("Vận năm là nói chung cho cả tuổi, tốt xấu cụ thể còn tùy hoàn cảnh từng người.");
+  return h + loiKet("Vận hạn năm chỉ là “tập hợp lớn”, tốt xấu cụ thể còn tùy hoàn cảnh từng người. Năm xấu nên giữ gìn, tránh động thổ, đầu tư lớn; năm tốt nên chủ động.");
 }
 function tenQH(q) { return { "A_sinh_B": "sinh", "B_sinh_A": "được sinh bởi", "dong": "bình hòa", "A_khac_B": "khắc", "B_khac_A": "bị khắc bởi" }[q]; }
 function veBieuDo(rows) {
