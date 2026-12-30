@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.4.4-9744c7ba00">
+<meta name="ban" content="v3.4.5-ace08b0975">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -514,9 +514,9 @@ details[open] summary::before { transform: rotate(90deg); }
   <button type="button" class="btn an" id="nutXoaHet" onclick="xoaHetLuu()">🗑 Xóa tất cả</button>
 </section>
 
-<!-- ═════ NGUỒN KIẾN THỨC ═════ -->
+<!-- ═════ NGUỒN TÀI LIỆU ═════ -->
 <section class="view" id="v-nguon">
-  <div class="card nguon"><div class="card-title">📚 Nguồn kiến thức</div>
+  <div class="card nguon"><div class="card-title">📚 Nguồn tài liệu</div>
     <div class="sub-title">Theo tài liệu</div>
     <ul>
       <li><strong>Luận Tuổi Lạc Việt (Toàn tập)</strong> – Thầy Thiên Sứ:
@@ -550,7 +550,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn kiến thức</a><br><span class="ver">Phiên bản v3.4.4 · 30/12/2026</span></div></div>
+<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn tài liệu</a><br><span class="ver">Phiên bản v3.4.5 · 30/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
@@ -3603,9 +3603,9 @@ const MUC = {
   "hop-tac":    { v: "ht", ic: "🤝", ten: "Hợp tác, làm ăn", mo: "Nhóm 2 đến 5 người, hợp khắc ở đâu" },
   "da-luu":     { v: "luu", ic: "📂", ten: "Gia đình đã lưu", mo: "Mở lại nhanh, khỏi nhập lại" },
   "kiem-chung": { v: "kc", ic: "🧪", ten: "Kiểm chứng trai / gái", mo: "Lưu mẫu thật, xem tỷ lệ đúng" },
-  "nguon":      { v: "nguon", ic: "📚", ten: "Nguồn kiến thức", mo: "Tài liệu và bảng đang dùng" }
+  "nguon":      { v: "nguon", ic: "📚", ten: "Nguồn tài liệu", mo: "Tài liệu và bảng đang dùng" }
 };
-const NHOM_MUC = [["Vợ chồng, con cái", ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"]], ["Tuổi trong năm, làm ăn", ["tuoi-tot", "hop-tac", "chi-tiet", "bieu-do", "so-sanh"]], ["Khác", ["da-luu", "kiem-chung", "nguon"]]];
+const NHOM_MUC = [["Vợ chồng, con cái", ["vo-chong", "gia-dinh", "chon-nam", "trai-gai", "van-han", "cuoi"]], ["Tuổi trong năm, làm ăn", ["tuoi-tot", "hop-tac", "chi-tiet", "bieu-do", "so-sanh"]], ["Khác", ["da-luu", "kiem-chung"]]];
 let mucNay = "menu", KQ = null, tuTinh = false; // tuTinh: vừa mở gia đình đã lưu nên tính luôn
 const tiepHtml = ds => `<span>Xem tiếp:</span>` + ds.map(k => `<a href="#${k}">${MUC[k].ic} ${MUC[k].ten}</a>`).join("");
 
