@@ -1,7 +1,7 @@
 /* Luận Tuổi Lạc Việt – phần chạy nền của web app.
    Tệp này do build.py sinh ra; BAN đổi theo nội dung mỗi lần dựng nên máy khách luôn nhận ra bản mới.
    Trang: có mạng thì lấy bản mới nhất, mất mạng mới dùng bản đã giữ. Không đụng tới dữ liệu khách đã lưu (localStorage). */
-const BAN = "v3.5.1-458a35785c", DAU = "luantuoilacviet-", KHO = DAU + BAN;
+const BAN = "v3.5.2-73beedc6b7", DAU = "luantuoilacviet-", KHO = DAU + BAN;
 const TEP = ["an-duong-minh.png", "apple-touch-icon.png", "chart-4.6.4.min.js", "favicon-48.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest"];
 const goc = new URL("./", self.location).href, laTrang = u => { const s = u.origin + u.pathname; return s === goc || s === goc + "index.html"; };
 const laTep = u => TEP.includes((u.origin + u.pathname).slice(goc.length)) && (u.origin + u.pathname).startsWith(goc);

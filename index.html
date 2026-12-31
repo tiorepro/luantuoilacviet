@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.5.1-458a35785c">
+<meta name="ban" content="v3.5.2-73beedc6b7">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -594,7 +594,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn tài liệu</a><br><span class="ver">Phiên bản v3.5.1 · 31/12/2026</span></div></div>
+<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn tài liệu</a><br><span class="ver">Phiên bản v3.5.2 · 31/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
@@ -3205,7 +3205,7 @@ function khoiSinhCon_(members, nam, chu) {
       if (b) items.push({ t: "txt", tieu: chu ? "LƯU Ý (CHỦ)" : "LƯU Ý", body: b });
     }
   }
-  if (kq.loai.length) items.push({ t: "txt", tieu: "NĂM BỊ LOẠI", body: `⛔ <b>Nên tránh (bị loại):</b>\n` + kq.loai.slice().sort((a, b) => a.nam - b.nam).map(x => `• <b>${x.nam} ${x.tuoi.ten}</b>: ${e_(lyDoNgan_(x.nen, true).join("; "))}`).join("\n") });
+  if (chu && kq.loai.length) items.push({ t: "txt", tieu: "NĂM BỊ LOẠI", body: `⛔ <b>Nên tránh (bị loại):</b>\n` + kq.loai.slice().sort((a, b) => a.nam - b.nam).map(x => `• <b>${x.nam} ${x.tuoi.ten}</b>: ${e_(lyDoNgan_(x.nen, true).join("; "))}`).join("\n") });
   if (kq.loTrinh && kq.loTrinh.length && !dung && nCon === 0) {
     items.push({ t: "the", tieu: "PHƯƠNG ÁN SINH 2 CON", spec: specPhuongAn_(kq, chu, sub), caption: "", vanBan: `Con út luôn là năm tốt nhất; con đầu nên sinh sớm khi mẹ còn trẻ. Giới của con út được tính khi đã có con đầu, nên có thể khác cột "Hợp" ở bảng năm (bảng tính khi chỉ sinh một con).\n\n` + textPhuongAn_(kq, chu) });
   }
