@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luận Tuổi</title>
 <meta name="description" content="Luận tuổi vợ chồng, gia đình, chọn năm sinh con, sinh con trai gái, vận hạn, tuổi cưới, tuổi tốt trong năm, hợp tác làm ăn.">
-<meta name="ban" content="v3.5.0-93b1da343e">
+<meta name="ban" content="v3.5.1-458a35785c">
 <meta name="theme-color" content="#0d423d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -594,7 +594,7 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 </section>
 
-<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn tài liệu</a><br><span class="ver">Phiên bản v3.5.0 · 31/12/2026</span></div></div>
+<div class="foot"><div>Luận tuổi · Hiệu Dương Minh · <a href="#nguon">Nguồn tài liệu</a><br><span class="ver">Phiên bản v3.5.1 · 31/12/2026</span></div></div>
 </main>
 <div id="banMoi" class="khong-in" role="status" hidden><span>Đã có bản mới.</span><button type="button" id="nutBanMoi">Tải lại</button></div>
 
@@ -2716,7 +2716,7 @@ function phieuVoChong_(d, chu) {
   const vc = LT.phanTichVoChong(ch, vo);
   const items = [];
   const L = GIONG.voChong(ch, vo, nam);
-  items.push({ t: "txt", tieu: "BẢN MỆNH HAI VỢ CHỒNG", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b> của Thầy Thiên Sứ:\n\n${dongMenh_(ch)}\n${dongMenh_(vo)}` + ketNhan_(vc.diem, partsVC_(vc)) });
+  items.push({ t: "txt", tieu: "BẢN MỆNH HAI VỢ CHỒNG", body: `Theo <b>Lạc Thư Hoa Giáp</b>:\n\n${dongMenh_(ch)}\n${dongMenh_(vo)}` + ketNhan_(vc.diem, partsVC_(vc)) });
   mucLuan_(L, chu).forEach(x => items.push(x));
   if (chu) items.push({ t: "txt", tieu: "TƯƠNG TÁC VỢ – CHỒNG", body: bodyVoChong_(vc, ch, vo, chu) + nx_(vc.diem, chu) });
   const qua = meQuaTuoi_(vo, nam); // v2.5.2
@@ -2982,7 +2982,7 @@ function phieuGiaDinh_(d, chu) {
     items.push(vanNam, ketGD);
     return { tomTat: r.members.map(m => m.ten).join(" · "), items, nutCuoi: qua ? [] : [[NUT_CN_]] };
   }
-  items.push({ t: "txt", tieu: "BẢN MỆNH", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b> của Thầy Thiên Sứ:\n\n${r.members.map(dongMenh_).join("\n")}` });
+  items.push({ t: "txt", tieu: "BẢN MỆNH", body: `Theo <b>Lạc Thư Hoa Giáp</b>:\n\n${r.members.map(dongMenh_).join("\n")}` });
   items.push({ t: "txt", tieu: "VỢ – CHỒNG", body: bodyVoChong_(r.vc, r.ch, r.vo, chu) + ketNhan_(r.vc.diem, partsVC_(r.vc)) + nx_(r.vc.diem, chu) });
   r.conPT.forEach(c => items.push({ t: "txt", tieu: (c.con.nhan + nhanLoai_(c.con.loai)).toUpperCase(), body: bodyCon_(c, chu, r.ch, r.vo) }));
   items.push({ t: "txt", tieu: "CÁCH CỤC ĐỊA CHI TOÀN GIA", body: cachCucTxt_(r.cc, r.members.length, chu) + (r.members.length >= 3 ? ketNhanCC_(r.cc) : "") + nx_(r.cc.diem, chu) });
@@ -3681,7 +3681,7 @@ function phieuHopTac_(d, chu) {
   const cc = ms.length >= 3 ? LT.cachCuc(ms) : null;
   if (cc) parts.push(["Cách cục toàn nhóm", cc.diem]);
   const dTong = parts.reduce((s, x) => s + x[1], 0) / parts.length;
-  items.push({ t: "txt", tieu: "BẢN MỆNH CÁC THÀNH VIÊN", body: `Theo bảng <b>Lạc Thư Hoa Giáp</b> của Thầy Thiên Sứ:\n\n${ms.map(m => dongMenh_(m).replace(/^• /, m.htIcon + " ").replace(/(\d{4}) – <b>/, m.gioiThat ? `$1, ${m.gioi === "nam" ? "nam" : "nữ"} – <b>` : "$1 – <b>")).join("\n")}` + htNhanDinh_(cap, ch) + ketNhan_(dTong, parts) + nx_(dTong, chu) });
+  items.push({ t: "txt", tieu: "BẢN MỆNH CÁC THÀNH VIÊN", body: `Theo <b>Lạc Thư Hoa Giáp</b>:\n\n${ms.map(m => dongMenh_(m).replace(/^• /, m.htIcon + " ").replace(/(\d{4}) – <b>/, m.gioiThat ? `$1, ${m.gioi === "nam" ? "nam" : "nữ"} – <b>` : "$1 – <b>")).join("\n")}` + htNhanDinh_(cap, ch) + ketNhan_(dTong, parts) + nx_(dTong, chu) });
   cap.forEach(c => items.push({ t: "txt", tieu: `${c.m.htNgan.toUpperCase()} VỚI NGƯỜI CHỦ ĐẠO`, body: `${ch.htIcon} <b>${e_(ch.htNgan)} (chủ đạo)</b> – ${ch.ten} ${ch.nam}\n${c.m.htIcon} <b>${e_(c.m.htNgan)}</b> – ${c.m.ten} ${c.m.nam}\n\n` + c.r.body }));
   if (cc) items.push({ t: "txt", tieu: "CÁCH CỤC ĐỊA CHI TOÀN NHÓM", body: htLoc_(cachCucTxt_(cc, ms.length, chu), "", "") + ketNhanCC_(cc) + nx_(cc.diem, chu) });
   // ── Vận hạn năm: từng người (chủ đạo như nam, còn lại như nữ)
